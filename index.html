@@ -110,7 +110,9 @@
   .cur .curdone { color: var(--done); font-weight: 700; padding: 12px 0; }
   .cur button.primary { width: 100%; padding: 10px; font-size: 15px; }
 
-  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; align-items: start; }
+  /* 표 하나에 최소 440px 확보: 좁으면 3열 대신 2열·1열로 내려가서 글자가 세로로 깨지지 않게 */
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 12px; align-items: start; }
+  @media (max-width: 520px) { .groups { grid-template-columns: 1fr; } }
   .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .ghead { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
   .ghead .gtitle { font-weight: 700; background: transparent; border: 0; padding: 2px 4px; border-radius: 4px; text-align: left; }
@@ -119,11 +121,11 @@
   .tscroll { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; min-width: 320px; font-variant-numeric: tabular-nums; }
   th, td { border-bottom: 1px solid var(--line); padding: 0; text-align: center; height: 38px; }
-  th { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .02em; height: 32px; background: var(--surface); }
+  th { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .02em; height: 32px; background: var(--surface); white-space: nowrap; }
   th button.hed { width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; padding: 0 6px; }
   th button.hed:hover { background: var(--surface-2); }
-  th.c-done, td.c-done { width: 48px; }
-  th.c-num, td.c-num { width: 44px; }
+  th.c-done, td.c-done { width: 44px; min-width: 44px; }
+  th.c-num, td.c-num { width: 40px; min-width: 40px; }
   td.c-num { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 17px; }
   tr.done td { background: var(--done-bg); }
   tr.done td.c-num { color: var(--done); }
@@ -146,7 +148,10 @@
   .editor .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   @media (max-width: 480px) { .editor .two { grid-template-columns: 1fr; } }
   .editor .hint { font-size: 12px; color: var(--muted); }
-  td.c-who { font-size: 11px; color: var(--muted); max-width: 8ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; }
+  td.c-who { font-size: 11px; color: var(--muted); max-width: 6ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; }
+  /* 직업 · 전투력 줄이 두 줄로 깨져 행 높이가 들쭉날쭉해지지 않게 */
+  td.c-cell .sub, .cur .currow .ch .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  td.c-cell .nm { max-width: 100%; }
   tr.edrow td { padding: 0; background: var(--surface-2); height: auto; }
   tr.lastrow td { border-bottom: 0; }
   .gfoot { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 6px; border-top: 1px solid var(--line); }
@@ -197,7 +202,7 @@
   .mem .d { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .mem.on .d { background: var(--accent); }
   .chars { display: grid; }
-  .char { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(230px, 1.7fr) minmax(250px, 1.5fr); gap: 6px 14px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+  .char { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(230px, 2fr) auto; gap: 6px 14px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--line); }
   .char:last-child { border-bottom: 0; }
   @media (max-width: 900px) { .char { grid-template-columns: minmax(150px, 1fr) minmax(230px, 2fr); } .char .tasks { grid-column: 1 / -1; } }
   @media (max-width: 560px) { .char { grid-template-columns: 1fr; } }
@@ -233,14 +238,15 @@
   .quota .qb { width: 26px; height: 26px; padding: 0; font-size: 16px; line-height: 1; border-radius: 6px; }
   .quota .qb.plus { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
   /* 입장권 + 회랑 체크: 한 줄 가로 배치 */
-  .tasks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .task { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; user-select: none; padding: 3px 8px 3px 5px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+  /* 항상 2줄 고정: 윗줄 악몽·각성전 입장권, 아랫줄 회랑 하층·중층. 같은 열끼리 칩 폭을 맞춤 */
+  .tasks { display: grid; grid-template-columns: repeat(2, max-content); align-items: center; gap: 5px 6px; }
+  .task { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; user-select: none; padding: 3px 8px 3px 5px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); white-space: nowrap; }
   .task input { width: 16px; height: 16px; accent-color: var(--done); margin: 0; cursor: pointer; }
   .task .r { display: none; }
   .task.done { border-color: var(--done); background: var(--done-bg); }
   .task.done span.t { color: var(--done); }
   .tickets { display: contents; }
-  .ticket { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); }
+  .ticket { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 5px; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
   .ticket .t { color: var(--muted); }
   .ticket .tv { display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
   .ticket .tv b { font-size: 14px; color: var(--od); }
@@ -260,8 +266,23 @@
   /* ===== 숙제 전용 앱 모드 (exe가 ?app=hw 로 엽니다) ===== */
   /* 앱 모드: 파티 탭도 보이되, 이름 입력 UI는 숨김 (exe 에서 정한 이름을 씀) */
   .app-hw .owner-field, .app-hw #mePanel, .app-hw #btnHwScope, .app-hw #btnTheme, .app-hw #meHw, .app-hw .me { display: none !important; }
-  #tabBoss, #tabContent { display: none; }
-  .app-hw #tabBoss, .app-hw #tabContent { display: inline-block; }
+  #tabBoss, #tabContent, #tabMemo { display: none; }
+  .app-hw #tabBoss, .app-hw #tabContent, .app-hw #tabMemo { display: inline-block; }
+  /* 메모장 탭 */
+  .memos { display: grid; gap: 10px; }
+  .memo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .memo .mbody { display: grid; gap: 6px; min-width: 0; }
+  .memo .mtitle { font: inherit; font-weight: 700; font-size: 14px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); padding: 3px 6px; margin-left: -6px; width: 100%; }
+  .memo .mtitle:hover, .memo .mtitle:focus { border-color: var(--line); background: var(--surface-2); outline: none; }
+  .memo textarea { font: inherit; font-size: 14px; line-height: 1.55; width: 100%; min-height: 64px; resize: vertical; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); overflow: hidden; }
+  .memo textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .memo .mact { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 92px; }
+  .memo .mcopy { padding: 12px 16px; font-weight: 700; font-size: 15px; }
+  .memo .mcopy.done { background: var(--done); border-color: var(--done); color: #fff; }
+  .memo .mmove { display: flex; gap: 4px; justify-content: center; }
+  .memo .mmove button { padding: 3px 10px; }
+  .memo .mlen { font-size: 11px; color: var(--muted); text-align: right; }
+  @media (max-width: 560px) { .memo { grid-template-columns: 1fr; } .memo .mact { flex-direction: row; flex-wrap: wrap; } }
   /* 컨텐츠 알림 탭 */
   .ctl { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
   .ctl label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
@@ -271,6 +292,77 @@
   .grp button { border: 0; border-radius: 0; padding: 5px 12px; font-size: 13px; background: var(--surface); }
   .grp button + button { border-left: 1px solid var(--line); }
   .grp button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+  /* ===== 컨텐츠 시간표 탭 (요일 × 시각 표) ===== */
+  .tt-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table.tt { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  table.tt th, table.tt td { height: 42px; padding: 5px 4px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; vertical-align: middle; }
+  table.tt th:last-child, table.tt td:last-child { border-right: 0; }
+  table.tt tbody tr:last-child td { border-bottom: 0; }
+  table.tt th { height: 44px; font-size: 14px; font-weight: 800; color: #fff; white-space: nowrap; background: var(--surface-2); line-height: 1.15; }
+  table.tt th.t, table.tt td.t { width: 70px; background: var(--surface-2); color: var(--text); }
+  table.tt td.t { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+  table.tt th.d0 { background: #b3261e; } table.tt th.d1 { background: #c2620f; } table.tt th.d2 { background: #2f7d32; }
+  table.tt th.d3 { background: #1f5fb4; } table.tt th.d4 { background: #6b2fa3; } table.tt th.d5 { background: #a97a18; } table.tt th.d6 { background: #23407f; }
+  table.tt th .reset { display: block; font-size: 10px; font-weight: 700; opacity: .92; letter-spacing: .02em; }
+  table.tt th.today { box-shadow: inset 0 0 0 3px var(--accent); }
+  table.tt td.today { background: rgba(224, 173, 69, .12); }
+  .ttc { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; margin: 1px 0; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; line-height: 1.2; }
+  .ttc.past { opacity: .35; }
+  .ttc.next { box-shadow: 0 0 0 2px var(--accent); }
+  .ttc.kaira { background: #2f7d32; } .ttc.agro { background: #8a4b12; } .ttc.outland { background: #1d5a78; } .ttc.abyss { background: #d7720c; }
+  .ttc.arti { background: #6b2fa3; } .ttc.nahma { background: #b3261e; } .ttc.shugo { background: #b0366b; }
+  .ttc.live { box-shadow: 0 0 0 2px var(--done); }
+  .ttc small { font-weight: 500; opacity: .85; margin-left: 2px; }
+  .tt-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .ttl { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .ttl .ttc { flex: none; }
+  .ttl .ttlb { display: grid; gap: 2px; } .ttl .days { color: var(--muted); } .ttl .tm { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; } .ttl .sub2 { font-size: 11px; color: var(--muted); }
+  /* 시간표(왼쪽) + 서버 매칭표(오른쪽) */
+  .tt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; align-items: start; }
+  @media (max-width: 1100px) { .tt-layout { grid-template-columns: 1fr; } }
+  .tt-left { display: grid; gap: 12px; min-width: 0; }
+  table.tt td .stack { display: grid; gap: 3px; justify-items: center; }
+  table.tt td .dash { color: var(--muted); opacity: .45; }
+  table.tt tr.span td { background: rgba(29, 90, 120, .10); }
+  table.tt tr.span td.t small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+  .ttlim { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 13px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); vertical-align: middle; }
+  .boss .bname .tag { margin-left: 6px; }
+  .ttlim .when { font-variant-numeric: tabular-nums; } .ttlim .when b.nx { color: var(--accent); }
+  .ttlim .period { color: var(--muted); font-size: 12px; } .ttlim.over { opacity: .5; }
+  table.gt { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  table.gt th, table.gt td { height: 38px; padding: 4px 10px; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.gt tbody tr:last-child td { border-bottom: 0; }
+  table.gt th { font-size: 12px; color: var(--muted); background: var(--surface-2); }
+  table.gt th.on, table.gt td.on { color: var(--accent); font-weight: 800; }
+  table.gt td:first-child { text-align: left; }
+  .tt-match { display: grid; gap: 10px; min-width: 0; }
+  .tt-match .mhead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; }
+  .mcard.on { box-shadow: inset 0 0 0 2px var(--accent); }
+  .mcard:focus-visible { outline: 2px solid var(--accent); }
+  .mcard .mtitle { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-weight: 800; color: #fff; font-size: 13px; }
+  .mcard.g1 .mtitle { background: #1f5fb4; } .mcard.g2 .mtitle { background: #a97a18; } .mcard.g3 .mtitle { background: #6b2fa3; }
+  .mcard .sel { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: rgba(255, 255, 255, .25); }
+  table.mt { width: 100%; min-width: 0; border-collapse: collapse; }
+  table.mt th, table.mt td { height: 26px; padding: 2px 6px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  table.mt th { font-size: 11px; color: var(--muted); background: var(--surface-2); }
+  table.mt td:first-child { width: 36px; color: var(--muted); }
+  table.mt tbody tr:last-child td { border-bottom: 0; }
+  table.mt td.mys { color: var(--accent); font-weight: 800; }
+  table.mt td.sc { width: 66px; text-align: center; cursor: text; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.mt td.sc b { color: var(--accent); font-size: 13px; }
+  table.mt td.sc .dim { color: var(--muted); opacity: .5; }
+  table.mt td.sc input { width: 56px; font: inherit; font-size: 12px; text-align: center; padding: 1px 4px; border: 1px solid var(--accent); border-radius: 4px; background: var(--surface); color: var(--text); }
+  table.mt td.sc small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; line-height: 1.1; }
+  .atool { display: grid; gap: 6px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); font-size: 12px; }
+  .atool .hint { color: var(--muted); line-height: 1.5; }
+  .atool textarea { font: inherit; font-size: 12px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--text); resize: vertical; min-height: 70px; width: 100%; box-sizing: border-box; }
+  /* 파티 표 · 성역 입장권 남은 횟수 (전투력과 같은 크기) */
+  .sub .sanct.ok { color: var(--done, #3fa34d); font-weight: 700; }
+  .sub .sanct.used { color: var(--muted); }
+  .sub .sanct.stale { opacity: .6; font-weight: 500; }
   .boss .days { font-size: 12px; color: var(--muted); margin-right: 4px; }
   /* 보스 알림 탭 */
   .bosses { display: grid; gap: 10px; }
@@ -282,7 +374,8 @@
   .boss .times { display: flex; flex-wrap: wrap; gap: 4px; }
   .boss .times span { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
   .boss .times span.next { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-  .boss .bact { display: flex; gap: 4px; align-items: center; }
+  .boss .bact { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
+  .boss .bact .kill { padding: 7px 18px; font-weight: 700; font-size: 14px; }
   .bsettings { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; }
   .bsettings label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
   .bsettings input[type="text"], .bsettings input[type="number"], .bsettings select { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); width: 100%; }
@@ -323,6 +416,8 @@
     <button type="button" class="tab" id="tabHw" role="tab">숙제</button>
     <button type="button" class="tab" id="tabBoss" role="tab">보스 알림</button>
     <button type="button" class="tab" id="tabContent" role="tab">컨텐츠 알림</button>
+    <button type="button" class="tab" id="tabMemo" role="tab">메모장</button>
+    <button type="button" class="tab" id="tabTime" role="tab">컨텐츠 시간표</button>
     <span style="flex:1"></span>
     <button type="button" class="theme-btn" id="btnTheme" style="align-self:center" title="라이트 / 다크 / 시스템 설정 따라가기">테마</button>
     <span class="clock" style="align-self:center">서버 시간 <b id="clock">--:--</b> · <span id="weekReset"></span></span>
@@ -346,7 +441,7 @@
       <span class="clock">서버 시간 <b id="appClock">--:--</b> · <span id="appWeek"></span></span></div>
     <div class="panel" id="ownerPanel" hidden>
       <h2>내 이름 설정</h2>
-      <div class="sub">이 프로그램에서 만든 계정의 주인으로 기록되는 이름입니다. 웹 트래커(다른 PC·폰)에서 "체크하는 사람"에 같은 이름을 넣으면 여기 계정과 캐릭터가 그대로 보입니다. 이름을 바꾸면 기존 계정의 주인도 함께 바뀝니다.</div>
+      <div class="sub">이 프로그램에서 만든 계정의 주인으로 기록되는 이름입니다. 웹 트래커(다른 PC·폰)에서 "체크하는 사람"에 같은 이름을 넣으면 여기 계정과 캐릭터가 그대로 보입니다. 이름을 바꾸면 그 이름으로 등록된 계정이 보이고, 원래 이름의 계정은 그대로 남습니다.</div>
       <input type="text" id="ownerInput" maxlength="20" placeholder="예: 현덕">
       <div class="actions"><button type="button" id="ownerNo">취소</button><button type="button" id="ownerYes" class="primary">저장</button></div>
     </div>
@@ -386,7 +481,7 @@
       </div>
       <div class="actions"><button type="button" id="bsTest">미리 듣기 / 팝업 테스트</button><span style="flex:1"></span><button type="button" id="bsSave" class="primary">설정 저장</button></div>
     </div>
-    <div class="toolbar"><button type="button" class="primary" id="btnAddBoss">+ 보스 추가</button><span class="legend"><span class="chip">출현 시각은 PC 시계(한국 시간) 기준 · 프로그램이 트레이에 켜져 있어야 알림이 옵니다</span></span></div>
+    <div class="toolbar"><button type="button" class="primary" id="btnAddBoss">+ 보스 추가</button><button type="button" class="ghost" id="btnRestoreBosses" hidden title="지운 기본 보스(카이라·아그로·나흐마)를 다시 넣습니다">기본 보스 복원</button><span class="legend"><span class="chip">카이라·아그로·나흐마는 기본 보스로 들어 있습니다 · 출현 시각은 PC 시계(한국 시간) 기준 · 프로그램이 트레이에 켜져 있어야 알림이 옵니다</span></span></div>
     <div class="bosses" id="bosses"></div>
     <div class="notice" id="bossRecent" hidden></div>
   </section>
@@ -396,6 +491,40 @@
     <div class="appbar" id="contentbar"><span class="st ok"></span><span class="msg nextalert" id="contentNext">다음 알림 계산 중…</span><span class="clock">현재 <b id="contentClock">--:--</b></span></div>
     <div class="notice">음성·팝업 방식, 목소리, 기본 몇 분 전 같은 공통 설정은 <b>보스 알림</b> 탭의 "알림 설정"을 함께 씁니다. 여기서는 컨텐츠별로 켜기, 몇 분 전, 방식만 정합니다. 바꾸면 바로 저장됩니다.</div>
     <div class="bosses" id="contents"></div>
+  </section>
+
+  <!-- ===== 메모장 탭 (exe 앱 모드 전용 · PC에 저장) ===== -->
+  <section class="pane" id="paneMemo" hidden>
+    <div class="toolbar"><button type="button" class="primary" id="btnAddMemo">+ 멘트 추가</button><span class="legend"><span class="chip">자주 쓰는 공대 멘트를 적어 두고 "복사"를 눌러 채팅에 붙여 넣으세요 · 입력하면 자동 저장됩니다</span></span><span style="flex:1"></span><span class="sub" id="memoState" style="margin:0"></span></div>
+    <div class="memos" id="memos"></div>
+  </section>
+
+  <!-- ===== 컨텐츠 시간표 탭 (고정 데이터 · 서버 읽기 없음 · 2026-11-11 정기점검 이후 일정) ===== -->
+  <section class="pane" id="paneTime" hidden>
+    <div class="toolbar">
+      <span class="grp" id="ttGroups" role="group" aria-label="서버 그룹"><button type="button" data-g="1">A그룹</button><button type="button" data-g="2">B그룹</button><button type="button" data-g="3">C그룹</button></span>
+      <span class="legend"><span class="chip">24시간 기준 (KST) · 11월 11일(수) 정기점검 이후 일정 · 오늘 요일은 테두리, 지난 시각은 흐리게</span></span>
+      <span style="flex:1"></span>
+      <span class="sub" id="ttNow" style="margin:0"></span>
+    </div>
+    <div class="tt-layout">
+      <div class="tt-left">
+        <div class="tt-wrap"><table class="tt" id="ttTable"></table></div>
+        <div id="ttLimited"></div>
+        <div class="tt-legend" id="ttLegend"></div>
+        <div id="ttGroupTable"></div>
+      </div>
+      <aside class="tt-match">
+        <div class="mhead"><b>서버 매칭표</b><span class="sub" id="ttMatchPeriod" style="margin:0"></span><span style="flex:1"></span><button type="button" class="ghost" id="btnAtoolOpen" title="아툴 아티팩트 점령 현황 페이지를 엽니다">아툴 열기</button><button type="button" class="ghost" id="btnAtool" title="아툴 페이지를 복사해 붙여 넣으면 21개 매칭의 점령 수가 한 번에 들어갑니다">아툴에서 가져오기</button></div>
+        <div class="atool" id="atoolBox" hidden>
+          <div class="hint">"아툴 열기"로 점령 현황 페이지를 연 뒤 <b>Ctrl+A, Ctrl+C</b>로 전체 복사하고 아래에 <b>Ctrl+V</b>로 붙여 넣으세요. 21개 매칭의 점령 수와 누적 점수가 한 번에 등록되고 모두에게 보입니다.</div>
+          <textarea id="atoolText" rows="4" placeholder="여기에 붙여 넣기 (Ctrl+V)"></textarea>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="sub" id="atoolState" style="margin:0"></span><span style="flex:1"></span><button type="button" id="atoolCancel">닫기</button><button type="button" class="primary" id="atoolSave">등록</button></div>
+        </div>
+        <div id="ttMatch"></div>
+      </aside>
+    </div>
+    <div class="notice">매칭표는 2주마다 바뀝니다 (다음 변경 11.25 점검). 오른쪽 그룹 카드를 누르면 그 그룹 시간표로 바뀌고, 숙제 탭에 등록한 내 캐릭터의 서버는 금색으로 표시됩니다. 아티팩트 보유 수는 "아툴에서 가져오기"로 아툴 페이지를 붙여 넣으면 21개 매칭이 한 번에 등록되고, 가운데 칸을 눌러 직접 고칠 수도 있습니다. 모두에게 보입니다. 이벤트 시간은 게임 공지에 따라 바뀔 수 있습니다.</div>
   </section>
 
   <!-- ===== 파티 탭 ===== -->
@@ -469,7 +598,7 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-10-18 21:05';
+const APP_VERSION = '2026-11-14 매칭표 내 서버 표시 수정';
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -480,6 +609,9 @@ const APP_VERSION = '2026-10-18 21:05';
   let config = { tagNames: DEFAULT_TAGS.slice(), sequence: [], lastReset: null };
   let groups = [];
   let parties = [];
+  let sanct = {};      // 성역 주간 입장권 (exe 가 낫미터에서 읽어 config/sanct 에 올림) · 키: 이름_서버번호
+  let artScores = {};  // 아티팩트 보유 수 (아툴에서 가져오거나 매칭표에서 직접 입력 · config/artifact)
+  let artAtool = null; // 마지막 아툴 등록 정보 {n, date, at, by, count}
   let editing = null;
   let toastTimer = null;
   let loaded = { groups: false, parties: false };
@@ -519,8 +651,30 @@ const APP_VERSION = '2026-10-18 21:05';
     const s = c.charServer || '';
     return serverShorts[s] || s.slice(0, 2);
   }
-  // 윗줄: 캐릭터명 [서버]  /  아랫줄: 직업 · 전투력
-  function cellHtml(c) {
+  // 성역 주간 입장권: 표 제목(루드라·침식·무스펠·비탄)으로 어느 성역인지 정하고, 낫미터가 올린 남은 횟수를 "n/1" 로 표시
+  // 입장권 번호는 낫미터 기록과 파티 완료 기록을 대조해 정한 값 (90000002 루드라 · 04 침식 · 06 무스펠 · 08 비탄)
+  const SANCT_TICKETS = [['루드라', '90000002'], ['침식', '90000004'], ['무스펠', '90000006'], ['비탄', '90000008']];
+  function sanctTicketOf(g) { const t = (g && g.title) || ''; const hit = SANCT_TICKETS.find(x => t.includes(x[0])); return hit ? hit[1] : null; }
+  function sanctFor(c) {
+    if (!c.charName) return null;
+    const list = Object.values(sanct).filter(s => s && s.name === c.charName);
+    if (!list.length) return null;
+    if (list.length === 1) return list[0];
+    const sv = (c.charServer || '').trim(); // 같은 이름이 여러 서버에 있으면 서버로 구분
+    return list.find(s => sv && (s.server === sv || s.serverShort === sv || (s.server || '').startsWith(sv))) || null;
+  }
+  function weekKeyStr(now) { const d = kst(weekStart(now)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
+  function sanctHtml(c, g) {
+    const tid = sanctTicketOf(g); if (!tid) return '';
+    const s = sanctFor(c); if (!s || !s.tickets || s.tickets[tid] == null) return '';
+    // 지난 주 기록이면 주간 초기화로 입장권이 다시 생겼으므로 1/1 로 보되, 아직 이번 주에 확인한 값이 아님을 표시
+    const stale = s.week !== weekKeyStr(Date.now());
+    const rem = stale ? 1 : (+s.tickets[tid] || 0);
+    const when = s.at ? fmtDate(new Date(s.at).toISOString()) : '';
+    return ` · <span class="sanct ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${esc(g.title)} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}">${rem}/1</span>`;
+  }
+  // 윗줄: 캐릭터명 [서버]  /  아랫줄: 직업 · 전투력 · 성역 입장권(n/1)
+  function cellHtml(c, g) {
     if (!c.charName && !c.text) return '<span class="empty">-</span>';
     const top = c.charName
       ? `<span class="nm">${esc(c.charName)}${c.charServer ? `<span class="sv">[${esc(shortServer(c))}]</span>` : ''}</span>`
@@ -529,7 +683,7 @@ const APP_VERSION = '2026-10-18 21:05';
     if (!c.charName) sub = '<span class="sub none">전투력 미등록</span>';
     else if (c.powerError) sub = `<span class="sub err" title="${esc(c.powerError)}">조회 실패</span>`;
     else if (typeof c.power !== 'number') sub = '<span class="sub none">조회 중…</span>';
-    else sub = `<span class="sub" title="${esc(c.charServer || '')}${c.powerAt ? ' · ' + fmtDate(c.powerAt) + ' 조회' : ''}">${c.className ? esc(c.className) + ' · ' : ''}${fmtPower(c.power)}</span>`;
+    else sub = `<span class="sub" title="${esc(c.charServer || '')}${c.powerAt ? ' · ' + fmtDate(c.powerAt) + ' 조회' : ''}">${c.className ? esc(c.className) + ' · ' : ''}${fmtPower(c.power)}${g ? sanctHtml(c, g) : ''}</span>`;
     return top + sub;
   }
   function nextNum() { for (const n of config.sequence) if (doneByNum(n) === false) return n; return null; }
@@ -595,7 +749,7 @@ const APP_VERSION = '2026-10-18 21:05';
       html.push('<div class="currows">' + g.labels.map((lab, i) => {
         const c = p.cells[i] || { text: '', tag: null };
         const t = cellTag(c); const cls = t === null ? '' : `t${t}`;
-        return `<div class="currow"><span class="pl">${esc(lab)}</span><span class="ch ${cls}">${(c.text || c.charName) ? cellHtml(c) : '<span class="empty">없음</span>'}</span></div>`;
+        return `<div class="currow"><span class="pl">${esc(lab)}</span><span class="ch ${cls}">${(c.text || c.charName) ? cellHtml(c, g) : '<span class="empty">없음</span>'}</span></div>`;
       }).join('') + '</div>');
     });
     html.push(`<button type="button" class="primary" id="curDone" ${db ? '' : 'disabled'}>${esc(nxt)}파티 완료 체크</button>`);
@@ -665,7 +819,7 @@ const APP_VERSION = '2026-10-18 21:05';
         const td = document.createElement('td'); td.className = 'c-cell';
         const b = document.createElement('button'); b.type = 'button';
         const t = cellTag(c); b.className = t === null ? '' : `t${t}`;
-        b.innerHTML = cellHtml(c);
+        b.innerHTML = cellHtml(c, g);
         b.title = '수정';
         b.addEventListener('click', () => openEditor({ kind: 'cell', pid: p.id, idx: i }));
         td.appendChild(b); tr.appendChild(td);
@@ -1079,7 +1233,7 @@ const APP_VERSION = '2026-10-18 21:05';
         let patch;
         try {
           const j = await fetchPower({ charName: c.name, charServer: c.server });
-          patch = { cls: j.className || null, power: j.combatPower ?? null, powerAt: new Date().toISOString(), serverShort: j.serverShort || null, charUrl: j.url || null, powerError: null };
+          patch = { cls: j.className || null, power: j.combatPower ?? null, itemLevel: j.itemLevel ?? null, powerAt: new Date().toISOString(), powerSource: 'api', serverShort: j.serverShort || null, charUrl: j.url || null, powerError: null };
           okCount++;
         } catch (e) { patch = { powerError: String(e.message || e) }; failCount++; }
         try { await db.collection('hwChars').doc(c.id).update(patch); Object.assign(c, patch); } catch (e) { console.error(e); }
@@ -1184,7 +1338,7 @@ const APP_VERSION = '2026-10-18 21:05';
     if (!c.name) meta = '<div class="meta">캐릭터명을 입력하세요</div>';
     else if (c.powerError) meta = `<div class="meta err" title="${esc(c.powerError)}">전투력 조회 실패</div>`;
     else if (typeof c.power !== 'number') meta = '<div class="meta">전투력 조회 중…</div>';
-    else meta = `<div class="meta" title="${c.powerAt ? fmtDate(c.powerAt) + ' 조회' : ''}">${c.cls ? esc(c.cls) + ' · ' : ''}${fmtPower(c.power)}</div>`;
+    else meta = `<div class="meta" title="${c.powerSource === 'notmeter' ? '낫미터에서 읽음 · ' : ''}${c.powerAt ? fmtDate(c.powerAt) + ' 기준' : ''}">${c.cls ? esc(c.cls) + ' · ' : ''}${fmtPower(c.power)}${c.itemLevel ? ` · IL ${fmtN(c.itemLevel)}` : ''}</div>`;
     who.innerHTML = `<div class="top"><div class="hnm" title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''}">${c.name ? esc(c.name) : '<span style="color:var(--muted)">이름 없음</span>'}${c.server ? `<span class="sv">[${esc(sv)}]</span>` : ''}</div>
       <button type="button" class="ghost edit-btn" data-act="edit" title="캐릭터 수정">수정</button></div>${meta}`;
     who.querySelector('[data-act="edit"]').addEventListener('click', () => { hwEditing = { aid: a.id, cid: c.id }; renderHw(); });
@@ -1283,19 +1437,24 @@ const APP_VERSION = '2026-10-18 21:05';
   if (APP_HW) document.documentElement.classList.add('app-hw');
   let appOwner = null, appOwnerCustom = false; // 앱 모드: 계정 주인 이름 (exe가 알려줌: 사용자가 정한 이름 또는 PC 이름)
   function showTab(name) {
-    if (!APP_HW && (name === 'boss' || name === 'content')) name = 'hw';
-    $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content';
-    $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content');
-    if (name === 'boss' || name === 'content') loadAlarms();
+    if (!APP_HW && (name === 'boss' || name === 'content' || name === 'memo')) name = 'hw';
+    $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content'; $('paneMemo').hidden = name !== 'memo'; $('paneTime').hidden = name !== 'time';
+    $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content'); $('tabMemo').classList.toggle('on', name === 'memo'); $('tabTime').classList.toggle('on', name === 'time');
+    // 시간표 탭: 그룹을 아직 고르지 않았으면 exe 의 아티팩트 쟁탈전 그룹을 기본값으로 쓰기 위해 알림 설정도 읽어 둠
+    if (name === 'boss' || name === 'content' || (name === 'time' && APP_HW && !ttGroup)) loadAlarms();
+    if (name === 'memo') loadMemos();
+    if (name === 'time') setTimeout(renderTimetable, 0);
     try { localStorage.setItem('aion2.tab', name); } catch (e) { /* ignore */ }
   }
   $('tabHw').addEventListener('click', () => showTab('hw'));
   $('tabParty').addEventListener('click', () => showTab('party'));
   $('tabBoss').addEventListener('click', () => showTab('boss'));
   $('tabContent').addEventListener('click', () => showTab('content'));
+  $('tabMemo').addEventListener('click', () => showTab('memo'));
+  $('tabTime').addEventListener('click', () => showTab('time'));
   $('btnAddAcc').addEventListener('click', hwAddAccount);
   $('btnHwScope').addEventListener('click', () => { hwScopeAll = !hwScopeAll; try { localStorage.setItem('aion2.hwScope', hwScopeAll ? 'all' : 'mine'); } catch (e) { /* ignore */ } renderHw(); });
-  try { const t = localStorage.getItem('aion2.tab'); showTab(t === 'hw' || t === 'boss' || t === 'content' || t === 'party' ? t : (APP_HW ? 'hw' : 'party')); } catch (e) { showTab(APP_HW ? 'hw' : 'party'); }
+  try { const t = localStorage.getItem('aion2.tab'); showTab(['hw', 'boss', 'content', 'party', 'memo', 'time'].includes(t) ? t : (APP_HW ? 'hw' : 'party')); } catch (e) { showTab(APP_HW ? 'hw' : 'party'); }
   renderClock();
   setInterval(() => { renderClock(); if (!odEditing && !hwEditing) renderHw(); }, 30000);
   // 앱 모드: exe 내장 낫미터 동기화 상태 · 자동 실행 설정 · 이 PC 식별
@@ -1325,11 +1484,13 @@ const APP_VERSION = '2026-10-18 21:05';
     const saveOwner = async () => {
       const name = $('ownerInput').value.trim().slice(0, 20);
       if (!name) { $('ownerInput').focus(); return; }
-      const old = appOwner;
+      const old = appOwner, oldWasPcName = !appOwnerCustom;
       try {
         const r = await fetch('/api/owner', { method: 'POST', body: JSON.stringify({ name }) }); const j = await r.json();
         $('ownerPanel').hidden = true;
-        if (db && old && old !== j.owner) {
+        // 계정 주인 이전은 "PC 이름 → 처음 이름 정하기" 때만 합니다.
+        // 이미 이름(예: 다른 사람 이름)이 정해져 있던 상태에서 바꿀 때는 남의 계정을 가져가지 않도록 옮기지 않습니다.
+        if (db && oldWasPcName && old && old !== j.owner) {
           const mine = hwAccounts.filter(a => (a.owner || '') === old);
           if (mine.length) { const batch = db.batch(); mine.forEach(a => batch.update(db.collection('hwAccounts').doc(a.id), { owner: j.owner })); await safeWrite(() => batch.commit()); mine.forEach(a => { a.owner = j.owner; }); }
         }
@@ -1340,6 +1501,82 @@ const APP_VERSION = '2026-10-18 21:05';
     $('ownerInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveOwner(); if (e.key === 'Escape') $('ownerPanel').hidden = true; });
     tickApp(); setInterval(tickApp, 5000);
   }
+
+  // =====================================================================
+  // 메모장 탭 (exe 전용 · PC의 notes.json 에 저장 · Firebase 사용 안 함)
+  // =====================================================================
+  let memos = [], memoSaveTimer = null, memoLoaded = false;
+  async function loadMemos() {
+    if (!APP_HW) return;
+    if (memoLoaded) { renderMemos(); return; }
+    try {
+      const r = await fetch('/api/notes', { cache: 'no-store' }); const j = await r.json();
+      memos = Array.isArray(j.notes) ? j.notes.map(m => ({ id: String(m.id || ('m' + Math.random().toString(36).slice(2, 8))), title: String(m.title || ''), text: String(m.text || '') })) : [];
+      memoLoaded = true; renderMemos();
+    } catch (e) { $('memos').innerHTML = '<div class="notice">프로그램과 연결되지 않았습니다. exe 로 실행해야 메모장을 쓸 수 있습니다.</div>'; }
+  }
+  function saveMemosSoon() { clearTimeout(memoSaveTimer); $('memoState').textContent = '저장 중…'; memoSaveTimer = setTimeout(saveMemos, 600); }
+  async function saveMemos() {
+    clearTimeout(memoSaveTimer);
+    try {
+      const r = await fetch('/api/notes', { method: 'POST', body: JSON.stringify({ notes: memos }) });
+      if (!r.ok) throw new Error(r.status);
+      $('memoState').textContent = '저장됨 ' + hhmm(new Date());
+    } catch (e) { $('memoState').textContent = '저장하지 못했습니다'; toast('메모를 저장하지 못했습니다 (프로그램 연결 확인)'); }
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) { /* ignore */ }
+      ta.remove(); return ok;
+    }
+  }
+  const autoSize = (ta) => { ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 2) + 'px'; };
+  function renderMemos(focusId) {
+    const root = $('memos'); root.replaceChildren();
+    memos.forEach((m, i) => {
+      const card = document.createElement('div'); card.className = 'memo';
+      card.innerHTML = `<div class="mbody">
+          <input type="text" class="mtitle" maxlength="40" placeholder="제목 (선택) · 예: 루드라 공대 공지">
+          <textarea class="mtext" placeholder="멘트를 적으세요. 여러 줄도 됩니다."></textarea>
+          <div class="mlen"></div>
+        </div>
+        <div class="mact">
+          <button type="button" class="primary mcopy" title="멘트를 클립보드에 복사">복사</button>
+          <div class="mmove"><button type="button" class="ghost" data-mv="-1" title="위로" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" class="ghost" data-mv="1" title="아래로" ${i === memos.length - 1 ? 'disabled' : ''}>▼</button></div>
+          <button type="button" class="ghost danger mdel">삭제</button>
+        </div>`;
+      const title = card.querySelector('.mtitle'), ta = card.querySelector('.mtext'), len = card.querySelector('.mlen');
+      title.value = m.title; ta.value = m.text; len.textContent = m.text.length ? `${m.text.length}자` : '';
+      title.addEventListener('input', () => { m.title = title.value; saveMemosSoon(); });
+      ta.addEventListener('input', () => { m.text = ta.value; len.textContent = m.text.length ? `${m.text.length}자` : ''; autoSize(ta); saveMemosSoon(); });
+      const copyBtn = card.querySelector('.mcopy');
+      copyBtn.addEventListener('click', async () => {
+        if (!m.text.trim()) { toast('복사할 멘트가 없습니다'); return; }
+        const ok = await copyText(m.text);
+        if (ok) { copyBtn.textContent = '복사됨 ✓'; copyBtn.classList.add('done'); toast(`${m.title || '멘트'} 복사했습니다`); setTimeout(() => { copyBtn.textContent = '복사'; copyBtn.classList.remove('done'); }, 1200); }
+        else toast('복사하지 못했습니다. 글자를 선택해서 Ctrl+C 로 복사해 주세요.');
+      });
+      card.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
+        const j = i + Number(b.dataset.mv); if (j < 0 || j >= memos.length) return;
+        [memos[i], memos[j]] = [memos[j], memos[i]]; renderMemos(); saveMemosSoon();
+      }));
+      const del = card.querySelector('.mdel'); let armed = false;
+      del.addEventListener('click', () => {
+        if (!armed) { armed = true; del.textContent = '정말 삭제'; setTimeout(() => { armed = false; del.textContent = '삭제'; }, 3000); return; }
+        memos = memos.filter(x => x.id !== m.id); renderMemos(); saveMemos(); toast('삭제했습니다');
+      });
+      root.appendChild(card);
+      requestAnimationFrame(() => autoSize(ta));
+      if (focusId === m.id) setTimeout(() => ta.focus(), 0);
+    });
+    if (!memos.length) { const e = document.createElement('div'); e.className = 'notice'; e.textContent = '아직 멘트가 없습니다. "+ 멘트 추가"를 눌러 자주 쓰는 공대 멘트를 적어 두세요.'; root.appendChild(e); }
+  }
+  $('btnAddMemo').addEventListener('click', () => {
+    if (!memoLoaded) { toast('프로그램과 연결 중입니다'); return; }
+    const id = 'm' + Date.now().toString(36); memos.push({ id, title: '', text: '' }); renderMemos(id); saveMemosSoon();
+  });
 
   // =====================================================================
   // 보스 알림 탭 (exe 전용 · 설정은 exe 옆 alarms.json)
@@ -1353,6 +1590,7 @@ const APP_VERSION = '2026-10-18 21:05';
       const r = await fetch('/api/alarms', { cache: 'no-store' }); const j = await r.json();
       alarmCfg = { settings: j.settings || {}, bosses: j.bosses || [], contents: j.contents || [] }; alarmVoices = j.voices || [];
       fillSettings(); renderBosses(j.recentAlerts || []); renderContents();
+      if (!$('paneTime').hidden) renderTimetable();
     } catch (e) { $('bossNext').textContent = '프로그램과 연결되지 않았습니다 (exe 로 실행해야 알림을 쓸 수 있습니다)'; $('contentNext').textContent = $('bossNext').textContent; }
   }
   function fillSettings() {
@@ -1392,21 +1630,32 @@ const APP_VERSION = '2026-10-18 21:05';
     }
     return best;
   }
+  // 24시간 매시 같은 분이면 그 분("00", "30")을, 아니면 null
+  function hourlyMinute(times) {
+    if (!times || times.length !== 24) return null;
+    const mm = times[0].slice(3);
+    return times.every((t, i) => t === `${String(i).padStart(2, '0')}:${mm}`) ? mm : null;
+  }
   function renderContents() {
     const now = new Date(); $('contentClock').textContent = fmtKst(now.getTime());
     const root = $('contents'); root.replaceChildren();
-    const group = alarmCfg.settings.artifactGroup || 1;
+    const group = alarmCfg.settings.artifactGroup || 1; const GL = ['A', 'B', 'C'];
+    // 기간 한정 컨텐츠: until("yyyy-MM-dd HH:mm", 한국 시간)이 지나면 종료 표시
+    const expired = (c) => !!c.until && Date.parse(c.until.replace(' ', 'T') + ':00+09:00') <= now.getTime();
     let soonest = null;
     (alarmCfg.contents || []).forEach(c => {
-      const row = document.createElement('div'); row.className = 'boss' + (c.enabled ? '' : ' off');
-      const ns = c.enabled ? nextSpawnDays(c, now) : null;
+      const over = expired(c);
+      const row = document.createElement('div'); row.className = 'boss' + (c.enabled && !over ? '' : ' off');
+      const ns = c.enabled && !over ? nextSpawnDays(c, now) : null;
       if (ns && (!soonest || ns < soonest.at)) soonest = { at: ns, b: c };
       const daysTxt = (c.days && c.days.length) ? c.days.map(d => DAY_KO[d]).join('/') : '매일';
       const nextStr = ns ? ns.toTimeString().slice(0, 5) : '';
-      const isArtifact = c.key === 'artifact';
-      row.innerHTML = `<div><div class="bname">${esc(c.name)}</div><div class="bmeta">${isArtifact ? `그룹 ${group} 기준 · ` : ''}${esc(c.memo || '')}</div>
-          ${isArtifact ? `<div class="grp" style="margin-top:6px" title="서버가 속한 그룹을 고르세요">${[1, 2, 3].map(g => `<button type="button" data-g="${g}" class="${g === group ? 'on' : ''}">그룹 ${g}</button>`).join('')}</div>` : ''}</div>
-        <div class="times"><span class="days">${daysTxt}</span>${(c.times || []).map(t => `<span class="${t === nextStr && ns && ns.toDateString() === now.toDateString() ? 'next' : ''}">${t}</span>`).join('')}${ns ? `<span class="days" style="margin-left:6px">다음 ${DAY_KO[ns.getDay()]} ${nextStr}</span>` : ''}</div>
+      const isGrouped = !!c.grouped;
+      row.innerHTML = `<div><div class="bname">${esc(c.name)}${c.until ? `<span class="tag">${over ? '종료됨' : '기간 한정'}</span>` : ''}</div><div class="bmeta">${isGrouped ? `${GL[group - 1]}그룹 기준 · ` : ''}${esc(c.memo || '')}</div>
+          ${isGrouped ? `<div class="grp" style="margin-top:6px" title="서버가 속한 그룹을 고르세요 (컨텐츠 시간표 탭의 매칭표 참고)">${[1, 2, 3].map(g => `<button type="button" data-g="${g}" class="${g === group ? 'on' : ''}">${GL[g - 1]}그룹</button>`).join('')}</div>` : ''}</div>
+        <div class="times"><span class="days">${daysTxt}</span>${hourlyMinute(c.times) !== null
+          ? `<span>매시 ${hourlyMinute(c.times)}분</span>${ns ? `<span class="next">다음 ${nextStr}</span>` : ''}`
+          : (c.times || []).map(t => `<span class="${t === nextStr && ns && ns.toDateString() === now.toDateString() ? 'next' : ''}">${t}</span>`).join('') + (ns ? `<span class="days" style="margin-left:6px">다음 ${DAY_KO[ns.getDay()]} ${nextStr}</span>` : '')}</div>
         <div class="ctl">
           <label class="task ${c.enabled ? 'done' : ''}"><input type="checkbox" class="en" ${c.enabled ? 'checked' : ''}><span class="t">알림</span></label>
           <label>몇 분 전 <input type="text" class="ld" value="${esc(c.leads || '')}" placeholder="기본 ${alarmCfg.settings.lead ?? 5}"></label>
@@ -1418,7 +1667,7 @@ const APP_VERSION = '2026-10-18 21:05';
       const ld = row.querySelector('.ld');
       const saveLead = () => { const v = ld.value.replace(/[^0-9,\s/]/g, '').trim(); if (v !== (c.leads || '')) { c.leads = v; saveAlarms(`${c.name} 알림 시각 저장`); } };
       ld.addEventListener('change', saveLead); ld.addEventListener('keydown', (e) => { if (e.key === 'Enter') { saveLead(); ld.blur(); } });
-      row.querySelectorAll('.grp button').forEach(b => b.addEventListener('click', () => { alarmCfg.settings.artifactGroup = +b.dataset.g; saveAlarms(`아티팩트 쟁탈전 그룹 ${b.dataset.g} (${b.dataset.g === '1' ? '21:20' : b.dataset.g === '2' ? '21:50' : '22:20'} 시작)`); }));
+      row.querySelectorAll('.grp button').forEach(b => b.addEventListener('click', () => { const g = +b.dataset.g; alarmCfg.settings.artifactGroup = g; saveAlarms(`서버 그룹 ${GL[g - 1]} · 아티팩트 점령전·나흐마 ${g === 1 ? '22:00' : g === 2 ? '22:30' : '23:00'} 시작`); }));
       root.appendChild(row);
     });
     if (soonest) {
@@ -1433,30 +1682,93 @@ const APP_VERSION = '2026-10-18 21:05';
     (b.times || []).forEach(t => { const [h, m] = t.split(':').map(Number); const d = new Date(now); d.setHours(h, m, 0, 0); if (d <= now) d.setDate(d.getDate() + 1); if (!best || d < best) best = d; });
     return best;
   }
+  // ---- 처치 후 리젠 보스 도우미 ----
+  let bossKillEditing = null;
+  const isRespawn = (b) => b.type === 'respawn';
+  const hhmm = (d) => d.toTimeString().slice(0, 5);
+  function dayPrefix(d, now) { now = now || new Date(); if (d.toDateString() === now.toDateString()) return ''; const t = new Date(now); t.setDate(t.getDate() + 1); if (d.toDateString() === t.toDateString()) return '내일 '; const y = new Date(now); y.setDate(y.getDate() - 1); if (d.toDateString() === y.toDateString()) return '어제 '; return `${d.getMonth() + 1}/${d.getDate()} `; }
+  function respawnAt(b) { return (b.killedAt > 0 && b.respawnMin > 0) ? new Date(b.killedAt + b.respawnMin * 60000) : null; }
+  function fmtDur(min) { min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`; }
+  // "2:30" → 150, "90" → 90, "2시간 30분" / "2h30m" → 150
+  function parseDur(s) {
+    s = (s || '').trim(); let m;
+    if ((m = s.match(/^(\d{1,3}):(\d{1,2})$/))) return +m[1] * 60 + +m[2];
+    if (/^\d+$/.test(s)) return +s;
+    const h = s.match(/(\d+)\s*(시간|h)/i), mi = s.match(/(\d+)\s*(분|m)/i);
+    return (h ? +h[1] * 60 : 0) + (mi ? +mi[1] : 0);
+  }
+  async function killBoss(b, opts) {
+    try {
+      const r = await fetch('/api/alarms/kill', { method: 'POST', body: JSON.stringify({ id: b.id, at: (opts && opts.at) || 0, clear: !!(opts && opts.clear) }) });
+      const j = await r.json();
+      alarmCfg = { settings: j.settings || alarmCfg.settings, bosses: j.bosses || [], contents: j.contents || alarmCfg.contents };
+      bossKillEditing = null; renderBosses(j.recentAlerts || []);
+      const nb = alarmCfg.bosses.find(x => x.id === b.id); const sp = nb && respawnAt(nb);
+      toast(opts && opts.clear ? `${b.name} 처치 기록을 지웠습니다` : `${b.name} 처치 기록 · 다음 출현 ${sp ? dayPrefix(sp) + hhmm(sp) : '-'}`);
+    } catch (e) { toast('프로그램과 연결되지 않았습니다'); }
+  }
+
   function renderBosses(recent) {
     const now = new Date(); $('bossClock').textContent = fmtKst(now.getTime());
     const root = $('bosses'); root.replaceChildren();
     let soonest = null;
     alarmCfg.bosses.forEach(b => {
       const row = document.createElement('div'); row.className = 'boss' + (b.enabled === false ? ' off' : '');
-      const ns = b.enabled !== false ? nextSpawnDays(b, now) : null;
-      if (ns && (!soonest || ns < soonest.at)) soonest = { at: ns, b };
       const leads = b.leads || String(alarmCfg.settings.lead ?? 5);
-      const nextStr = ns ? ns.toTimeString().slice(0, 5) : '';
-      const daysTxt = (b.days && b.days.length) ? [1, 2, 3, 4, 5, 6, 0].filter(d => b.days.includes(d)).map(d => DAY_KO[d]).join('/') : '매일';
-      row.innerHTML = `<div><div class="bname">${esc(b.name || '(이름 없음)')}</div><div class="bmeta">${leads.split(/[,\s/]+/).filter(Boolean).map(x => x + '분 전').join(' · ')} · ${BOSS_MODE_LABEL[b.mode] || '기본 방식'}${b.memo ? ' · ' + esc(b.memo) : ''}</div></div>
-        <div class="times"><span class="days">${daysTxt}</span>${(b.times || []).map(t => `<span class="${t === nextStr && ns && ns.toDateString() === now.toDateString() ? 'next' : ''}">${t}</span>`).join('') || '<span style="color:var(--muted)">출현 시각 없음</span>'}${ns ? `<span class="days" style="margin-left:6px">다음 ${DAY_KO[ns.getDay()]} ${nextStr}</span>` : ''}</div>
-        <div class="bact"><label class="task ${b.enabled !== false ? 'done' : ''}" title="알림 켜기/끄기"><input type="checkbox" ${b.enabled !== false ? 'checked' : ''}><span class="t">알림</span></label><button type="button" class="ghost" data-act="edit">수정</button></div>`;
-      row.querySelector('input[type="checkbox"]').addEventListener('change', (e) => { b.enabled = e.target.checked; saveAlarms(b.enabled ? `${b.name} 알림 켬` : `${b.name} 알림 끔`); });
-      row.querySelector('[data-act="edit"]').addEventListener('click', () => { bossEditing = b.id; renderBosses(recent); });
+      const pre = b.key ? `기본 보스${b.grouped ? ` · ${['A', 'B', 'C'][(alarmCfg.settings.artifactGroup || 1) - 1]}그룹 기준` : ''} · ` : '';
+      const meta = `${pre}${leads.split(/[,\s/]+/).filter(Boolean).map(x => x + '분 전').join(' · ')} · ${BOSS_MODE_LABEL[b.mode] || '기본 방식'}${b.memo ? ' · ' + esc(b.memo) : ''}`;
+      const toggle = `<label class="task ${b.enabled !== false ? 'done' : ''}" title="알림 켜기/끄기"><input type="checkbox" class="en" ${b.enabled !== false ? 'checked' : ''}><span class="t">알림</span></label>`;
+
+      if (isRespawn(b)) {
+        const sp = respawnAt(b); const killed = b.killedAt > 0 ? new Date(b.killedAt) : null;
+        if (b.enabled !== false && sp && sp > now && (!soonest || sp < soonest.at)) soonest = { at: sp, b };
+        let status;
+        if (!killed) status = '<span class="days">처치 기록 없음 · 잡으면 "처치"를 누르세요</span>';
+        else if (sp > now) status = `<span class="next">다음 출현 ${dayPrefix(sp, now)}${hhmm(sp)}</span><span class="days">${fmtLeft(sp - now)} 후 · 처치 ${dayPrefix(killed, now)}${hhmm(killed)}</span>`;
+        else status = `<span class="next" style="border-color:var(--done);color:var(--done)">출현 중 · ${dayPrefix(sp, now)}${hhmm(sp)} 출현</span><span class="days">잡으면 다시 "처치"</span>`;
+        row.innerHTML = `<div><div class="bname">${esc(b.name || '(이름 없음)')}</div><div class="bmeta">처치 후 리젠 ${fmtDur(b.respawnMin || 0)} · ${meta}</div></div>
+          <div class="times">${status}</div>
+          <div class="bact"><button type="button" class="primary kill" data-act="kill" title="지금 시각으로 처치 기록">처치</button><button type="button" class="ghost" data-act="ktime" title="처치 시각을 직접 입력하거나 지웁니다">시각 수정</button>${toggle}<button type="button" class="ghost" data-act="edit">수정</button></div>`;
+        row.querySelector('[data-act="kill"]').addEventListener('click', () => killBoss(b));
+        row.querySelector('[data-act="ktime"]').addEventListener('click', () => { bossKillEditing = bossKillEditing === b.id ? null : b.id; bossEditing = null; renderBosses(recent); });
+        if (bossKillEditing === b.id) {
+          const ke = document.createElement('div'); ke.className = 'heditor'; ke.style.gridColumn = '1 / -1';
+          ke.innerHTML = `<div class="row"><span class="sub" style="margin:0">처치한 시각 (HH:MM · 지금보다 늦으면 어제로 봅니다)</span></div>
+            <div class="row"><input type="text" class="kt grow" maxlength="5" placeholder="예: 14:35"><button type="button" class="ghost danger" data-act="kclear">기록 지우기</button><button type="button" data-act="kcancel">취소</button><button type="button" class="primary" data-act="ksave">저장</button></div>`;
+          const inp = ke.querySelector('.kt'); if (killed) inp.value = hhmm(killed);
+          const saveK = () => {
+            const m = inp.value.trim().match(/^(\d{1,2}):?(\d{2})$/); if (!m || +m[1] > 23 || +m[2] > 59) { toast('HH:MM 형식으로 입력하세요'); return; }
+            const d = new Date(); d.setHours(+m[1], +m[2], 0, 0); if (d > new Date()) d.setDate(d.getDate() - 1);
+            killBoss(b, { at: d.getTime() });
+          };
+          ke.querySelector('[data-act="ksave"]').addEventListener('click', saveK);
+          ke.querySelector('[data-act="kclear"]').addEventListener('click', () => killBoss(b, { clear: true }));
+          ke.querySelector('[data-act="kcancel"]').addEventListener('click', () => { bossKillEditing = null; renderBosses(recent); });
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveK(); if (e.key === 'Escape') { bossKillEditing = null; renderBosses(recent); } });
+          row.appendChild(ke); setTimeout(() => { inp.focus(); inp.select(); }, 0);
+        }
+      } else {
+        const ns = b.enabled !== false ? nextSpawnDays(b, now) : null;
+        if (ns && (!soonest || ns < soonest.at)) soonest = { at: ns, b };
+        const nextStr = ns ? hhmm(ns) : '';
+        const daysTxt = (b.days && b.days.length) ? [1, 2, 3, 4, 5, 6, 0].filter(d => b.days.includes(d)).map(d => DAY_KO[d]).join('/') : '매일';
+        row.innerHTML = `<div><div class="bname">${esc(b.name || '(이름 없음)')}</div><div class="bmeta">${meta}</div></div>
+          <div class="times"><span class="days">${daysTxt}</span>${(b.times || []).map(t => `<span class="${t === nextStr && ns && ns.toDateString() === now.toDateString() ? 'next' : ''}">${t}</span>`).join('') || '<span style="color:var(--muted)">출현 시각 없음</span>'}${ns ? `<span class="days" style="margin-left:6px">다음 ${DAY_KO[ns.getDay()]} ${nextStr}</span>` : ''}</div>
+          <div class="bact">${toggle}<button type="button" class="ghost" data-act="edit">수정</button></div>`;
+      }
+      row.querySelector('.en').addEventListener('change', (e) => { b.enabled = e.target.checked; saveAlarms(b.enabled ? `${b.name} 알림 켬` : `${b.name} 알림 끔`); });
+      row.querySelector('[data-act="edit"]').addEventListener('click', () => { bossEditing = b.id; bossKillEditing = null; renderBosses(recent); });
       if (bossEditing === b.id) row.appendChild(buildBossEditor(b));
       root.appendChild(row);
     });
     if (!alarmCfg.bosses.length) { const e = document.createElement('div'); e.className = 'notice'; e.textContent = '등록된 보스가 없습니다. "+ 보스 추가"를 눌러 보스 이름과 출현 시각을 넣으세요.'; root.appendChild(e); }
+    $('btnRestoreBosses').hidden = ['kaira', 'agro', 'nahma'].every(k => alarmCfg.bosses.some(b => b.key === k));
     if (soonest) {
       const leads = (soonest.b.leads || String(alarmCfg.settings.lead ?? 5)).split(/[,\s/]+/).filter(Boolean).map(Number);
       const lead = Math.max(...leads, 0); const alertAt = new Date(soonest.at.getTime() - lead * 60000);
-      $('bossNext').innerHTML = `다음 알림 <b>${esc(soonest.b.name)}</b> · 출현 ${soonest.at.toTimeString().slice(0, 5)} · 알림 ${alertAt.toTimeString().slice(0, 5)} (${fmtLeft(alertAt - now)} 후)`;
+      $('bossNext').innerHTML = alertAt > now
+        ? `다음 알림 <b>${esc(soonest.b.name)}</b> · 출현 ${dayPrefix(soonest.at, now)}${hhmm(soonest.at)} · 알림 ${dayPrefix(alertAt, now)}${hhmm(alertAt)} (${fmtLeft(alertAt - now)} 후)`
+        : `다음 출현 <b>${esc(soonest.b.name)}</b> · ${dayPrefix(soonest.at, now)}${hhmm(soonest.at)} (${fmtLeft(soonest.at - now)} 후)`;
     } else $('bossNext').textContent = '예정된 알림이 없습니다';
     const rc = $('bossRecent'); rc.hidden = !recent.length; rc.textContent = recent.length ? '최근 알림: ' + recent.slice(0, 5).join(' · ') : '';
   }
@@ -1464,9 +1776,16 @@ const APP_VERSION = '2026-10-18 21:05';
     const ed = document.createElement('div'); ed.className = 'heditor'; ed.style.gridColumn = '1 / -1';
     ed.innerHTML = `<div class="two">
         <label>보스 이름 <input type="text" class="bn" maxlength="30" placeholder="예: 가르바"></label>
-        <label>출현 시각 (여러 개는 쉼표: 12:00, 18:00, 21:30) <input type="text" class="bt" placeholder="12:00, 18:00"></label>
+        <label>알림 기준 <span class="row btype"></span></label>
       </div>
-      <label style="display:grid;gap:4px;font-size:12px;color:var(--muted)">출현 요일 <span class="row bdays"></span></label>
+      <div class="fixed-only" style="display:grid;gap:8px">
+        <label>출현 시각 (여러 개는 쉼표: 12:00, 18:00, 21:30) <input type="text" class="bt" placeholder="12:00, 18:00"></label>
+        <label style="display:grid;gap:4px;font-size:12px;color:var(--muted)">출현 요일 <span class="row bdays"></span></label>
+      </div>
+      <div class="respawn-only" style="display:grid;gap:6px">
+        <label>리젠 시간 (예: 2:30 = 2시간 30분 · 90 = 90분 · 1시간 20분) <input type="text" class="br" placeholder="2:30"></label>
+        <div class="hint">보스 카드의 "처치" 버튼을 누른 시각부터 리젠 시간이 흐르고, 출현 몇 분 전에 알림이 옵니다. 처치 시각은 "시각 수정"으로 나중에 고칠 수도 있습니다.</div>
+      </div>
       <div class="two">
         <label>몇 분 전 알림 (비우면 기본값 · 여러 개는 쉼표: 10,3 · 0은 출현 시각) <input type="text" class="bl" placeholder="기본값 사용"></label>
         <label>알림 방식 <select class="bm"><option value="">기본 방식</option><option value="both">팝업+음성</option><option value="toast">팝업만</option><option value="tts">음성만</option></select></label>
@@ -1487,10 +1806,40 @@ const APP_VERSION = '2026-10-18 21:05';
       }));
     };
     drawDays();
+    // 알림 기준 토글: 고정 시각 / 처치 후 리젠
+    let type = isRespawn(b) ? 'respawn' : '';
+    ed.querySelector('.br').value = b.respawnMin ? `${Math.floor(b.respawnMin / 60)}:${String(b.respawnMin % 60).padStart(2, '0')}` : '';
+    const typeBox = ed.querySelector('.btype');
+    const drawType = () => {
+      typeBox.innerHTML = `<button type="button" class="pick ${type === '' ? 'on' : ''}" data-t="">고정 시각</button><button type="button" class="pick ${type === 'respawn' ? 'on' : ''}" data-t="respawn">처치 후 리젠</button>`;
+      typeBox.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { type = btn.dataset.t; drawType(); }));
+      ed.querySelector('.fixed-only').hidden = type === 'respawn'; ed.querySelector('.respawn-only').hidden = type !== 'respawn';
+    };
+    drawType();
+    if (b.key) {
+      // 기본 보스: 이름·출현 시각·요일·알림 기준은 프로그램이 관리 (나흐마는 컨텐츠 알림 탭의 서버 그룹을 따름)
+      ed.querySelector('.bn').disabled = true; ed.querySelector('.bt').disabled = true;
+      typeBox.innerHTML = '<span class="sub" style="margin:0">고정 시각 · 기본 보스</span>';
+      daysBox.querySelectorAll('button').forEach(x => { x.disabled = true; });
+      const hint = document.createElement('div'); hint.className = 'hint';
+      hint.textContent = b.grouped ? '기본 보스의 출현 시각은 프로그램이 관리합니다. 나흐마 시각은 컨텐츠 알림 탭의 서버 그룹(A/B/C)을 따릅니다. 몇 분 전·방식·메모만 바꿀 수 있습니다.' : '기본 보스의 출현 시각·요일은 프로그램이 관리합니다. 몇 분 전·방식·메모만 바꿀 수 있고, 지우면 "기본 보스 복원"으로 되돌릴 수 있습니다.';
+      ed.querySelector('.fixed-only').appendChild(hint);
+    }
     const save = () => {
-      const name = ed.querySelector('.bn').value.trim(); const times = parseTimes(ed.querySelector('.bt').value);
-      if (!name) { toast('보스 이름을 입력하세요'); return; } if (!times.length) { toast('출현 시각을 HH:MM 형식으로 하나 이상 입력하세요'); return; }
-      Object.assign(b, { name, times, days: days.slice().sort(), leads: ed.querySelector('.bl').value.replace(/[^0-9,\s/]/g, '').trim(), mode: ed.querySelector('.bm').value, memo: ed.querySelector('.bmemo').value.trim() });
+      const opts = { leads: ed.querySelector('.bl').value.replace(/[^0-9,\s/]/g, '').trim(), mode: ed.querySelector('.bm').value, memo: ed.querySelector('.bmemo').value.trim() };
+      if (b.key) { Object.assign(b, opts); bossEditing = null; saveAlarms(`${b.name} 저장`); return; }
+      const name = ed.querySelector('.bn').value.trim();
+      if (!name) { toast('보스 이름을 입력하세요'); return; }
+      const common = { name, type, ...opts };
+      if (type === 'respawn') {
+        const respawnMin = parseDur(ed.querySelector('.br').value);
+        if (!respawnMin || respawnMin > 7 * 1440) { toast('리젠 시간을 입력하세요 (예: 2:30 또는 150)'); return; }
+        Object.assign(b, common, { respawnMin });
+      } else {
+        const times = parseTimes(ed.querySelector('.bt').value);
+        if (!times.length) { toast('출현 시각을 HH:MM 형식으로 하나 이상 입력하세요'); return; }
+        Object.assign(b, common, { times, days: days.slice().sort() });
+      }
       bossEditing = null; saveAlarms(`${name} 저장`);
     };
     ed.querySelector('[data-act="save"]').addEventListener('click', save);
@@ -1500,7 +1849,8 @@ const APP_VERSION = '2026-10-18 21:05';
     setTimeout(() => ed.querySelector('.bn').focus(), 0);
     return ed;
   }
-  $('btnAddBoss').addEventListener('click', () => { const id = 'b' + Date.now().toString(36); alarmCfg.bosses.push({ id, name: '', times: [], days: [], leads: '', mode: '', enabled: true, memo: '' }); bossEditing = id; renderBosses([]); });
+  $('btnAddBoss').addEventListener('click', () => { const id = 'b' + Date.now().toString(36); alarmCfg.bosses.push({ id, name: '', type: '', respawnMin: 0, killedAt: 0, times: [], days: [], leads: '', mode: '', enabled: true, memo: '' }); bossEditing = id; bossKillEditing = null; renderBosses([]); });
+  $('btnRestoreBosses').addEventListener('click', () => { alarmCfg.settings.seeded = []; saveAlarms('기본 보스(카이라·아그로·나흐마)를 다시 넣었습니다'); });
   $('bsSave').addEventListener('click', () => saveAlarms('알림 설정을 저장했습니다'));
   $('bsTest').addEventListener('click', async () => {
     const s = readSettings();
@@ -1585,6 +1935,9 @@ const APP_VERSION = '2026-10-18 21:05';
       if (first) setTimeout(() => refreshPowers(false), 500); // 페이지를 열 때 오래된 전투력만 자동 갱신
     }, (e) => { console.error(e); showNotice('데이터베이스에 연결하지 못했습니다: ' + esc(e.message), true); });
     loadServerList();
+    // 성역 주간 입장권 (exe 가 올림) · 아티팩트 보유 수 (매칭표에서 입력)
+    db.collection('config').doc('sanct').onSnapshot((snap) => { sanct = (snap.exists && snap.data().chars) || {}; render(); }, (e) => console.error(e));
+    db.collection('config').doc('artifact').onSnapshot((snap) => { const d = snap.exists ? snap.data() : {}; artScores = d.scores || {}; artAtool = d.atool || null; if (!$('paneTime').hidden) renderTimetable(); }, (e) => console.error(e));
 
     // 숙제 탭 데이터
     db.collection('hwAccounts').onSnapshot((snap) => {
@@ -1599,9 +1952,206 @@ const APP_VERSION = '2026-10-18 21:05';
       if (hwEditing && hwEditing.cid && !hwChars.some(c => c.id === hwEditing.cid)) hwEditing = null;
       if (odEditing && !hwChars.some(c => c.id === odEditing.cid)) odEditing = null;
       renderHw();
+      if (!$('paneTime').hidden) renderTimetable(); // 내 서버 표시 · 기본 그룹은 숙제 탭 캐릭터의 서버를 따름
       if (first) setTimeout(() => refreshHwPowers(false), 800);
     }, (e) => { console.error(e); showNotice('숙제 데이터에 연결하지 못했습니다: ' + esc(e.message), true); });
   }
+
+  // =====================================================================
+  // 컨텐츠 시간표 탭 (고정 데이터 · 서버 읽기 없음) · 2026-11-11 정기점검 이후 일정
+  // 그룹(A/B/C)에 따라 아티팩트 점령전·수호신장 나흐마 시각만 달라지고 나머지는 공통
+  // =====================================================================
+  const TT_DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  const TT_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 표는 월요일부터 일요일까지
+  const TT_GL = ['A', 'B', 'C'];
+  const TT_ALL = [0, 1, 2, 3, 4, 5, 6];
+  const TT_KINDS = {
+    kaira: { name: '감시자 카이라', short: '카이라', icon: '◈' },
+    agro: { name: '정령왕 아그로', short: '아그로', icon: '♨' },
+    outland: { name: '어비스 아웃랜드', short: '아웃랜드', icon: '◎' },
+    abyss: { name: '어비스 균열지대', short: '균열지대', icon: '✪' },
+    arti: { name: '아티팩트 점령전', short: '아티팩트', icon: '✦' },
+    nahma: { name: '수호신장 나흐마', short: '나흐마', icon: '♛' },
+    shugo: { name: '욕심쟁이 슈고 대소동', short: '슈고 대소동', icon: '✿' },
+  };
+  const TT_GROUP_TIME = { 1: '22:00', 2: '22:30', 3: '23:00' };
+  const TT_SHUGO_UNTIL = Date.parse('2026-12-02T05:00:00+09:00'); // 12.02 점검 전까지
+  // 서버 매칭표 (2주마다 바뀜 · 번호, 서부, 동부)
+  const TT_MATCH = { from: '2026.11.11', to: '2026.11.25', groups: {
+    1: [[1, '시엘', '지켈'], [4, '카이시넬', '루미엘'], [7, '아리엘', '네몬'], [10, '나니아', '젠카카'], [13, '페르노스', '콰이링'], [16, '카사카', '타하바타'], [19, '챈가룽', '히타니에']],
+    2: [[2, '바이젤', '바바룽'], [5, '마르쿠탄', '이스할겐'], [8, '프레기온', '코치룽'], [11, '루드라', '브리트라'], [14, '오다르', '인드나흐'], [17, '바카르마', '네자칸'], [20, '이슈타르', '이스라펠']],
+    3: [[3, '트리니엘', '아스펠'], [6, '유스티엘', '에레슈키갈'], [9, '메스람타에다', '울고른'], [12, '무닌', '파프니르'], [15, '다미누', '루터스'], [18, '크로메데', '하달'], [21, '포에타', '티아마트']],
+  } };
+  function ttSchedule(group) {
+    const gt = TT_GROUP_TIME[group] || TT_GROUP_TIME[1]; const gl = TT_GL[group - 1] || 'A';
+    return [
+      { kind: 'kaira', days: TT_ALL, times: ['01:00', '09:00', '13:00', '21:00'], dayTxt: '매일 4회' },
+      { kind: 'agro', days: TT_ALL, times: ['09:00', '21:00'], dayTxt: '매일 2회 · 고정 시각' },
+      { kind: 'outland', days: TT_ALL, times: ['11:10', '20:10'], spans: [['11:10', '13:40'], ['20:10', '23:40']], dayTxt: '매일 2회 운영', extra: '운영 시간 내 30분마다 입장 가능' },
+      { kind: 'abyss', days: [2, 4], times: ['22:00'], dayTxt: '화 · 목' },
+      { kind: 'arti', days: [3, 6], times: [gt], dayTxt: `수 · 토 · ${gl}그룹` },
+      { kind: 'nahma', days: [5, 0], times: [gt], dayTxt: `금 · 일 · ${gl}그룹` },
+      { kind: 'shugo', days: TT_ALL, times: ['12:30', '18:30', '23:30'], limited: true, until: TT_SHUGO_UNTIL, dayTxt: '매일 3회', period: '11.11 점검 후 ~ 12.02 점검 전 · 차원 침공 대체' },
+    ];
+  }
+  function ttGroupOfServer(server) { server = (server || '').trim(); if (!server) return 0; for (const g of [1, 2, 3]) if (TT_MATCH.groups[g].some(r => r[1] === server || r[2] === server)) return g; return 0; }
+  // 내 캐릭터가 있는 서버 (숙제 탭 캐릭터 기준 · 내 계정이 없으면 전체)
+  function ttMyServers() {
+    const me = ownerKey(); let accs = hwAccounts.filter(a => me && (a.owner || '') === me); if (!accs.length) accs = hwAccounts;
+    const ids = new Set(accs.map(a => a.id));
+    return [...new Set(hwChars.filter(c => c.server && ids.has(c.account)).map(c => c.server.trim()))];
+  }
+  let ttGroup = 0; // 0 = 아직 고르지 않음 → 내 서버의 그룹, 없으면 exe 알림 탭의 서버 그룹, 그것도 없으면 A
+  try { ttGroup = [1, 2, 3].includes(+localStorage.getItem('aion2.ttGroup')) ? +localStorage.getItem('aion2.ttGroup') : 0; } catch (e) { /* ignore */ }
+  function ttAutoGroup() { const gs = [...new Set(ttMyServers().map(ttGroupOfServer).filter(Boolean))]; return gs.length === 1 ? gs[0] : 0; }
+  function ttCurrentGroup() { return ttGroup || ttAutoGroup() || (APP_HW && [1, 2, 3].includes(+alarmCfg.settings.artifactGroup) ? +alarmCfg.settings.artifactGroup : 1); }
+  function ttSetGroup(g) { ttGroup = g; try { localStorage.setItem('aion2.ttGroup', String(g)); } catch (e) { /* ignore */ } renderTimetable(); }
+  const scoreKey = (g, no) => `${TT_MATCH.from}|${g}|${no}`; // 매칭 기간 + 그룹 + 매칭 번호
+  const ttMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  // 지금 이후 가장 가까운 컨텐츠 (같은 시각에 여러 개면 모두) · 최대 일주일 탐색
+  function ttNext(sched, now) {
+    const d = kst(now); const todayDow = d.getUTCDay(); const nowMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+    for (let off = 0; off <= 7; off++) {
+      const dow = (todayDow + off) % 7; const items = [];
+      sched.forEach(s => { if (!s.days.includes(dow)) return; s.times.forEach(t => { const m = ttMin(t); if (off === 0 && m <= nowMin) return; items.push({ kind: s.kind, time: t, dow, off, diff: off * 1440 + m - nowMin }); }); });
+      if (items.length) { items.sort((a, b) => a.diff - b.diff); return items.filter(x => x.diff === items[0].diff); }
+    }
+    return [];
+  }
+  function ttFmtDiff(min) {
+    const dd = Math.floor(min / 1440), hh = Math.floor((min % 1440) / 60), mm = min % 60;
+    if (dd) return `${dd}일 ${hh}시간`;
+    if (hh) return mm ? `${hh}시간 ${mm}분` : `${hh}시간`;
+    return `${mm}분`;
+  }
+  function renderTimetable() {
+    const group = ttCurrentGroup(); const sched = ttSchedule(group);
+    const now = Date.now(); const d = kst(now); const todayDow = d.getUTCDay(); const nowMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+    const active = sched.filter(s => !s.until || now < s.until);
+    $('ttGroups').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.g === group));
+    const nx = ttNext(active, now);
+    const isNext = (kind, time, dow) => nx.some(x => x.kind === kind && x.time === time && (dow == null || x.dow === dow) && x.off < 7);
+    // 표 행: 일반 출현 시각 + 운영 시간대(시작 시각 기준으로 정렬)
+    const grid = active.filter(s => !s.limited);
+    const rowMap = new Map();
+    grid.forEach(s => { if (s.spans) s.spans.forEach(sp => rowMap.set(sp[0] + '~', { time: sp[0], span: sp, kind: s.kind })); else s.times.forEach(t => { if (!rowMap.has(t)) rowMap.set(t, { time: t }); }); });
+    const rows = [...rowMap.values()].sort((a, b) => ttMin(a.time) - ttMin(b.time) || (a.span ? 1 : 0) - (b.span ? 1 : 0));
+    let h = '<thead><tr><th class="t">시간</th>';
+    TT_ORDER.forEach(i => { h += `<th class="d${i}${i === todayDow ? ' today' : ''}">${TT_DAYS[i]}${i === 3 ? '<span class="reset">주간 리셋</span>' : ''}${i === todayDow ? '<span class="reset">오늘</span>' : ''}</th>`; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(r => {
+      if (r.span) {
+        const k = TT_KINDS[r.kind]; const from = r.span[0], to = r.span[1]; const fm = ttMin(from), tm = ttMin(to);
+        const live = nowMin >= fm && nowMin <= tm; const past = nowMin > tm; const next = !live && isNext(r.kind, from, null);
+        h += `<tr class="span"><td class="t">${from}<small>~ ${to}</small></td><td colspan="7"><span class="ttc ${r.kind}${live ? ' live' : past ? ' past' : ''}${next ? ' next' : ''}" title="${k.name} · 매일 ${from} ~ ${to} 운영 · 30분마다 입장 가능">${k.icon} ${k.name} · ${from} ~ ${to}${live ? ' · 진행 중' : ''} <small>30분마다 입장</small></span></td></tr>`;
+        return;
+      }
+      const t = r.time, m = ttMin(t);
+      h += `<tr><td class="t">${t}</td>`;
+      TT_ORDER.forEach(i => {
+        const chips = grid.filter(s => !s.spans && s.days.includes(i) && s.times.includes(t)).map(s => {
+          const k = TT_KINDS[s.kind]; const past = i === todayDow && m <= nowMin; const next = isNext(s.kind, t, i);
+          return `<span class="ttc ${s.kind}${past ? ' past' : ''}${next ? ' next' : ''}" title="${k.name} · ${TT_DAYS[i]}요일 ${t}${next ? ' (다음)' : past ? ' (지남)' : ''}">${k.icon} ${k.short}</span>`;
+        });
+        h += `<td class="${i === todayDow ? 'today' : ''}">${chips.length ? `<div class="stack">${chips.join('')}</div>` : '<span class="dash">—</span>'}</td>`;
+      });
+      h += '</tr>';
+    });
+    $('ttTable').innerHTML = h + '</tbody>';
+    // 기간 한정 컨텐츠 (표 아래 한 줄 · 종료되면 흐리게)
+    $('ttLimited').innerHTML = sched.filter(s => s.limited).map(s => {
+      const k = TT_KINDS[s.kind]; const over = s.until && now >= s.until;
+      return `<div class="ttlim${over ? ' over' : ''}"><span class="tag">기간 한정</span><span class="ttc ${s.kind}">${k.icon} ${k.name}</span><span class="when">매일 ${s.times.map(t => `<b class="${!over && isNext(s.kind, t, null) ? 'nx' : ''}">${t}</b>`).join(' · ')}</span><span class="period">${over ? '종료됨' : s.period}</span></div>`;
+    }).join('');
+    // 콘텐츠별 안내
+    $('ttLegend').innerHTML = ['kaira', 'agro', 'outland', 'abyss'].map(kind => {
+      const s = sched.find(x => x.kind === kind); const k = TT_KINDS[kind];
+      const times = s.spans ? s.spans.map(sp => `${sp[0]} ~ ${sp[1]}`) : s.times;
+      return `<div class="ttl"><span class="ttc ${kind}">${k.icon} ${k.name}</span><span class="ttlb"><span class="days">${s.dayTxt}</span><span class="tm">${times.join(' / ')}</span>${s.extra ? `<span class="sub2">${s.extra}</span>` : ''}</span></div>`;
+    }).join('');
+    // 그룹별 일정
+    const gcells = () => [1, 2, 3].map(g => `<td class="${g === group ? 'on' : ''}">${TT_GROUP_TIME[g]}</td>`).join('');
+    $('ttGroupTable').innerHTML = `<table class="gt"><thead><tr><th>콘텐츠</th><th>요일</th>${[1, 2, 3].map(g => `<th class="${g === group ? 'on' : ''}">${TT_GL[g - 1]}그룹</th>`).join('')}</tr></thead><tbody>
+      <tr><td><span class="ttc arti">${TT_KINDS.arti.icon} 아티팩트 점령전</span></td><td>수 · 토</td>${gcells()}</tr>
+      <tr><td><span class="ttc nahma">${TT_KINDS.nahma.icon} 수호신장 나흐마</span></td><td>금 · 일</td>${gcells()}</tr></tbody></table>`;
+    // 서버 매칭표 (오른쪽) · 내 서버는 강조, 카드를 누르면 그 그룹으로
+    const mine = new Set(ttMyServers());
+    // 아티팩트 보유 수: 아툴(aion2tool.com) 페이지를 붙여 넣어 등록하거나 직접 입력 (모두에게 공유)
+    // 값은 "4:2" 문자열(직접 입력) 또는 {round, cum, n, date, src} (아툴)
+    const scoreOf = (g, no) => { const v = artScores[scoreKey(g, no)]; return typeof v === 'string' ? { round: v } : (v || null); };
+    const scoreHtml = (g, no) => { const s = scoreOf(g, no); const m = s && String(s.round || '').match(/^(\d+):(\d+)$/); if (!m) return '<span class="dim">vs</span>'; return `<b>${m[1]}</b> vs <b>${m[2]}</b>${s.cum && s.cum !== s.round ? `<small>누적 ${esc(s.cum)}</small>` : ''}`; };
+    const scoreTitle = (g, no) => { const s = scoreOf(g, no); if (!s) return '아티팩트 보유 수 입력 (예: 4:2) · 모두에게 보입니다'; if (s.src !== 'atool') return `직접 입력 ${s.round} · 눌러서 수정`; return `${s.n ? s.n + '차전' : ''}${s.date ? ' (' + s.date + ')' : ''} 아툴 제보 기준 · 누적 ${s.cum || s.round} · 눌러서 수정`; };
+    $('ttMatchPeriod').textContent = `적용 ${TT_MATCH.from} ~ ${TT_MATCH.to}` + (artAtool && artAtool.at ? ` · 아툴 ${artAtool.n ? artAtool.n + '차전' : ''} 기준 (${fmtDate(artAtool.at)} 등록)` : ' · 가운데 칸을 눌러 보유 수 입력');
+    $('ttMatch').innerHTML = [1, 2, 3].map(g => `<div class="mcard g${g}${g === group ? ' on' : ''}" data-g="${g}" role="button" tabindex="0" title="${TT_GL[g - 1]}그룹 시간표 보기"><div class="mtitle"><span>${TT_GL[g - 1]}그룹</span>${g === group ? '<span class="sel">보는 중</span>' : ''}</div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th>보유</th><th>동부</th></tr></thead><tbody>${TT_MATCH.groups[g].map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="sc" data-g="${g}" data-no="${r[0]}" title="${esc(scoreTitle(g, r[0]))}">${scoreHtml(g, r[0])}</td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
+    $('ttMatch').querySelectorAll('.mcard').forEach(el => { const pick = () => ttSetGroup(+el.dataset.g); el.addEventListener('click', pick); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
+    $('ttMatch').querySelectorAll('td.sc').forEach(td => td.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (td.querySelector('input')) return;
+      const key = scoreKey(+td.dataset.g, +td.dataset.no); const curS = scoreOf(+td.dataset.g, +td.dataset.no); const cur = curS ? String(curS.round || '') : '';
+      td.innerHTML = `<input class="scin" type="text" maxlength="5" placeholder="4:2" value="${esc(cur)}">`;
+      const inp = td.querySelector('input'); let done = false;
+      const finish = async (save) => {
+        if (done) return; done = true;
+        if (save) {
+          const m = inp.value.trim().match(/^(\d{1,2})\s*(?::|vs|-|\s)\s*(\d{1,2})$/i);
+          const val = inp.value.trim() === '' ? null : (m ? `${+m[1]}:${+m[2]}` : undefined);
+          if (val === undefined) { toast('"4:2" 처럼 숫자 두 개로 입력하세요'); renderTimetable(); return; }
+          if (val !== (cur || null)) {
+            if (!db) { toast('데이터베이스에 연결되지 않았습니다'); renderTimetable(); return; }
+            await safeWrite(() => db.collection('config').doc('artifact').set({ scores: { [key]: val === null ? firebase.firestore.FieldValue.delete() : val }, updatedAt: new Date().toISOString(), updatedBy: checkerName() || null }, { merge: true }), val === null ? '아티팩트 보유 수를 지웠습니다' : `아티팩트 보유 수 ${val.replace(':', ' vs ')} 저장`);
+          }
+        }
+        renderTimetable();
+      };
+      inp.addEventListener('keydown', (ev) => { ev.stopPropagation(); if (ev.key === 'Enter') finish(true); if (ev.key === 'Escape') finish(false); });
+      inp.addEventListener('blur', () => finish(true));
+      inp.addEventListener('click', (ev) => ev.stopPropagation());
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
+    }));
+    const p2 = (n) => String(n).padStart(2, '0');
+    const when = nx.length ? (nx[0].off === 0 ? '오늘' : nx[0].off === 1 ? '내일' : `${TT_DAYS[nx[0].dow]}요일`) : '';
+    const src = ttGroup ? '' : (ttAutoGroup() ? ' (내 서버 기준)' : (APP_HW ? ' (알림 설정 기준)' : ''));
+    $('ttNow').textContent = `${TT_GL[group - 1]}그룹${src} · 현재 ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}` + (nx.length ? ` · 다음 ${when} ${nx[0].time} ${nx.map(x => TT_KINDS[x.kind].short).join(' · ')} (${ttFmtDiff(nx[0].diff)} 후)` : '');
+  }
+  $('ttGroups').querySelectorAll('button').forEach(b => b.addEventListener('click', () => ttSetGroup(+b.dataset.g)));
+  setInterval(() => { if (!$('paneTime').hidden && $('atoolBox').hidden) renderTimetable(); }, 30000); // 지난 시각 흐리게 · 다음 컨텐츠 갱신 (붙여넣기 중에는 쉼)
+
+  // ---- 아툴(aion2tool.com) 아티팩트 점령 현황 붙여넣기 등록 ----
+  // 아툴 API 는 다른 사이트·프로그램의 직접 호출을 막아 두어서, 사용자가 복사한 페이지 글을 읽어 매칭별 점령 수를 뽑습니다.
+  const ATOOL_URL = 'https://aion2tool.com/server-comparison';
+  function parseAtool(text) {
+    const names = [1, 2, 3].flatMap(g => TT_MATCH.groups[g].flatMap(r => [r[1], r[2]]));
+    const S = names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    // 예: "시엘 WIN 4 1차전 ⚔️ 2 지켈 LOSE 누적 4:2 … ✅ 11월 11일 (1차전) 결과 집계완료"
+    const re = new RegExp(`(${S})\\s+(WIN|LOSE|DRAW)\\s+(\\d)\\s+(\\d+)차전\\s*\\S*\\s*(\\d)\\s+(${S})\\s+(WIN|LOSE|DRAW)\\s+누적\\s+(\\d+):(\\d+)(?:[^☆]{0,400}?✅\\s*(\\d+월\\s*\\d+일))?`, 'g');
+    const out = [];
+    for (const m of text.matchAll(re)) {
+      const west = m[1], east = m[6];
+      for (const g of [1, 2, 3]) {
+        const row = TT_MATCH.groups[g].find(r => (r[1] === west && r[2] === east) || (r[1] === east && r[2] === west));
+        if (!row) continue;
+        const flip = row[1] !== west; // 아툴은 천족(서부)을 왼쪽에 둠 · 우리 표와 같은 방향이면 그대로
+        out.push({ g, no: row[0], round: flip ? `${m[5]}:${m[3]}` : `${m[3]}:${m[5]}`, cum: flip ? `${m[9]}:${m[8]}` : `${m[8]}:${m[9]}`, n: +m[4], date: (m[10] || '').replace(/\s+/g, '') });
+        break;
+      }
+    }
+    return out;
+  }
+  function atoolPreview() { const list = parseAtool($('atoolText').value); $('atoolState').textContent = $('atoolText').value.trim() ? (list.length ? `${list.length}개 매칭을 찾았습니다${list[0].n ? ` · ${list[0].n}차전` : ''} · "등록"을 누르세요` : '매칭 결과를 찾지 못했습니다. 페이지 전체(Ctrl+A)를 복사했는지 확인하세요') : ''; return list; }
+  async function importAtool() {
+    const list = atoolPreview(); if (!list.length) return;
+    if (!db) { toast('데이터베이스에 연결되지 않았습니다'); return; }
+    const at = new Date().toISOString(); const scores = {};
+    list.forEach(x => { scores[scoreKey(x.g, x.no)] = { round: x.round, cum: x.cum, n: x.n, date: x.date, src: 'atool', at }; });
+    const ok = await safeWrite(() => db.collection('config').doc('artifact').set({ scores, atool: { n: list[0].n, date: list[0].date, at, by: checkerName() || null, count: list.length }, updatedAt: at, updatedBy: checkerName() || null }, { merge: true }), `아툴 점령 현황 ${list.length}개 매칭 등록`);
+    if (ok) { $('atoolText').value = ''; $('atoolState').textContent = ''; $('atoolBox').hidden = true; }
+  }
+  $('btnAtoolOpen').addEventListener('click', () => window.open(ATOOL_URL, '_blank', 'noopener'));
+  $('btnAtool').addEventListener('click', () => { const box = $('atoolBox'); box.hidden = !box.hidden; if (!box.hidden) setTimeout(() => $('atoolText').focus(), 0); });
+  $('atoolCancel').addEventListener('click', () => { $('atoolBox').hidden = true; });
+  $('atoolSave').addEventListener('click', importAtool);
+  $('atoolText').addEventListener('input', atoolPreview);
+  $('atoolText').addEventListener('paste', () => setTimeout(atoolPreview, 0));
 })();
 </script>
 </body>
