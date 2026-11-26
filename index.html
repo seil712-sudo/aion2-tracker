@@ -237,6 +237,7 @@
   .quota .qbtns { display: inline-flex; gap: 3px; margin-left: 2px; }
   .quota .qb { width: 26px; height: 26px; padding: 0; font-size: 16px; line-height: 1; border-radius: 6px; }
   .quota .qb.plus { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  .quota.aw .qn { min-width: 0; } .quota.aw .qn b { font-size: 14px; color: var(--od); } .quota.aw .qn small { font-size: 10px; color: var(--muted); margin: 0 6px 0 2px; } .quota.aw .qn b.bonus { color: var(--done); }
   /* 입장권 + 회랑 체크: 한 줄 가로 배치 */
   /* 항상 2줄 고정: 윗줄 악몽·각성전 입장권, 아랫줄 회랑 하층·중층. 같은 열끼리 칩 폭을 맞춤 */
   .tasks { display: grid; grid-template-columns: repeat(2, max-content); align-items: center; gap: 5px 6px; }
@@ -344,6 +345,11 @@
   .mcard:focus-visible { outline: 2px solid var(--accent); }
   .mcard .mtitle { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-weight: 800; color: #fff; font-size: 13px; }
   .mcard.g1 .mtitle { background: #1f5fb4; } .mcard.g2 .mtitle { background: #a97a18; } .mcard.g3 .mtitle { background: #6b2fa3; }
+  .mcard.rift { cursor: default; } .mcard.rift .mtitle { background: #8a2a6a; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; vertical-align: middle; }
+  .seg button { border: 0; border-radius: 0; padding: 4px 10px; font-size: 12px; background: var(--surface); color: var(--muted); }
+  .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  table.mt td.vsr { width: 66px; text-align: center; } table.mt td.vsr .dim { color: var(--muted); opacity: .5; }
   .mcard .sel { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: rgba(255, 255, 255, .25); }
   table.mt { width: 100%; min-width: 0; border-collapse: collapse; }
   table.mt th, table.mt td { height: 26px; padding: 2px 6px; border-bottom: 1px solid var(--line); font-size: 12px; }
@@ -456,7 +462,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽·각성전 입장권은 낫미터 동기화가 자동으로 채우고, 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 체크는 화·목·토 21시에 자동 초기화됩니다.</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 체크는 화·목·토 21시에 자동 초기화됩니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -516,7 +522,7 @@
         <div id="ttGroupTable"></div>
       </div>
       <aside class="tt-match">
-        <div class="mhead"><b>서버 매칭표</b><span class="sub" id="ttMatchPeriod" style="margin:0"></span><span style="flex:1"></span><button type="button" class="ghost" id="btnAtool" title="아툴 페이지를 복사해 아래 칸에 붙여 넣는 방식 (갱신이 안 될 때)">붙여넣기</button><button type="button" class="primary" id="btnAtoolRefresh" title="아툴 점령 현황 페이지를 열어 줍니다. 거기서 Ctrl+A, Ctrl+C 한 뒤 돌아오면 21개 매칭이 자동 등록됩니다 · 누구나 누를 수 있고 모두에게 보입니다">갱신</button></div>
+        <div class="mhead"><b>서버 매칭표</b><span class="sub" id="ttMatchPeriod" style="margin:0"></span><span style="flex:1"></span><span class="seg" id="ttMatchKind" title="회랑(아티팩트 점령전) 매칭 / 시공의 균열 매칭"><button type="button" data-k="abyss" class="on">회랑</button><button type="button" data-k="rift">시공</button></span><button type="button" class="ghost" id="btnAtool" title="아툴 페이지를 복사해 아래 칸에 붙여 넣는 방식 (갱신이 안 될 때)">붙여넣기</button><button type="button" class="primary" id="btnAtoolRefresh" title="아툴 점령 현황 페이지를 열어 줍니다. 거기서 Ctrl+A, Ctrl+C 한 뒤 돌아오면 21개 매칭이 자동 등록됩니다 · 누구나 누를 수 있고 모두에게 보입니다">갱신</button></div>
         <div class="atool" id="atoolBox" hidden>
           <div class="hint" id="atoolHint"></div>
           <textarea id="atoolText" rows="3" placeholder="자동으로 안 되면 여기에 붙여 넣기 (Ctrl+V)"></textarea>
@@ -525,7 +531,7 @@
         <div id="ttMatch"></div>
       </aside>
     </div>
-    <div class="notice">매칭표는 2주마다 바뀝니다 (다음 변경 11.25 점검). 오른쪽 그룹 카드를 누르면 그 그룹 시간표로 바뀌고, 숙제 탭에 등록한 내 캐릭터의 서버는 금색으로 표시됩니다. 아티팩트 보유 수는 "갱신"을 누르면 열리는 아툴 페이지에서 Ctrl+A, Ctrl+C 한 뒤 돌아오면 21개 매칭이 자동 등록되고, 누가 눌러도 모두에게 반영됩니다. 가운데 칸을 눌러 직접 고칠 수도 있습니다. 이벤트 시간은 게임 공지에 따라 바뀔 수 있습니다.</div>
+    <div class="notice">매칭표는 2주마다 바뀝니다 (다음 변경 11.25 점검). 오른쪽 그룹 카드를 누르면 그 그룹 시간표로 바뀌고, 숙제 탭에 등록한 내 캐릭터의 서버는 금색으로 표시됩니다. "갱신"을 누르면 아툴에서 회랑 매칭표와 아티팩트 보유 수를 읽어 와 21개 매칭이 자동 등록되고(매칭이 바뀌면 표도 자동 교체), 누가 눌러도 모두에게 반영됩니다. "시공"을 누르면 시공의 균열 매칭이 보입니다(공식 공지 기준). 가운데 칸을 눌러 직접 고칠 수도 있습니다. 이벤트 시간은 게임 공지에 따라 바뀔 수 있습니다.</div>
   </section>
 
   <!-- ===== 파티 탭 ===== -->
@@ -599,8 +605,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-11-15 자동 업데이트 · 아툴 갱신';
-const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-11-26 2차 매칭 · 시공 · 각성전 계정 공용';
+const APP_BUILD = 20261126122036; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -1108,7 +1114,7 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   // =====================================================================
   const OD_MAX = 840, OD_EXTRA_MAX = 2000;
   const OD_REGEN = { normal: 10, member: 15 };          // 3시간마다
-  const QUOTA = { exp: 83, trans: 55 };                 // 계정별 주간 100% 보상 횟수
+  const QUOTA = { exp: 62, trans: 15 };                 // 계정별 주간 100% 보상 횟수 (11.25 패치: 원정 62 · 초월 15)
   const TASKS = [
     { key: 'cor_low', label: '회랑 하층', reset: 'corridor' },
     { key: 'cor_mid', label: '회랑 중층', reset: 'corridor' },
@@ -1294,6 +1300,14 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const mem = document.createElement('button'); mem.type = 'button'; mem.className = 'mem' + (a.member ? ' on' : '');
     mem.innerHTML = `<span class="d"></span>멤버십 ${a.member ? 'ON' : 'OFF'}`; mem.title = '계정 멤버십: 켜면 3시간마다 +15 충전, 원정·초월 소모 2배';
     mem.disabled = !db; mem.addEventListener('click', () => hwToggleMember(a)); head.appendChild(mem);
+    // 각성전 입장권은 11.25 패치로 계정 공용 → 이 계정 캐릭터 중 낫미터가 가장 최근에 읽은 값을 계정 줄에 한 번만 표시
+    const awc = charsOf(a.id).filter(c => c.awBase != null || c.awBonus != null).sort((x, y) => (tsOf(y.awAt) || 0) - (tsOf(x.awAt) || 0))[0];
+    if (awc) {
+      const aw = document.createElement('div'); aw.className = 'quota aw';
+      aw.innerHTML = `<span class="lab">각성전</span><span class="qn"><b>${awc.awBase ?? 0}</b><small>기본</small><b class="bonus">+${awc.awBonus ?? 0}</b><small>추가</small></span>`;
+      aw.title = `각성전 입장권 · 계정 공용 (11.25 패치) · 낫미터 기준${awc.awAt ? ' · ' + fmtDate(new Date(tsOf(awc.awAt)).toISOString()) + ' 읽음 (' + (awc.name || awc.title || '') + ')' : ''}`;
+      head.appendChild(aw);
+    }
     const sp = document.createElement('span'); sp.className = 'spacer'; head.appendChild(sp);
     if (hwEditing && hwEditing.aid === a.id && hwEditing.kind === 'title') {
       const ed = document.createElement('div'); ed.className = 'heditor'; ed.style.width = '100%';
@@ -1379,7 +1393,7 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const when = at ? fmtDate(new Date(tsOf(at)).toISOString()) : '';
       return `<span class="ticket" title="${label} 입장권 · 낫미터 기준${when ? ' · ' + when + ' 읽음' : ''}"><span class="t">${label}</span><span class="tv"><b>${base ?? 0}</b><small>기본</small><b class="bonus">+${bonus ?? 0}</b><small>추가</small></span></span>`;
     };
-    const ticketsHtml = ticketRow('악몽', c.nmBase, c.nmBonus, c.nmAt) + ticketRow('각성전', c.awBase, c.awBonus, c.awAt);
+    const ticketsHtml = ticketRow('악몽', c.nmBase, c.nmBonus, c.nmAt);   // 각성전은 계정 공용(11.25 패치)이라 계정 줄에 표시
     if (ticketsHtml) { const tb = document.createElement('div'); tb.className = 'tickets'; tb.innerHTML = ticketsHtml; tasks.appendChild(tb); }
     TASKS.forEach(t => {
       const done = taskDone(c, t, now);
@@ -1942,6 +1956,7 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     // 성역 주간 입장권 (exe 가 올림) · 아티팩트 보유 수 (매칭표에서 입력)
     db.collection('config').doc('sanct').onSnapshot((snap) => { sanct = (snap.exists && snap.data().chars) || {}; render(); }, (e) => console.error(e));
     db.collection('config').doc('artifact').onSnapshot((snap) => { const d = snap.exists ? snap.data() : {}; artScores = d.scores || {}; artAtool = d.atool || null; if (!$('paneTime').hidden) renderTimetable(); }, (e) => console.error(e));
+    db.collection('config').doc('match').onSnapshot((snap) => { if (snap.exists) applyMatchDoc(snap.data()); if (!$('paneTime').hidden) renderTimetable(); }, (e) => console.error(e));
 
     // 숙제 탭 데이터
     db.collection('hwAccounts').onSnapshot((snap) => {
@@ -1981,11 +1996,27 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   const TT_GROUP_TIME = { 1: '22:00', 2: '22:30', 3: '23:00' };
   const TT_SHUGO_UNTIL = Date.parse('2026-12-02T05:00:00+09:00'); // 12.02 점검 전까지
   // 서버 매칭표 (2주마다 바뀜 · 번호, 서부, 동부)
-  const TT_MATCH = { from: '2026.11.11', to: '2026.11.25', groups: {
-    1: [[1, '시엘', '지켈'], [4, '카이시넬', '루미엘'], [7, '아리엘', '네몬'], [10, '나니아', '젠카카'], [13, '페르노스', '콰이링'], [16, '카사카', '타하바타'], [19, '챈가룽', '히타니에']],
-    2: [[2, '바이젤', '바바룽'], [5, '마르쿠탄', '이스할겐'], [8, '프레기온', '코치룽'], [11, '루드라', '브리트라'], [14, '오다르', '인드나흐'], [17, '바카르마', '네자칸'], [20, '이슈타르', '이스라펠']],
-    3: [[3, '트리니엘', '아스펠'], [6, '유스티엘', '에레슈키갈'], [9, '메스람타에다', '울고른'], [12, '무닌', '파프니르'], [15, '다미누', '루터스'], [18, '크로메데', '하달'], [21, '포에타', '티아마트']],
+  // 서버 매칭표 · 기본값은 공식 공지(2026.11.24 "챕터1 두 번째 이야기 2차 서버 매칭") 기준이고, Firestore config/match 가 있으면 그것을 씁니다.
+  // "갱신"을 누르면 아툴 카드 순서로 회랑 매칭을 읽어(1,4,7…=A · 2,5,8…=B · 3,6,9…=C · 공식 번호와 같음) 바뀌었으면 자동 교체합니다.
+  const AION_SERVERS = ['시엘', '지켈', '바이젤', '바바룽', '트리니엘', '아스펠', '카이시넬', '루미엘', '마르쿠탄', '이스할겐', '유스티엘', '에레슈키갈', '아리엘', '네몬', '프레기온', '코치룽', '메스람타에다', '울고른', '나니아', '젠카카', '루드라', '브리트라', '무닌', '파프니르', '페르노스', '콰이링', '오다르', '인드나흐', '다미누', '루터스', '카사카', '타하바타', '바카르마', '네자칸', '크로메데', '하달', '챈가룽', '히타니에', '이슈타르', '이스라펠', '포에타', '티아마트'];
+  let TT_MATCH = { season: '챕터1.2 2차', from: '2026.11.25', to: '2026.12.09', groups: {
+    1: [[1, '지켈', '이스라펠'], [4, '카이시넬', '이스할겐'], [7, '프레기온', '브리트라'], [10, '나니아', '메스람타에다'], [13, '카사카', '크로메데'], [16, '코치룽', '무닌'], [19, '포에타', '젠카카']],
+    2: [[2, '시엘', '루미엘'], [5, '바이젤', '에레슈키갈'], [8, '유스티엘', '루드라'], [11, '히타니에', '페르노스'], [14, '타하바타', '오다르'], [17, '바카르마', '바바룽'], [20, '이슈타르', '네몬']],
+    3: [[3, '네자칸', '파프니르'], [6, '트리니엘', '마르쿠탄'], [9, '아리엘', '아스펠'], [12, '하달', '울고른'], [15, '루터스', '콰이링'], [18, '챈가룽', '다미누'], [21, '티아마트', '인드나흐']],
   } };
+  // 시공의 균열 매칭 (공식 공지 이미지 기준 · 아툴에는 없어서 공지가 바뀌면 config/match.rift 를 갱신)
+  let TT_RIFT = [[1, '시엘', '이스라펠'], [2, '바이젤', '지켈'], [3, '네자칸', '마르쿠탄'], [4, '카이시넬', '루미엘'], [5, '아리엘', '아스펠'], [6, '유스티엘', '에레슈키갈'], [7, '프레기온', '네몬'], [8, '나니아', '루드라'], [9, '히타니에', '울고른'], [10, '이슈타르', '트리니엘'], [11, '코치룽', '브리트라'], [12, '메스람타에다', '파프니르'], [13, '챈가룽', '하달'], [14, '카사카', '무닌'], [15, '타하바타', '바바룽'], [16, '다미누', '크로메데'], [17, '페르노스', '콰이링'], [18, '루터스', '인드나흐'], [19, '티아마트', '오다르'], [20, '포에타', '젠카카'], [21, '바카르마', '이스할겐']];
+  let ttMatchMeta = null;   // Firestore config/match 원본 (season · from · to · src · at)
+  let ttMatchKind = 'abyss'; try { ttMatchKind = localStorage.getItem('aion2.matchKind') === 'rift' ? 'rift' : 'abyss'; } catch (e) { /* ignore */ }
+  const matchRows = (arr) => (arr || []).map(r => Array.isArray(r) ? r : [r.no, r.w, r.e]);   // Firestore 는 배열 속 배열을 못 담아 {no,w,e} 로 저장
+  const matchDocs = (arr) => (arr || []).map(r => ({ no: r[0], w: r[1], e: r[2] }));
+  const sameMatch = (a, b) => JSON.stringify([1, 2, 3].map(g => (a.groups[g] || []).map(r => r.join('|')))) === JSON.stringify([1, 2, 3].map(g => (b.groups[g] || []).map(r => r.join('|'))));
+  function applyMatchDoc(d) {
+    if (!d) return;
+    if (d.abyss && d.from && d.abyss['1'] && d.abyss['2'] && d.abyss['3']) TT_MATCH = { season: d.season || '', from: d.from, to: d.to || '', groups: { 1: matchRows(d.abyss['1']), 2: matchRows(d.abyss['2']), 3: matchRows(d.abyss['3']) } };
+    if (d.rift && d.rift.length) TT_RIFT = matchRows(d.rift);
+    ttMatchMeta = d;
+  }
   function ttSchedule(group) {
     const gt = TT_GROUP_TIME[group] || TT_GROUP_TIME[1]; const gl = TT_GL[group - 1] || 'A';
     return [
@@ -2085,9 +2116,13 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const scoreOf = (g, no) => { const v = artScores[scoreKey(g, no)]; return typeof v === 'string' ? { round: v } : (v || null); };
     const scoreHtml = (g, no) => { const s = scoreOf(g, no); const m = s && String(s.round || '').match(/^(\d+):(\d+)$/); if (!m) return '<span class="dim">vs</span>'; const pend = s.pend && s.pend > (s.n || 0); return `<b>${m[1]}</b> vs <b>${m[2]}</b>${s.cum && s.cum !== s.round ? `<small>누적 ${esc(s.cum)}</small>` : ''}${pend ? `<small class="pend">${s.pend}차전 집계 중</small>` : ''}`; };
     const scoreTitle = (g, no) => { const s = scoreOf(g, no); if (!s) return '아티팩트 보유 수 입력 (예: 4:2) · 모두에게 보입니다'; if (s.src !== 'atool') return `직접 입력 ${s.round || ''} · 눌러서 수정`; const pend = s.pend && s.pend > (s.n || 0) ? ` · ${s.pend}차전 결과는 아툴에서 아직 집계 중` : ''; return `${s.n ? s.n + '차전' : ''}${s.date ? ' (' + s.date + ')' : ''} 아툴 제보 기준 · 누적 ${s.cum || s.round}${pend} · 눌러서 수정`; };
-    $('ttMatchPeriod').textContent = `적용 ${TT_MATCH.from} ~ ${TT_MATCH.to}` + (artAtool && artAtool.at ? ` · 아툴 ${artAtool.n ? artAtool.n + '차전' : ''} 기준 (${fmtDate(artAtool.at)}${artAtool.by ? ' ' + artAtool.by : ''} 갱신${artAtool.pending ? ` · ${artAtool.pending}개 집계 중` : ''})` : ' · "갱신"을 누르면 아툴 결과가 들어옵니다');
+    const seasonTxt = TT_MATCH.season ? `${TT_MATCH.season} · ` : '';
+    $('ttMatchPeriod').textContent = `${seasonTxt}적용 ${TT_MATCH.from} ~ ${TT_MATCH.to}` + (ttMatchKind === 'rift' ? ' · 시공의 균열 (공식 공지 기준)' : (artAtool && artAtool.at ? ` · 아툴 ${artAtool.n ? artAtool.n + '차전' : ''} 기준 (${fmtDate(artAtool.at)}${artAtool.by ? ' ' + artAtool.by : ''} 갱신${artAtool.pending ? ` · ${artAtool.pending}개 집계 중` : ''})` : ' · "갱신"을 누르면 아툴 결과가 들어옵니다'));
+    $('ttMatchKind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === ttMatchKind));
+    if (ttMatchKind === 'rift') $('ttMatch').innerHTML = `<div class="mcard rift"><div class="mtitle"><span>시공의 균열 매칭</span><span class="sel">그룹 없음 · 점수 없음</span></div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th></th><th>동부</th></tr></thead><tbody>${TT_RIFT.map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="vsr"><span class="dim">vs</span></td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+    else
     $('ttMatch').innerHTML = [1, 2, 3].map(g => `<div class="mcard g${g}${g === group ? ' on' : ''}" data-g="${g}" role="button" tabindex="0" title="${TT_GL[g - 1]}그룹 시간표 보기"><div class="mtitle"><span>${TT_GL[g - 1]}그룹</span>${g === group ? '<span class="sel">보는 중</span>' : ''}</div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th>보유</th><th>동부</th></tr></thead><tbody>${TT_MATCH.groups[g].map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="sc" data-g="${g}" data-no="${r[0]}" title="${esc(scoreTitle(g, r[0]))}">${scoreHtml(g, r[0])}</td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
-    $('ttMatch').querySelectorAll('.mcard').forEach(el => { const pick = () => ttSetGroup(+el.dataset.g); el.addEventListener('click', pick); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
+    $('ttMatch').querySelectorAll('.mcard[data-g]').forEach(el => { const pick = () => ttSetGroup(+el.dataset.g); el.addEventListener('click', pick); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
     $('ttMatch').querySelectorAll('td.sc').forEach(td => td.addEventListener('click', (e) => {
       e.stopPropagation();
       if (td.querySelector('input')) return;
@@ -2117,6 +2152,7 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const src = ttGroup ? '' : (ttAutoGroup() ? ' (내 서버 기준)' : (APP_HW ? ' (알림 설정 기준)' : ''));
     $('ttNow').textContent = `${TT_GL[group - 1]}그룹${src} · 현재 ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}` + (nx.length ? ` · 다음 ${when} ${nx[0].time} ${nx.map(x => TT_KINDS[x.kind].short).join(' · ')} (${ttFmtDiff(nx[0].diff)} 후)` : '');
   }
+  $('ttMatchKind').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { ttMatchKind = b.dataset.k; try { localStorage.setItem('aion2.matchKind', ttMatchKind); } catch (e) { /* ignore */ } renderTimetable(); }));
   $('ttGroups').querySelectorAll('button').forEach(b => b.addEventListener('click', () => ttSetGroup(+b.dataset.g)));
   setInterval(() => { if (!$('paneTime').hidden && $('atoolBox').hidden) renderTimetable(); }, 30000); // 지난 시각 흐리게 · 다음 컨텐츠 갱신 (붙여넣기 중에는 쉼)
 
@@ -2129,14 +2165,36 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   let atoolArm = 0;        // "갱신"을 누른 시각 · 이 뒤로 창에 돌아오면 클립보드를 읽음
   let atoolBusy = false;   // 클립보드 읽는 중 (focus·visibilitychange 가 겹쳐도 한 번만)
   let atoolLastText = '';  // 마지막으로 등록한 글 (같은 글을 또 읽으면 건너뜀)
+  // 아툴 카드 순서 → 회랑 매칭표 (공식 번호 = 카드 순서, 그룹 = 1,4,7…A · 2,5,8…B · 3,6,9…C). 21쌍·42서버가 모두 맞을 때만 인정
+  function parseAtoolMatch(text) {
+    const pairs = [];
+    for (const chunk of text.split('☆').slice(1)) {
+      const L = chunk.split('\n').map(s => s.trim()).filter(Boolean); if (L.length < 4) continue;
+      const west = L[0]; const k = L.findIndex(s => s.startsWith('⚔')); if (k < 0) continue;
+      let east = L[k + 1]; if (/^\d+$/.test(east || '')) east = L[k + 2];
+      if (!AION_SERVERS.includes(west) || !AION_SERVERS.includes(east)) continue;
+      pairs.push([west, east]);
+    }
+    if (pairs.length !== 21 || new Set(pairs.flat()).size !== 42) return null;
+    const groups = { 1: [], 2: [], 3: [] };
+    pairs.forEach(([w, e], i) => groups[(i % 3) + 1].push([i + 1, w, e]));
+    const season = (text.match(/(챕터[^\n]*?)\s*매칭 그룹별/) || [, ''])[1].trim();
+    // 적용 기간: 1차전 날짜(= 점검일 수요일)가 있으면 그것, 없으면 이번 주 수요일 · 2주 뒤 점검까지
+    const K = 9 * 3600000; const nowK = new Date(Date.now() + K); let from;
+    const m1 = text.match(/(\d{1,2})월\s*(\d{1,2})일\s*\(1차전\)/);
+    if (m1) { let y = nowK.getUTCFullYear(); const mo = +m1[1] - 1; if (mo - nowK.getUTCMonth() > 6) y--; if (nowK.getUTCMonth() - mo > 6) y++; from = Date.UTC(y, mo, +m1[2]) - K; }
+    else from = weekStart(Date.now());
+    const fmt = (ms) => { const d = new Date(ms + K); return `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`; };
+    return { season, from: fmt(from), to: fmt(from + 14 * 86400000), groups };
+  }
   function parseAtool(text) {
-    const names = [1, 2, 3].flatMap(g => TT_MATCH.groups[g].flatMap(r => [r[1], r[2]]));
-    const S = names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const match = parseAtoolMatch(text); const M = match || TT_MATCH;   // 아툴에 새 매칭표가 있으면 그 기준으로 번호를 잡음
+    const S = AION_SERVERS.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
     // 집계 완료: "바이젤 WIN 5 2차전 ⚔️ 1 바바룽 LOSE 누적 8:4 … ✅ 11월 14일 (2차전) 결과 집계완료"
     const reDone = new RegExp(`(${S})\\s+(WIN|LOSE|DRAW)\\s+(\\d)\\s+(\\d+)차전\\s*\\S*\\s*(\\d)\\s+(${S})\\s+(WIN|LOSE|DRAW)\\s+누적\\s*(\\d+)\\s*:\\s*(\\d+)(?:[^☆]{0,400}?✅\\s*(\\d+월\\s*\\d+일))?`, 'g');
     // 접수 중: "시엘 2차전 ⚔️ 지켈 누적 4:2 … ⏳ 결과 접수 중" (이번 차전 결과는 아직 없음 · 이전 결과를 그대로 두고 표시만 함)
     const rePend = new RegExp(`(${S})\\s+(\\d+)차전\\s*\\S*\\s*(${S})\\s+누적\\s*(\\d+)\\s*:\\s*(\\d+)`, 'g');
-    const rowOf = (a, b) => { for (const g of [1, 2, 3]) { const row = TT_MATCH.groups[g].find(r => (r[1] === a && r[2] === b) || (r[1] === b && r[2] === a)); if (row) return { g, no: row[0], flip: row[1] !== a }; } return null; };
+    const rowOf = (a, b) => { for (const g of [1, 2, 3]) { const row = M.groups[g].find(r => (r[1] === a && r[2] === b) || (r[1] === b && r[2] === a)); if (row) return { g, no: row[0], flip: row[1] !== a }; } return null; };
     const out = []; const seen = new Set();
     for (const m of text.matchAll(reDone)) {
       const f = rowOf(m[1], m[6]); if (!f || seen.has(f.g + ':' + f.no)) continue; seen.add(f.g + ':' + f.no);
@@ -2147,19 +2205,27 @@ const APP_BUILD = 20261114173135; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const f = rowOf(m[1], m[3]); if (!f || seen.has(f.g + ':' + f.no)) continue; seen.add(f.g + ':' + f.no);
       out.push({ g: f.g, no: f.no, pend: +m[2], cum: f.flip ? `${m[5]}:${m[4]}` : `${m[4]}:${m[5]}` });
     }
+    out.match = match;   // 아툴에서 읽은 회랑 매칭표 (못 읽었으면 null)
     return out;
   }
   function atoolSummary(list) { const done = list.filter(x => x.round); const pend = list.filter(x => !x.round); const n = Math.max(0, ...done.map(x => x.n || 0), ...pend.map(x => x.pend || 0)); return { done, pend, n }; }
   function atoolStateMsg(list) { if (!list.length) return '매칭 결과를 찾지 못했습니다. 아툴 페이지 전체(Ctrl+A)를 복사했는지 확인하세요'; const s = atoolSummary(list); return `${s.n}차전 · 집계 완료 ${s.done.length}개${s.pend.length ? ` · 접수 중 ${s.pend.length}개` : ''}`; }
-  function atoolOlder(list) { const n = atoolSummary(list).n; const cur = (artAtool && artAtool.n) || 0; return n && cur > n ? cur : 0; }
+  function atoolOlder(list) { const n = atoolSummary(list).n; const cur = (artAtool && artAtool.n) || 0; if (!artAtool || !artAtool.from) return 0; if (list.match && list.match.from !== artAtool.from) return 0; /* 새 매칭 기간이면 차전이 다시 1부터 */ return n && cur > n ? cur : 0; }
   function atoolPreview() { const list = parseAtool($('atoolText').value); $('atoolState').textContent = $('atoolText').value.trim() ? atoolStateMsg(list) + (list.length ? ' · "등록"을 누르세요' : '') : ''; return list; }
   async function importAtool(list, text) {
     if (!list || !list.length) return false;
     if (!db) { toast('데이터베이스에 연결되지 않았습니다'); return false; }
     const s = atoolSummary(list); const at = new Date().toISOString(); const by = checkerName() || null; const scores = {};
+    // 아툴의 매칭표가 지금 표와 다르면(2주마다 바뀜) 표를 먼저 바꿈 · 점수 키가 새 기간으로 잡히도록
+    const mt = list.match;
+    if (mt && !sameMatch(mt, TT_MATCH)) {
+      TT_MATCH = mt;
+      const mok = await safeWrite(() => db.collection('config').doc('match').set({ season: mt.season || null, from: mt.from, to: mt.to, abyss: { 1: matchDocs(mt.groups[1]), 2: matchDocs(mt.groups[2]), 3: matchDocs(mt.groups[3]) }, src: 'atool', url: ATOOL_URL, at, by }, { merge: true }), `서버 매칭표를 아툴 기준으로 바꿨습니다 (${mt.season || mt.from} · 적용 ${mt.from} ~ ${mt.to})`);
+      if (!mok) return false;
+    }
     s.done.forEach(x => { scores[scoreKey(x.g, x.no)] = { round: x.round, cum: x.cum, n: x.n, date: x.date, src: 'atool', at, pend: firebase.firestore.FieldValue.delete() }; });
     s.pend.forEach(x => { const cur = artScores[scoreKey(x.g, x.no)]; scores[scoreKey(x.g, x.no)] = typeof cur === 'string' ? { round: cur, pend: x.pend } : { pend: x.pend }; });
-    const meta = { n: s.n, date: (s.done[0] && s.done[0].date) || null, at, by, count: s.done.length, pending: s.pend.length };
+    const meta = { n: s.n, date: (s.done[0] && s.done[0].date) || null, at, by, count: s.done.length, pending: s.pend.length, from: TT_MATCH.from };
     const ok = await safeWrite(() => db.collection('config').doc('artifact').set({ scores, atool: meta, updatedAt: at, updatedBy: by }, { merge: true }), `아툴 ${s.n}차전 결과 갱신 · 집계 완료 ${s.done.length}개${s.pend.length ? ` · 접수 중 ${s.pend.length}개` : ''}`);
     if (ok) { atoolLastText = text || ''; atoolArm = 0; $('atoolText').value = ''; $('atoolState').textContent = ''; $('atoolBox').hidden = true; }
     return ok;
