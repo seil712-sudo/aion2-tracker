@@ -239,8 +239,8 @@
   .quota .qb.plus { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
   .quota.aw .qn { min-width: 0; } .quota.aw .qn b { font-size: 14px; color: var(--od); } .quota.aw .qn small { font-size: 10px; color: var(--muted); margin: 0 6px 0 2px; } .quota.aw .qn b.bonus { color: var(--done); }
   /* 입장권 + 회랑 체크: 한 줄 가로 배치 */
-  /* 항상 2줄 고정: 윗줄 악몽·각성전 입장권, 아랫줄 회랑 하층·중층. 같은 열끼리 칩 폭을 맞춤 */
-  .tasks { display: grid; grid-template-columns: repeat(2, max-content); align-items: center; gap: 5px 6px; }
+  /* 2줄: 윗줄 악몽 입장권 · 회랑 하층 · 회랑 중층, 아랫줄 성역 입장권 4종. 같은 열끼리 칩 폭을 맞춤 */
+  .tasks { display: grid; grid-template-columns: repeat(3, max-content); align-items: center; gap: 5px 6px; }
   .task { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; user-select: none; padding: 3px 8px 3px 5px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); white-space: nowrap; }
   .task input { width: 16px; height: 16px; accent-color: var(--done); margin: 0; cursor: pointer; }
   .task .r { display: none; }
@@ -253,6 +253,15 @@
   .ticket .tv b { font-size: 14px; color: var(--od); }
   .ticket .tv b.bonus { color: var(--od-extra); margin-left: 4px; }
   .ticket .tv small { font-size: 10px; color: var(--muted); }
+  /* 성역 주간 입장권 (루드라·침식·무스펠·비탄 남은 횟수): 입장권·회랑 아래 한 줄. 남아 있으면 숫자 강조, 다 썼으면 흐리게 */
+  .sancts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .sc { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sc .t { color: var(--muted); }
+  .sc b { font-size: 12px; color: var(--od); }
+  .sc.used { background: transparent; opacity: .55; }
+  .sc.used .t { text-decoration: line-through; }
+  .sc.used b, .sc.none b { color: var(--muted); font-weight: 500; }
+  .sc.stale { border-style: dashed; }
   .accfoot { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 6px; border-top: 1px solid var(--line); }
   .heditor { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; }
   .heditor .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -462,7 +471,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 체크는 화·목·토 21시에 자동 초기화됩니다.</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 체크는 화·목·토 21시에 자동 초기화됩니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -605,8 +614,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-11-26 2차 매칭 · 시공 · 각성전 계정 공용';
-const APP_BUILD = 20261126122036; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-07 숙제 탭 성역 입장권';
+const APP_BUILD = 20261207113507; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -663,13 +672,25 @@ const APP_BUILD = 20261126122036; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   // 입장권 번호는 낫미터 기록과 파티 완료 기록을 대조해 정한 값 (90000002 루드라 · 04 침식 · 06 무스펠 · 08 비탄)
   const SANCT_TICKETS = [['루드라', '90000002'], ['침식', '90000004'], ['무스펠', '90000006'], ['비탄', '90000008']];
   function sanctTicketOf(g) { const t = (g && g.title) || ''; const hit = SANCT_TICKETS.find(x => t.includes(x[0])); return hit ? hit[1] : null; }
-  function sanctFor(c) {
-    if (!c.charName) return null;
-    const list = Object.values(sanct).filter(s => s && s.name === c.charName);
+  function sanctOf(name, server) {
+    if (!name) return null;
+    const list = Object.values(sanct).filter(s => s && s.name === name);
     if (!list.length) return null;
     if (list.length === 1) return list[0];
-    const sv = (c.charServer || '').trim(); // 같은 이름이 여러 서버에 있으면 서버로 구분
+    const sv = (server || '').trim(); // 같은 이름이 여러 서버에 있으면 서버로 구분
     return list.find(s => sv && (s.server === sv || s.serverShort === sv || (s.server || '').startsWith(sv))) || null;
+  }
+  function sanctFor(c) { return sanctOf(c.charName, c.charServer); }
+  // 숙제 탭: 캐릭터 한 명의 성역 입장권 4종을 한 줄로 (파티 탭 표를 하나씩 찾아보지 않아도 되게)
+  function sanctChipsHtml(name, server) {
+    const s = sanctOf(name, server); if (!s || !s.tickets) return '';
+    const stale = s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
+    const when = s.at ? fmtDate(new Date(s.at).toISOString()) : '';
+    return SANCT_TICKETS.map(([lab, tid]) => {
+      if (!stale && s.tickets[tid] == null) return `<span class="sc none" title="${lab} 성역 입장권 · 낫미터 기록 없음"><span class="t">${lab}</span><b>-</b></span>`;
+      const rem = stale ? 1 : (+s.tickets[tid] || 0);
+      return `<span class="sc ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}"><span class="t">${lab}</span><b>${rem}/1</b></span>`;
+    }).join('');
   }
   function weekKeyStr(now) { const d = kst(weekStart(now)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
   function sanctHtml(c, g) {
@@ -1403,6 +1424,8 @@ const APP_BUILD = 20261126122036; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       l.querySelector('input').addEventListener('change', (e) => hwToggleTask(c, t, e.target.checked));
       tasks.appendChild(l);
     });
+    const sanctChips = sanctChipsHtml(c.name, c.server);
+    if (sanctChips) { const sb = document.createElement('div'); sb.className = 'sancts'; sb.innerHTML = sanctChips; tasks.appendChild(sb); }
     row.appendChild(tasks);
 
     if (hwEditing && hwEditing.aid === a.id && hwEditing.cid === c.id) row.appendChild(buildHwCharEditor(a, c, od));
@@ -1954,7 +1977,7 @@ const APP_BUILD = 20261126122036; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     }, (e) => { console.error(e); showNotice('데이터베이스에 연결하지 못했습니다: ' + esc(e.message), true); });
     loadServerList();
     // 성역 주간 입장권 (exe 가 올림) · 아티팩트 보유 수 (매칭표에서 입력)
-    db.collection('config').doc('sanct').onSnapshot((snap) => { sanct = (snap.exists && snap.data().chars) || {}; render(); }, (e) => console.error(e));
+    db.collection('config').doc('sanct').onSnapshot((snap) => { sanct = (snap.exists && snap.data().chars) || {}; render(); if (!odEditing && !hwEditing) renderHw(); }, (e) => console.error(e));
     db.collection('config').doc('artifact').onSnapshot((snap) => { const d = snap.exists ? snap.data() : {}; artScores = d.scores || {}; artAtool = d.atool || null; if (!$('paneTime').hidden) renderTimetable(); }, (e) => console.error(e));
     db.collection('config').doc('match').onSnapshot((snap) => { if (snap.exists) applyMatchDoc(snap.data()); if (!$('paneTime').hidden) renderTimetable(); }, (e) => console.error(e));
 
