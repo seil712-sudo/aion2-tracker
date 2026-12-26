@@ -255,13 +255,13 @@
   .ticket .tv small { font-size: 10px; color: var(--muted); }
   /* 성역 주간 입장권 (루드라·침식·무스펠·비탄 남은 횟수): 입장권·회랑 아래 한 줄. 남아 있으면 숫자 강조, 다 썼으면 흐리게 */
   .sancts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .sc { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sc .t { color: var(--muted); }
-  .sc b { font-size: 12px; color: var(--od); }
-  .sc.used { background: transparent; opacity: .55; }
-  .sc.used .t { text-decoration: line-through; }
-  .sc.used b, .sc.none b { color: var(--muted); font-weight: 500; }
-  .sc.stale { border-style: dashed; }
+  .sch { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sch .t { color: var(--muted); }
+  .sch b { font-size: 12px; color: var(--od); }
+  .sch.used { background: transparent; opacity: .55; }
+  .sch.used .t { text-decoration: line-through; }
+  .sch.used b, .sch.none b { color: var(--muted); font-weight: 500; }
+  .sch.stale { border-style: dashed; }
   .accfoot { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 6px; border-top: 1px solid var(--line); }
   .heditor { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; }
   .heditor .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -360,10 +360,13 @@
   .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
   table.mt td.vsr { width: 66px; text-align: center; } table.mt td.vsr .dim { color: var(--muted); opacity: .5; }
   .mcard .sel { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: rgba(255, 255, 255, .25); }
-  table.mt { width: 100%; min-width: 0; border-collapse: collapse; }
+  table.mt { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; }   /* 번호 | 서부 | 보유 | 동부 | (번호와 같은 폭의 빈 칸) → 보유 칸이 카드 한가운데 */
   table.mt th, table.mt td { height: 26px; padding: 2px 6px; border-bottom: 1px solid var(--line); font-size: 12px; }
   table.mt th { font-size: 11px; color: var(--muted); background: var(--surface-2); }
-  table.mt td:first-child { width: 36px; color: var(--muted); }
+  table.mt th:first-child, table.mt td:first-child, table.mt th:last-child, table.mt td:last-child { width: 36px; padding-left: 2px; padding-right: 2px; }
+  table.mt th:nth-child(3) { width: 66px; }
+  table.mt td:first-child { color: var(--muted); }
+  table.mt th, table.mt td { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   table.mt tbody tr:last-child td { border-bottom: 0; }
   table.mt td.mys { color: var(--accent); font-weight: 800; }
   table.mt td.sc { width: 66px; text-align: center; cursor: text; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -614,8 +617,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-26 공식 공지 읽기를 프로그램이 대신함 (게시판 차단 대응)';
-const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-26 공지 읽기를 프로그램이 대신함 · 아티팩트·나흐마 21:20/21:40/22:00 · 매칭표 정렬';
+const APP_BUILD = 20261226085412; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -687,9 +690,9 @@ const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const stale = s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
     const when = s.at ? fmtDate(new Date(s.at).toISOString()) : '';
     return SANCT_TICKETS.map(([lab, tid]) => {
-      if (!stale && s.tickets[tid] == null) return `<span class="sc none" title="${lab} 성역 입장권 · 낫미터 기록 없음"><span class="t">${lab}</span><b>-</b></span>`;
+      if (!stale && s.tickets[tid] == null) return `<span class="sch none" title="${lab} 성역 입장권 · 낫미터 기록 없음"><span class="t">${lab}</span><b>-</b></span>`;
       const rem = stale ? 1 : (+s.tickets[tid] || 0);
-      return `<span class="sc ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}"><span class="t">${lab}</span><b>${rem}/1</b></span>`;
+      return `<span class="sch ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}"><span class="t">${lab}</span><b>${rem}/1</b></span>`;
     }).join('');
   }
   function weekKeyStr(now) { const d = kst(weekStart(now)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
@@ -1708,7 +1711,7 @@ const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const ld = row.querySelector('.ld');
       const saveLead = () => { const v = ld.value.replace(/[^0-9,\s/]/g, '').trim(); if (v !== (c.leads || '')) { c.leads = v; saveAlarms(`${c.name} 알림 시각 저장`); } };
       ld.addEventListener('change', saveLead); ld.addEventListener('keydown', (e) => { if (e.key === 'Enter') { saveLead(); ld.blur(); } });
-      row.querySelectorAll('.grp button').forEach(b => b.addEventListener('click', () => { const g = +b.dataset.g; alarmCfg.settings.artifactGroup = g; saveAlarms(`서버 그룹 ${GL[g - 1]} · 아티팩트 점령전·나흐마 ${g === 1 ? '22:00' : g === 2 ? '22:30' : '23:00'} 시작`); }));
+      row.querySelectorAll('.grp button').forEach(b => b.addEventListener('click', () => { const g = +b.dataset.g; alarmCfg.settings.artifactGroup = g; saveAlarms(`서버 그룹 ${GL[g - 1]} · 아티팩트 점령전·나흐마 ${TT_GROUP_TIME[g]} 시작`); }));
       root.appendChild(row);
     });
     if (soonest) {
@@ -2016,21 +2019,19 @@ const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     nahma: { name: '수호신장 나흐마', short: '나흐마', icon: '♛' },
     shugo: { name: '욕심쟁이 슈고 대소동', short: '슈고 대소동', icon: '✿' },
   };
-  const TT_GROUP_TIME = { 1: '22:00', 2: '22:30', 3: '23:00' };
+  const TT_GROUP_TIME = { 1: '21:20', 2: '21:40', 3: '22:00' };   // 아티팩트 점령전·수호신장 나흐마 (2026.12 변경: 21:20 부터 그룹마다 20분 간격)
   const TT_SHUGO_UNTIL = Date.parse('2026-12-02T05:00:00+09:00'); // 12.02 점검 전까지
   // 서버 매칭표 (2주마다 바뀜 · 번호, 서부, 동부)
   // 서버 매칭표 · 기본값은 공식 공지(2026.12.08 "챕터1 두 번째 이야기 3차 서버 매칭") 기준이고, Firestore config/match 가 더 새것이면 그것을 씁니다.
   // "갱신"을 누르면 공식 게시판의 최신 "서버 매칭" 공지 이미지를 읽어(아래 "공식 공지 읽기") 회랑 A·B·C 와 시공의 균열을 함께 바꿉니다.
   // 아래 기본값은 공지 이미지를 읽을 때 글자 모양의 기준(답을 아는 공지)으로도 쓰이므로, noticeImg 와 표가 반드시 같은 공지의 것이어야 합니다.
   const AION_SERVERS = ['시엘', '지켈', '바이젤', '바바룽', '트리니엘', '아스펠', '카이시넬', '루미엘', '마르쿠탄', '이스할겐', '유스티엘', '에레슈키갈', '아리엘', '네몬', '프레기온', '코치룽', '메스람타에다', '울고른', '나니아', '젠카카', '루드라', '브리트라', '무닌', '파프니르', '페르노스', '콰이링', '오다르', '인드나흐', '다미누', '루터스', '카사카', '타하바타', '바카르마', '네자칸', '크로메데', '하달', '챈가룽', '히타니에', '이슈타르', '이스라펠', '포에타', '티아마트'];
-  const MATCH_DEFAULT = { season: '챕터1 두 번째 이야기 3차', from: '2026.12.09', to: '2026.12.23',
-    noticeImg: 'https://fizz-download.playnccdn.com/lg/file/aion2/download/1a25550ccbd-a69f720c-ab3b-4fba-99bb-0dbc94de4f5c', groups: {
-    1: [[1, '네자칸', '카이시넬'], [2, '유스티엘', '루미엘'], [3, '프레기온', '파프니르'], [4, '나니아', '하달'], [5, '페르노스', '무닌'], [6, '바카르마', '이스할겐'], [7, '티아마트', '마르쿠탄']],
-    2: [[8, '트리니엘', '에레슈키갈'], [9, '아리엘', '지켈'], [10, '메스람타에다', '브리트라'], [11, '루드라', '오다르'], [12, '다미누', '콰이링'], [13, '챈가룽', '크로메데'], [14, '인드나흐', '울고른']],
-    3: [[15, '시엘', '이스라펠'], [16, '바이젤', '네몬'], [17, '아스펠', '젠카카'], [18, '히타니에', '루터스'], [19, '타하바타', '포에타'], [20, '카사카', '바바룽'], [21, '코치룽', '이슈타르']],
-  } };
-  // 시공의 균열 매칭 (같은 공지의 아래쪽 표)
-  const RIFT_DEFAULT = [[1, '시엘', '트리니엘'], [2, '유스티엘', '지켈'], [3, '네자칸', '아스펠'], [4, '아리엘', '마르쿠탄'], [5, '바이젤', '네몬'], [6, '메스람타에다', '루미엘'], [7, '프레기온', '브리트라'], [8, '바카르마', '이스라펠'], [9, '히타니에', '하달'], [10, '카이시넬', '파프니르'], [11, '페르노스', '루드라'], [12, '코치룽', '에레슈키갈'], [13, '루터스', '무닌'], [14, '타하바타', '크로메데'], [15, '카사카', '오다르'], [16, '다미누', '젠카카'], [17, '나니아', '인드나흐'], [18, '포에타', '울고른'], [19, '챈가룽', '콰이링'], [20, '티아마트', '바바룽'], [21, '이슈타르', '이스할겐']];
+  const MATCH_DEFAULT = { season: '챕터1 두 번째 이야기 4차', from: '2026.12.23', to: '2027.01.06',
+    noticeImg: 'https://fizz-download.playnccdn.com/lg/file/AION2/download/1a29db6d1f4-fead7b6b-e93f-4871-ab42-3a6ee750917d', groups: {
+    1: [[1,'시엘','이슈타르'],[2,'바이젤','파프니르'],[3,'아리엘','바바룽'],[4,'네몬','루미엘'],[5,'타하바타','히타니에'],[6,'다미누','포에타'],[7,'챈가룽','하달']],
+    2: [[8,'네자칸','카이시넬'],[9,'마르쿠탄','아스펠'],[10,'프레기온','지켈'],[11,'나니아','콰이링'],[12,'울고른','크로메데'],[13,'카사카','젠카카'],[14,'코치룽','이스라펠']],
+    3: [[15,'트리니엘','이스할겐'],[16,'유스티엘','인드나흐'],[17,'메스람타에다','브리트라'],[18,'루드라','무닌'],[19,'루터스','페르노스'],[20,'바카르마','에레슈키갈'],[21,'티아마트','오다르']] } };
+  const RIFT_DEFAULT = [[1,'네자칸','지켈'],[2,'시엘','에레슈키갈'],[3,'유스티엘','마르쿠탄'],[4,'프레기온','루미엘'],[5,'카이시넬','네몬'],[6,'아리엘','브리트라'],[7,'메스람타에다','아스펠'],[8,'이슈타르','이스라펠'],[9,'코치룽','트리니엘'],[10,'바이젤','파프니르'],[11,'타하바타','울고른'],[12,'나니아','젠카카'],[13,'히타니에','크로메데'],[14,'페르노스','무닌'],[15,'루터스','콰이링'],[16,'티아마트','루드라'],[17,'챈가룽','오다르'],[18,'포에타','하달'],[19,'카사카','바바룽'],[20,'다미누','인드나흐'],[21,'바카르마','이스할겐']];
   let TT_MATCH = MATCH_DEFAULT;
   let TT_RIFT = RIFT_DEFAULT;
   let ttMatchMeta = null;   // Firestore config/match 원본 (season · from · to · src · at)
@@ -2146,9 +2147,9 @@ const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const seasonTxt = TT_MATCH.season ? `${TT_MATCH.season} · ` : '';
     $('ttMatchPeriod').textContent = `${seasonTxt}적용 ${TT_MATCH.from} ~ ${TT_MATCH.to}` + (ttMatchKind === 'rift' ? ' · 시공의 균열 (공식 공지 기준 · "갱신"을 누르면 새 공지를 확인)' :(artAtool && artAtool.at && artAtool.from === TT_MATCH.from ? ` · 아툴 ${artAtool.n ? artAtool.n + '차전' : ''} 기준 (${fmtDate(artAtool.at)}${artAtool.by ? ' ' + artAtool.by : ''} 갱신${artAtool.pending ? ` · ${artAtool.pending}개 집계 중` : ''})` : ' · "갱신"을 누르면 아툴 결과가 들어옵니다'));
     $('ttMatchKind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === ttMatchKind));
-    if (ttMatchKind === 'rift') $('ttMatch').innerHTML = `<div class="mcard rift"><div class="mtitle"><span>시공의 균열 매칭</span><span class="sel">그룹 없음 · 점수 없음</span></div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th></th><th>동부</th></tr></thead><tbody>${TT_RIFT.map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="vsr"><span class="dim">vs</span></td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+    if (ttMatchKind === 'rift') $('ttMatch').innerHTML = `<div class="mcard rift"><div class="mtitle"><span>시공의 균열 매칭</span><span class="sel">그룹 없음 · 점수 없음</span></div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th></th><th>동부</th><th></th></tr></thead><tbody>${TT_RIFT.map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="vsr"><span class="dim">vs</span></td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td><td></td></tr>`).join('')}</tbody></table></div>`;
     else
-    $('ttMatch').innerHTML = [1, 2, 3].map(g => `<div class="mcard g${g}${g === group ? ' on' : ''}" data-g="${g}" role="button" tabindex="0" title="${TT_GL[g - 1]}그룹 시간표 보기"><div class="mtitle"><span>${TT_GL[g - 1]}그룹</span>${g === group ? '<span class="sel">보는 중</span>' : ''}</div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th>보유</th><th>동부</th></tr></thead><tbody>${TT_MATCH.groups[g].map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="sc" data-g="${g}" data-no="${r[0]}" title="${esc(scoreTitle(g, r[0]))}">${scoreHtml(g, r[0])}</td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
+    $('ttMatch').innerHTML = [1, 2, 3].map(g => `<div class="mcard g${g}${g === group ? ' on' : ''}" data-g="${g}" role="button" tabindex="0" title="${TT_GL[g - 1]}그룹 시간표 보기"><div class="mtitle"><span>${TT_GL[g - 1]}그룹</span>${g === group ? '<span class="sel">보는 중</span>' : ''}</div><table class="mt"><thead><tr><th>번호</th><th>서부</th><th>보유</th><th>동부</th><th></th></tr></thead><tbody>${TT_MATCH.groups[g].map(r => `<tr><td>${r[0]}</td><td class="${mine.has(r[1]) ? 'mys' : ''}">${r[1]}</td><td class="sc" data-g="${g}" data-no="${r[0]}" title="${esc(scoreTitle(g, r[0]))}">${scoreHtml(g, r[0])}</td><td class="${mine.has(r[2]) ? 'mys' : ''}">${r[2]}</td><td></td></tr>`).join('')}</tbody></table></div>`).join('');
     $('ttMatch').querySelectorAll('.mcard[data-g]').forEach(el => { const pick = () => ttSetGroup(+el.dataset.g); el.addEventListener('click', pick); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
     $('ttMatch').querySelectorAll('td.sc').forEach(td => td.addEventListener('click', (e) => {
       e.stopPropagation();
