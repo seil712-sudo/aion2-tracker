@@ -614,8 +614,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-09 3차 매칭 · 갱신이 공식 공지에서 회랑·시공 매칭을 읽음';
-const APP_BUILD = 20261209125924; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-26 공식 공지 읽기를 프로그램이 대신함 (게시판 차단 대응)';
+const APP_BUILD = 20261226042347; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -2257,9 +2257,22 @@ const APP_BUILD = 20261209125924; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     return { groups: { 1: out.slice(0, 7).map((pp, i) => row(pp, i + 1)), 2: out.slice(7, 14).map((pp, i) => row(pp, i + 8)), 3: out.slice(14, 21).map((pp, i) => row(pp, i + 15)) }, rift: out.slice(21).map((pp, i) => row(pp, i + 1)) };
   }
   // 공식 게시판에서 제목에 "서버 매칭"이 있는 가장 최근 글
+  // 공식 게시판 API 읽기. 게시판이 2026.12 중순부터 다른 사이트의 화면에서 직접 읽는 것을 막아서(CORS) 프로그램(exe)이 대신 읽어 줍니다 (/api/notice/…).
+  // 웹(github.io)에서는 읽을 방법이 없어 'WEB', 대신 읽기 기능이 없는 옛 exe 는 'OLDEXE' 로 알립니다. (공지 이미지는 여전히 직접 받을 수 있음)
+  async function noticeApi(kind, id) {
+    if (APP_HW) {
+      const r = await fetch(kind === 'list' ? '/api/notice/list' : '/api/notice/article?id=' + encodeURIComponent(id), { cache: 'no-store' });
+      if (r.status === 404) throw new Error('OLDEXE'); if (!r.ok) throw new Error('공식 게시판 응답 ' + r.status);
+      return r.json();
+    }
+    let r; try { r = await fetch(kind === 'list' ? `${NOTICE_API}/article/search/moreArticle?isVote=true&moreSize=30&moreDirection=BEFORE&previousArticleId=0` : `${NOTICE_API}/article/${id}`, { cache: 'no-store' }); } catch (e) { throw new Error('WEB'); }
+    if (!r.ok) throw new Error('공식 게시판 응답 ' + r.status);
+    return r.json();
+  }
+  // 지금 매칭표의 적용 기간이 끝났는지 (끝났으면 새 매칭 공지가 있을 때)
+  function matchExpired() { const m = String(TT_MATCH.to || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); return !!m && Date.now() >= Date.UTC(+m[1], +m[2] - 1, +m[3]) - KST + 5 * 3600000; }
   async function noticeLatest() {
-    const r = await fetch(`${NOTICE_API}/article/search/moreArticle?isVote=true&moreSize=30&moreDirection=BEFORE&previousArticleId=0`, { cache: 'no-store' }); if (!r.ok) throw new Error('공식 게시판 응답 ' + r.status);
-    const list = ((await r.json()).contentList || []).filter(a => a.timestamps && (NOTICE_TEST_ID ? a.id === NOTICE_TEST_ID : /서버\s*매칭/.test(a.title || '')));
+    const list = ((await noticeApi('list')).contentList || []).filter(a => a.timestamps && (NOTICE_TEST_ID ? a.id === NOTICE_TEST_ID : /서버\s*매칭/.test(a.title || '')));
     list.sort((a, b) => (b.timestamps.postedEpoch || 0) - (a.timestamps.postedEpoch || 0));
     const a = list[0]; if (!a) return null;
     return { id: a.id, title: a.title || '', posted: (a.timestamps.postedEpoch || 0) * 1000, ver: a.id + '|' + (a.timestamps.updatedEpoch || 0) };
@@ -2283,8 +2296,7 @@ const APP_BUILD = 20261209125924; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       if (!NOTICE_DRY && ttMatchMeta && ttMatchMeta.noticeVer === n.ver) return { same: true };
       const per = noticePeriod(n.posted);
       if (!NOTICE_DRY && Date.now() < per.fromMs) return { msg: `새 매칭 공지가 올라와 있지만 ${per.from} 점검 후부터 적용이라 아직 바꾸지 않았습니다` };
-      const ar = await fetch(`${NOTICE_API}/article/${n.id}`, { cache: 'no-store' }); if (!ar.ok) throw new Error('공지 본문 응답 ' + ar.status);
-      const art = await ar.json(); const html = (art.article && art.article.content && art.article.content.content) || '';
+      const art = await noticeApi('article', n.id); const html = (art.article && art.article.content && art.article.content.content) || '';
       const urls = [...new Set(html.match(/https:\/\/fizz-download\.playnccdn\.com\/[A-Za-z0-9\/_.\-]+/g) || [])];
       let res = null, imgUrl = '';
       if (urls.includes(MATCH_DEFAULT.noticeImg)) { res = { groups: MATCH_DEFAULT.groups, rift: RIFT_DEFAULT }; imgUrl = MATCH_DEFAULT.noticeImg; }   // 이 화면이 이미 답을 아는 공지
@@ -2307,7 +2319,13 @@ const APP_BUILD = 20261209125924; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       if (!ok) return { msg: '새 매칭표를 저장하지 못했습니다' };
       applyMatchDoc(doc); renderTimetable();
       return { changed: true };
-    } catch (e) { console.error(e); return { msg: '공식 공지를 확인하지 못했습니다 (' + (e && e.message || e) + '). 매칭표는 그대로 두었습니다' }; }
+    } catch (e) {
+      const em = String(e && e.message || e);
+      // 웹에서는 게시판을 읽을 수 없음: 매칭 기간이 끝났을 때만 알리고, 아니면 조용히 넘어감
+      if (em === 'WEB') return matchExpired() ? { msg: '매칭 기간이 끝났는데, 웹 브라우저에서는 공식 게시판을 읽을 수 없습니다. 프로그램(exe)에서 "갱신"을 누르면 새 매칭표가 모두에게 반영됩니다' } : null;
+      if (em === 'OLDEXE') return { msg: '프로그램이 옛 버전이라 공식 공지를 읽지 못했습니다. 트레이 아이콘의 "업데이트 확인"을 누른 뒤 다시 "갱신"을 눌러 주세요' };
+      console.error(e); return { msg: '공식 공지를 확인하지 못했습니다 (' + em + '). 매칭표는 그대로 두었습니다' };
+    }
     finally { noticeBusy = false; }
   }
 
@@ -2394,7 +2412,7 @@ const APP_BUILD = 20261209125924; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   async function atoolStart() {
     if (!APP_HW) {   // 웹: 아툴 탭은 누른 즉시 열어야 팝업이 막히지 않으므로 먼저 열고, 공지 확인은 그동안 뒤에서 진행
       atoolManual();
-      noticeSync(() => {}).then(nr => { if (nr && nr.msg) toast(nr.msg); });
+      noticeSync(() => {}).then(nr => { if (nr && nr.msg) showNotice(esc(nr.msg), true); });
       return;
     }
     const btn = $('btnAtoolRefresh'); btn.disabled = true; atoolArm = 0;
