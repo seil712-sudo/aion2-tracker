@@ -311,6 +311,56 @@
     .whoc { gap: 9px; padding-left: 6px; } .whoc .face { width: 28px; height: 28px; } .whoc .face .cic { width: 16px; height: 16px; right: -6px; }
     .whoc .hnm { font-size: 13px; }
   }
+  /* ===== 캘린더 탭 ===== */
+  .calbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .calwho { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .calwho .hint { font-size: 13px; color: var(--muted); }
+  .calnav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .calnav b { min-width: 6.5em; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .calnav button { min-width: 34px; }
+  .calsum { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .calgrid .wd { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0; }
+  .calgrid .wd.sun, .cald.sun .dn { color: var(--danger); }
+  .cald { display: grid; align-content: start; justify-items: start; gap: 4px; min-height: 88px; min-width: 0; padding: 6px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+  .cald.blank { visibility: hidden; cursor: default; }
+  .cald:hover { background: var(--surface-2); }
+  .cald .dn { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1; display: flex; align-items: center; gap: 4px; }
+  .cald .cmm { font-style: normal; font-weight: 400; font-size: 11px; color: var(--accent); }
+  .cald.today { border-color: var(--accent); } .cald.today .dn { color: var(--accent); }
+  .cald.sel { box-shadow: 0 0 0 2px var(--accent); background: var(--next-bg); }
+  .cald.future { opacity: .4; }
+  .cald .cod { font-size: 13px; font-weight: 700; color: var(--od); font-variant-numeric: tabular-nums; line-height: 1; }
+  .cald .cst { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+  .cald .cst small { font-size: 10px; color: var(--muted); margin: 0 2px 0 -1px; }
+  .stl.xs { width: 17px; height: 17px; border-radius: 4px; }
+  .cald .ccr { font-size: 11px; color: var(--done); line-height: 1; white-space: nowrap; }
+  .caldetail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .calhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .calhead b { font-size: 15px; }
+  .calhead .who { font-size: 12px; color: var(--accent); }
+  .calhead .sum { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .calempty { padding: 14px 12px; color: var(--muted); font-size: 13px; }
+  table.calt th { height: 26px; font-size: 11px; padding: 0 8px; }
+  table.calt td { height: 48px; padding: 4px 8px; font-size: 13px; white-space: nowrap; }
+  table.calt .cwho { text-align: left; padding-left: 12px; }
+  table.calt .odv { color: var(--od); font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.calt .odadd { display: block; font-size: 11px; color: var(--od-extra); }
+  table.calt .dim { color: var(--muted); }
+  table.calt .corlog { display: inline-block; margin: 0 4px; font-variant-numeric: tabular-nums; }
+  table.calt .corlog b { color: var(--done); font-weight: 700; margin-right: 2px; }
+  table.calt tbody tr:last-child td { border-bottom: 0; }
+  .calmemo { display: grid; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); }
+  .calmemo .lab { font-size: 12px; color: var(--muted); }
+  .calmemo .memotext { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+  .calmemo .memotext.none { color: var(--muted); }
+  .calmemo textarea { font: inherit; width: 100%; min-height: 72px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--text); resize: vertical; }
+  .calmemo .row { display: flex; gap: 6px; } .calmemo .row.end { justify-content: flex-end; }
+  @media (max-width: 600px) {
+    .calgrid { gap: 2px; } .cald { min-height: 62px; padding: 4px 3px; border-radius: 6px; gap: 3px; }
+    .cald .cod { font-size: 11px; } .cald .ccr { font-size: 10px; } .stl.xs { width: 13px; height: 13px; border-radius: 3px; } .cald .cst small { display: none; }
+    .calnav { margin-left: 0; }
+  }
   .accfoot { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 6px; border-top: 1px solid var(--line); }
   .heditor { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; }
   .heditor .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -482,6 +532,7 @@
   <div class="tabs" role="tablist">
     <button type="button" class="tab on" id="tabParty" role="tab">파티</button>
     <button type="button" class="tab" id="tabHw" role="tab">숙제</button>
+    <button type="button" class="tab" id="tabCal" role="tab">캘린더</button>
     <button type="button" class="tab" id="tabBoss" role="tab">보스 알림</button>
     <button type="button" class="tab" id="tabContent" role="tab">컨텐츠 알림</button>
     <button type="button" class="tab" id="tabMemo" role="tab">메모장</button>
@@ -529,6 +580,18 @@
   </section>
 
   <!-- ===== 보스 알림 탭 (exe 앱 모드 전용, 설정은 PC에 저장) ===== -->
+  <!-- ===== 캘린더 탭: 사용자별 · 날짜별 변동 기록 (프로그램이 낫미터 값을 올릴 때 자동으로 쌓임) ===== -->
+  <section class="pane" id="paneCal" hidden>
+    <div class="calbar">
+      <div class="calwho" id="calWho"></div>
+      <div class="calnav"><button type="button" id="calPrev" title="이전 달">‹</button><b id="calTitle"></b><button type="button" id="calNext" title="다음 달">›</button><button type="button" id="calNow">오늘</button></div>
+    </div>
+    <div class="calsum" id="calSum"></div>
+    <div class="calgrid" id="calGrid"></div>
+    <div class="caldetail" id="calDetail"></div>
+    <div class="notice">프로그램(exe)이 켜져 있는 동안 낫미터 값이 바뀌면 그날 기록이 자동으로 쌓입니다: 오드를 얼마나 썼는지(이전 값 + 그 사이 자동 충전분과 새 값의 차이), 악몽 입장권 사용, 성역(입장권이 줄어든 것을 확인한 날), 회랑 하층·중층 입장 시각. 하루는 05시에 바뀌어 새벽에 한 것은 전날에 들어갑니다. 낫미터가 캐릭터를 다시 읽은 시점에 기록되므로 한참 뒤에 접속하면 그날로 몰려 적힐 수 있습니다. 메모는 자기 달력에만 쓸 수 있습니다.</div>
+  </section>
+
   <section class="pane" id="paneBoss" hidden>
     <div class="appbar" id="bossbar"><span class="st ok"></span><span class="msg nextalert" id="bossNext">다음 알림 계산 중…</span><span class="clock">현재 <b id="bossClock">--:--</b></span></div>
     <div class="panel">
@@ -667,8 +730,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-30 숙제 탭 개편 (낫미터 정보 표 · 성역 보스 그림 · 회랑 자동 완료) · 파티 탭 초상화 · 직업 아이콘';
-const APP_BUILD = 20261230123822; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-30 캘린더 탭 (사용자별 · 날짜별 오드 · 성역 · 회랑 기록) · 숙제 탭 개편 · 파티 탭 초상화';
+const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -1596,17 +1659,133 @@ const APP_BUILD = 20261230123822; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('btnTheme').addEventListener('click', cycleTheme); $('btnThemeApp').addEventListener('click', cycleTheme);
   applyTheme(getTheme());
 
+  // ===== 캘린더 탭: 사용자별 · 날짜별 변동 기록 =====
+  // 프로그램(exe)이 낫미터 값을 올릴 때 함께 쌓아 둔 기록(config/cal_<이름>_<연-월> 문서 · 한 달에 한 개)을 보여 줍니다.
+  // 오드 사용량 · 악몽 입장권 사용 · 성역(입장권을 쓴 날) · 회랑 하층/중층 입장. 하루는 05시(KST)에 바뀝니다.
+  const CAL_DAY0 = 5 * H;
+  const CAL_WD = ['일', '월', '화', '수', '목', '금', '토'];
+  let calOwner = null, calYM = null, calSel = null, calData = null, calUnsub = null, calSubKey = '', calMemoEdit = false;
+  try { calOwner = localStorage.getItem('aion2.calOwner') || null; } catch (e) { /* ignore */ }
+  function calToday() { const d = kst(Date.now() - CAL_DAY0); return { ym: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`, day: d.getUTCDate() }; }
+  function calDocId(owner, ym) { return 'cal_' + String(owner).replace(/[`\\/]/g, '_') + '_' + ym; }
+  // 사용자 목록: 숙제 탭 계정의 주인 이름들 (나를 맨 앞에)
+  function calOwners() {
+    const me = ownerKey(); const list = [];
+    hwAccounts.slice().sort((a, b) => a.order - b.order).forEach(a => { const o = (a.owner || '').trim(); if (o && !list.includes(o)) list.push(o); });
+    if (me && list.includes(me)) { list.splice(list.indexOf(me), 1); list.unshift(me); }
+    return list;
+  }
+  function calStop() { if (calUnsub) { calUnsub(); calUnsub = null; } calSubKey = ''; }
+  function calSubscribe() {
+    const key = calOwner + '|' + calYM; if (key === calSubKey) return;
+    calStop(); calData = null; calSubKey = key;
+    if (!db || !calOwner) return;
+    calUnsub = db.collection('config').doc(calDocId(calOwner, calYM)).onSnapshot(
+      (snap) => { if (calSubKey !== key) return; calData = snap.exists ? (snap.data() || {}) : {}; if (!calMemoEdit) renderCal(); },
+      (e) => { console.error(e); if (calSubKey === key) { calData = {}; renderCal(); } });
+  }
+  function calShiftMonth(delta) {
+    const [y, m] = calYM.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+    const ym = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    if (ym > calToday().ym) return;
+    calYM = ym; calSel = ym === calToday().ym ? calToday().day : null; calMemoEdit = false; renderCal();
+  }
+  function calDaySum(day) {
+    const s = { od: 0, add: 0, nm: 0, sanct: {}, sanctN: 0, cor: 0 };
+    Object.values((day && day.chars) || {}).forEach(c => {
+      s.od += +c.od || 0; s.add += +c.odAdd || 0; s.nm += +c.nm || 0;
+      Object.keys(c.sanct || {}).forEach(k => { const tid = k.replace(/^t/, ''); s.sanct[tid] = (s.sanct[tid] || 0) + 1; s.sanctN++; });
+      if (c.cor) { if (c.cor.low) s.cor++; if (c.cor.mid) s.cor++; }
+    });
+    return s;
+  }
+  function calSumText(s) {
+    const parts = [];
+    if (s.od) parts.push(`오드 −${fmtN(s.od)}`); if (s.add) parts.push(`추가 오드 충전 +${fmtN(s.add)}`); if (s.nm) parts.push(`악몽 ${s.nm}회`);
+    if (s.sanctN) parts.push(`성역 ${s.sanctN}회`); if (s.cor) parts.push(`회랑 ${s.cor}회`);
+    return parts.join(' · ');
+  }
+  function renderCal() {
+    if ($('paneCal').hidden) return;
+    const t = calToday(); const owners = calOwners();
+    if (!calYM) { calYM = t.ym; calSel = t.day; }
+    if (owners.length && (!calOwner || !owners.includes(calOwner))) calOwner = owners[0];
+    // 사용자 탭
+    $('calWho').innerHTML = owners.length
+      ? owners.map(o => `<button type="button" class="pick${o === calOwner ? ' on' : ''}" data-o="${esc(o)}">${esc(o)}${o === ownerKey() ? ' (나)' : ''}</button>`).join('')
+      : `<span class="hint">${hwLoaded.acc ? '숙제 탭에 계정이 없습니다. 계정을 만들고 주인 이름을 정하면 여기에 사용자가 나옵니다.' : '불러오는 중…'}</span>`;
+    $('calWho').querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { calOwner = b.dataset.o; calMemoEdit = false; try { localStorage.setItem('aion2.calOwner', calOwner); } catch (e) { /* ignore */ } renderCal(); }));
+    const [y, m] = calYM.split('-').map(Number);
+    $('calNext').disabled = calYM >= t.ym;
+    if (!calOwner) { $('calTitle').textContent = `${y}년 ${m}월`; $('calSum').textContent = ''; $('calGrid').innerHTML = ''; $('calDetail').innerHTML = ''; return; }
+    calSubscribe();
+    // 달력
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const cells = CAL_WD.map((w, i) => `<span class="wd${i === 0 ? ' sun' : ''}">${w}</span>`);
+    for (let i = 0; i < first; i++) cells.push('<span class="cald blank"></span>');
+    const month = { od: 0, add: 0, nm: 0, sanctN: 0, cor: 0 };
+    for (let n = 1; n <= last; n++) {
+      const day = (calData && calData.days && calData.days['d' + n]) || null; const s = calDaySum(day);
+      month.od += s.od; month.add += s.add; month.nm += s.nm; month.sanctN += s.sanctN; month.cor += s.cor;
+      const dow = (first + n - 1) % 7; const future = calYM === t.ym && n > t.day;
+      const tiles = SANCT_TICKETS.filter(([, tid]) => s.sanct[tid]).map(([lab, tid]) => `<span class="stl xs" title="${lab} ${s.sanct[tid]}회"><span class="im sti-${tid}"></span></span>${s.sanct[tid] > 1 ? `<small>${s.sanct[tid]}</small>` : ''}`).join('');
+      cells.push(`<button type="button" class="cald${dow === 0 ? ' sun' : ''}${calYM === t.ym && n === t.day ? ' today' : ''}${n === calSel ? ' sel' : ''}${future ? ' future' : ''}" data-d="${n}" title="${m}월 ${n}일 (${CAL_WD[dow]})${calSumText(s) ? ' · ' + calSumText(s) : ''}">
+        <span class="dn">${n}${day && day.memo ? '<i class="cmm">✎</i>' : ''}</span>${s.od ? `<span class="cod">−${fmtN(s.od)}</span>` : ''}${tiles ? `<span class="cst">${tiles}</span>` : ''}${s.cor ? `<span class="ccr">회랑 ${s.cor}</span>` : ''}</button>`);
+    }
+    $('calGrid').innerHTML = cells.join('');
+    $('calGrid').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { calSel = +b.dataset.d; calMemoEdit = false; renderCal(); }));
+    $('calTitle').textContent = `${y}년 ${m}월`;
+    $('calSum').textContent = calData === null ? '불러오는 중…' : (calSumText(month) ? `이 달 합계 · ${calSumText(month)}` : '이 달에는 아직 기록이 없습니다');
+    renderCalDetail(y, m);
+  }
+  function renderCalDetail(y, m) {
+    const el = $('calDetail');
+    if (!calSel) { el.innerHTML = '<div class="calempty">날짜를 누르면 그날의 기록이 보입니다.</div>'; return; }
+    const n = calSel; const day = (calData && calData.days && calData.days['d' + n]) || null; const s = calDaySum(day);
+    const dow = new Date(Date.UTC(y, m - 1, n)).getUTCDay(); const mine = !!ownerKey() && calOwner === ownerKey();
+    const hm = (ms) => fmtKst(+ms);
+    const chars = Object.values((day && day.chars) || {}).map(c => {
+      const hc = hwChars.find(x => x.name === c.n && (!c.s || !x.server || x.serverShort === c.s || x.server === c.s || (serverShorts[x.server] || '') === c.s)) || hwChars.find(x => x.name === c.n);
+      return { c, hc, order: hc ? (hc.order || 0) : 999 };
+    }).sort((a, b) => a.order - b.order || String(a.c.n).localeCompare(String(b.c.n)));
+    const rows = chars.map(({ c, hc }) => {
+      const sanct = SANCT_TICKETS.filter(([, tid]) => c.sanct && c.sanct['t' + tid]).map(([lab, tid]) => `<span class="stl" title="${lab} · ${hm(c.sanct['t' + tid])} 에 확인"><span class="im sti-${tid}"></span></span>`).join(' ');
+      const cor = [['low', '하층'], ['mid', '중층']].filter(([k]) => c.cor && c.cor[k]).map(([k, lab]) => `<span class="corlog"><b>${lab}</b> ${hm(c.cor[k])}</span>`).join('');
+      return `<tr><td class="cwho"><span class="pc">${faceHtml(hc && hc.img, hc && hc.cls, c.n)}<span class="pcx"><span class="nm">${esc(c.n || '?')}${c.s ? `<span class="sv">[${esc(c.s)}]</span>` : ''}</span></span></span></td>
+        <td>${c.od ? `<b class="odv">−${fmtN(c.od)}</b>` : '<span class="dim">-</span>'}${c.odAdd ? `<small class="odadd" title="추가 오드를 충전한 양">충전 +${fmtN(c.odAdd)}</small>` : ''}</td>
+        <td>${c.nm ? `${c.nm}회` : '<span class="dim">-</span>'}</td><td>${sanct || '<span class="dim">-</span>'}</td><td>${cor || '<span class="dim">-</span>'}</td></tr>`;
+    }).join('');
+    const memo = (day && day.memo) || '';
+    let memoHtml;
+    if (calMemoEdit) memoHtml = `<textarea id="calMemoIn" maxlength="500" placeholder="이 날 한 일을 자유롭게 적어 두세요 (예: 루드라 4캐릭 · 원정 20회)">${esc(memo)}</textarea><div class="row end"><button type="button" id="calMemoCancel">취소</button><button type="button" class="primary" id="calMemoSave">저장</button></div>`;
+    else memoHtml = `<div class="memotext${memo ? '' : ' none'}">${memo ? esc(memo).replace(/\n/g, '<br>') : '메모 없음'}</div>${mine ? `<div class="row end"><button type="button" class="ghost" id="calMemoEditBtn" ${db ? '' : 'disabled'}>${memo ? '메모 수정' : '+ 메모 쓰기'}</button></div>` : ''}`;
+    el.innerHTML = `<div class="calhead"><b>${m}월 ${n}일 (${CAL_WD[dow]})</b><span class="who">${esc(calOwner)}</span><span class="sum">${calSumText(s) || (calData === null ? '불러오는 중…' : '기록 없음')}</span></div>
+      ${rows ? `<div class="tscroll"><table class="calt"><thead><tr><th class="cwho">캐릭터</th><th>오드 사용</th><th>악몽</th><th>성역</th><th>회랑</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="calempty">${calData === null ? '불러오는 중…' : '이 날은 자동으로 쌓인 기록이 없습니다.'}</div>`}
+      <div class="calmemo"><span class="lab">메모</span>${memoHtml}</div>`;
+    const eb = $('calMemoEditBtn'); if (eb) eb.addEventListener('click', () => { calMemoEdit = true; renderCal(); setTimeout(() => { const i = $('calMemoIn'); if (i) i.focus(); }, 0); });
+    const cb = $('calMemoCancel'); if (cb) cb.addEventListener('click', () => { calMemoEdit = false; renderCal(); });
+    const sb = $('calMemoSave'); if (sb) sb.addEventListener('click', async () => {
+      const text = $('calMemoIn').value.trim(); const owner = calOwner, ym = calYM;
+      const ok = await safeWrite(() => db.collection('config').doc(calDocId(owner, ym)).set({ kind: 'cal', owner, month: ym, days: { ['d' + n]: { memo: text } } }, { merge: true }), '메모를 저장했습니다');
+      if (ok) { calMemoEdit = false; renderCal(); }
+    });
+  }
+  $('calPrev').addEventListener('click', () => calShiftMonth(-1));
+  $('calNext').addEventListener('click', () => calShiftMonth(1));
+  $('calNow').addEventListener('click', () => { const t = calToday(); calYM = t.ym; calSel = t.day; calMemoEdit = false; renderCal(); });
+
   // --- 탭 ---
   const APP_HW = /[?&]app=hw(&|$)/.test(location.search); // exe 앱 모드: 숙제 탭만 표시
   if (APP_HW) document.documentElement.classList.add('app-hw');
   let appOwner = null, appOwnerCustom = false; // 앱 모드: 계정 주인 이름 (exe가 알려줌: 사용자가 정한 이름 또는 PC 이름)
   function showTab(name) {
     if (!APP_HW && (name === 'boss' || name === 'content' || name === 'memo')) name = 'hw';
-    $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content'; $('paneMemo').hidden = name !== 'memo'; $('paneTime').hidden = name !== 'time';
-    $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content'); $('tabMemo').classList.toggle('on', name === 'memo'); $('tabTime').classList.toggle('on', name === 'time');
+    $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content'; $('paneMemo').hidden = name !== 'memo'; $('paneTime').hidden = name !== 'time'; $('paneCal').hidden = name !== 'cal';
+    $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content'); $('tabMemo').classList.toggle('on', name === 'memo'); $('tabTime').classList.toggle('on', name === 'time'); $('tabCal').classList.toggle('on', name === 'cal');
     // 시간표 탭: 그룹을 아직 고르지 않았으면 exe 의 아티팩트 쟁탈전 그룹을 기본값으로 쓰기 위해 알림 설정도 읽어 둠
     if (name === 'boss' || name === 'content' || (name === 'time' && APP_HW && !ttGroup)) loadAlarms();
     if (name === 'memo') loadMemos();
+    if (name === 'cal') renderCal(); else calStop();   // 캘린더는 보고 있을 때만 그 달 문서 하나를 읽음
     if (name === 'time') setTimeout(renderTimetable, 0);
     try { localStorage.setItem('aion2.tab', name); } catch (e) { /* ignore */ }
   }
@@ -1616,9 +1795,10 @@ const APP_BUILD = 20261230123822; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('tabContent').addEventListener('click', () => showTab('content'));
   $('tabMemo').addEventListener('click', () => showTab('memo'));
   $('tabTime').addEventListener('click', () => showTab('time'));
+  $('tabCal').addEventListener('click', () => showTab('cal'));
   $('btnAddAcc').addEventListener('click', hwAddAccount);
   $('btnHwScope').addEventListener('click', () => { hwScopeAll = !hwScopeAll; try { localStorage.setItem('aion2.hwScope', hwScopeAll ? 'all' : 'mine'); } catch (e) { /* ignore */ } renderHw(); });
-  try { const t = localStorage.getItem('aion2.tab'); showTab(['hw', 'boss', 'content', 'party', 'memo', 'time'].includes(t) ? t : (APP_HW ? 'hw' : 'party')); } catch (e) { showTab(APP_HW ? 'hw' : 'party'); }
+  try { const t = localStorage.getItem('aion2.tab'); showTab(['hw', 'boss', 'content', 'party', 'memo', 'time', 'cal'].includes(t) ? t : (APP_HW ? 'hw' : 'party')); } catch (e) { showTab(APP_HW ? 'hw' : 'party'); }
   renderClock();
   setInterval(() => { renderClock(); if (!odEditing && !hwEditing) renderHw(); }, 30000);
   // 앱 모드: exe 내장 낫미터 동기화 상태 · 자동 실행 설정 · 이 PC 식별
@@ -2121,7 +2301,7 @@ const APP_BUILD = 20261230123822; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       hwAccounts = snap.docs.map(d => { const x = d.data() || {}; return { id: d.id, order: Number(x.order) || 0, title: String(x.title ?? ''), owner: String(x.owner ?? ''), member: !!x.member, counts: x.counts || { exp: 0, trans: 0 }, weekKey: x.weekKey ?? null }; });
       hwLoaded.acc = true;
       if (hwEditing && hwEditing.aid && !hwAccounts.some(a => a.id === hwEditing.aid)) hwEditing = null;
-      renderHw();
+      renderHw(); if (!calMemoEdit) renderCal();
     }, (e) => { console.error(e); showNotice('숙제 데이터에 연결하지 못했습니다: ' + esc(e.message), true); });
     db.collection('hwChars').onSnapshot((snap) => {
       hwChars = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
