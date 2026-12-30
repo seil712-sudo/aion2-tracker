@@ -4,37 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아이온2 주간 파티 트래커</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap">
 <style>
   :root {
     color-scheme: dark;
-    --bg: #121418; --surface: #1b1e25; --surface-2: #242831; --line: #343946;
-    --text: #e8e6df; --muted: #8f94a0; --accent: #e0ad45; --accent-ink: #15161a;
-    --done: #62c46e; --done-bg: #1c3324; --next-bg: #3d3012;
-    --danger: #e26a5f; --t0: #ffffff; --t1: #ff5ec9; --t2: #ffa23a;
-    --od: #5aa3f0; --od-bg: #1d2f45; --od-extra: #b391ee; --od-extra-bg: #2d2543;
-    --radius: 8px; --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    --bg: #0b101b; --surface: #141c2e; --surface-2: #1b2540; --line: #26324d;
+    --text: #e6eaf2; --muted: #93a0b8; --accent: #e8b84a; --accent-ink: #1a1405;
+    --done: #62d394; --done-bg: #143326; --next-bg: #2b2410;
+    --danger: #f08576; --t0: #ffffff; --t1: #ff7fd0; --t2: #ffab52;
+    --od: #6aa9ff; --od-bg: #1b2a47; --od-extra: #b9a2f7; --od-extra-bg: #2a2548;
+    --side: #0e1524; --nav: #c3cbdb; --sel: #7fe3d6; --sel-bg: #17233d; --inset: #101828;
+    --num: "Rajdhani", "Noto Sans KR", sans-serif;
+    --radius: 12px; --shadow: 0 1px 2px rgba(0, 0, 0, .4);
   }
   /* 라이트 테마: 시스템이 라이트이고 다크로 고정하지 않았을 때, 또는 라이트로 고정했을 때 */
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       color-scheme: light;
-      --bg: #f3f1ec; --surface: #ffffff; --surface-2: #ebe8e0; --line: #d8d4ca;
-      --text: #1c1e24; --muted: #6b6f78; --accent: #b8841f; --accent-ink: #1c1e24;
-      --done: #2f8f4e; --done-bg: #e3f3e8; --next-bg: #fff1cf;
-      --danger: #b3382f; --t0: #111111; --t1: #c2338f; --t2: #d4720a;
+      --bg: #f1f3f8; --surface: #ffffff; --surface-2: #e8ecf4; --line: #d2d9e6;
+      --text: #182033; --muted: #5d6980; --accent: #b8841f; --accent-ink: #1c1e24;
+      --done: #1f8a4c; --done-bg: #e0f3e8; --next-bg: #fdf0cd;
+      --danger: #b3382f; --t0: #111111; --t1: #c2338f; --t2: #c9650a;
       --od: #2f7fd1; --od-bg: #dbe8f7; --od-extra: #8a5fd6; --od-extra-bg: #ebe3f9;
-      --shadow: 0 1px 2px rgba(20, 20, 30, .08);
+      --side: #ffffff; --nav: #3a455c; --sel: #0d7d70; --sel-bg: #dff2ef; --inset: #f4f6fa;
+      --shadow: 0 1px 2px rgba(20, 30, 50, .08);
     }
   }
   :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #f3f1ec; --surface: #ffffff; --surface-2: #ebe8e0; --line: #d8d4ca;
-    --text: #1c1e24; --muted: #6b6f78; --accent: #b8841f; --accent-ink: #1c1e24;
-    --done: #2f8f4e; --done-bg: #e3f3e8; --next-bg: #fff1cf;
-    --danger: #b3382f; --t0: #111111; --t1: #c2338f; --t2: #d4720a;
-    --od: #2f7fd1; --od-bg: #dbe8f7; --od-extra: #8a5fd6; --od-extra-bg: #ebe3f9;
-    --shadow: 0 1px 2px rgba(20, 20, 30, .08);
+    --bg: #f1f3f8; --surface: #ffffff; --surface-2: #e8ecf4; --line: #d2d9e6;
+      --text: #182033; --muted: #5d6980; --accent: #b8841f; --accent-ink: #1c1e24;
+      --done: #1f8a4c; --done-bg: #e0f3e8; --next-bg: #fdf0cd;
+      --danger: #b3382f; --t0: #111111; --t1: #c2338f; --t2: #c9650a;
+      --od: #2f7fd1; --od-bg: #dbe8f7; --od-extra: #8a5fd6; --od-extra-bg: #ebe3f9;
+      --side: #ffffff; --nav: #3a455c; --sel: #0d7d70; --sel-bg: #dff2ef; --inset: #f4f6fa;
+      --shadow: 0 1px 2px rgba(20, 30, 50, .08);
   }
   .theme-btn { font-size: 12px; padding: 4px 10px; }
 
@@ -50,12 +54,12 @@
   .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
 
   header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-  h1 { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin: 0; text-wrap: balance; }
+  h1 { font-family: var(--num); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 0; text-wrap: balance; }
   h1 span { color: var(--accent); }
   .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
   .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .meter { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-  .meter b { font-size: 28px; font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; color: var(--done); line-height: 1; }
+  .meter b { font-size: 28px; font-family: var(--num); font-weight: 400; color: var(--done); line-height: 1; }
   .meter small { color: var(--muted); }
   .bar { width: 160px; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
   .bar i { display: block; height: 100%; background: var(--done); width: 0; transition: width .3s; }
@@ -88,7 +92,7 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
   .card h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .04em; }
   .seq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; }
-  .seq .step { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 38px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer; }
+  .seq .step { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 38px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--num); font-size: 18px; font-variant-numeric: tabular-nums; color: var(--text); cursor: pointer; }
   .seq .step:hover { border-color: var(--accent); }
   .seq .step.done { background: var(--done-bg); border-color: var(--done); color: var(--done); }
   .seq .step.next { background: var(--next-bg); border-color: var(--accent); box-shadow: 0 0 0 2px var(--next-bg); position: relative; }
@@ -99,7 +103,7 @@
   .cur { display: grid; gap: 8px; min-width: 0; }
   .card { min-width: 0; } .cur .currows { min-width: 0; }
   .cur .curhead { display: flex; align-items: baseline; gap: 8px; }
-  .cur .curnum { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 34px; line-height: 1; color: var(--accent); }
+  .cur .curnum { font-family: var(--num); font-size: 34px; line-height: 1; color: var(--accent); }
   .cur .curnum small { font-family: "Noto Sans KR", sans-serif; font-size: 13px; color: var(--muted); margin-left: 2px; }
   .cur .curboss { font-weight: 700; font-size: 16px; }
   .cur .currows { display: grid; gap: 4px; }
@@ -129,7 +133,7 @@
   th button.hed:hover { background: var(--surface-2); }
   th.c-done, td.c-done { width: 44px; min-width: 44px; }
   th.c-num, td.c-num { width: 40px; min-width: 40px; }
-  td.c-num { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 17px; }
+  td.c-num { font-family: var(--num); font-size: 17px; }
   tr.done td { background: var(--done-bg); }
   tr.done td.c-num { color: var(--done); }
   tr.done td.c-cell button { text-decoration: line-through; opacity: .75; }
@@ -205,12 +209,12 @@
   .mem .d { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .mem.on .d { background: var(--accent); }
   .odnum { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; flex-wrap: nowrap; min-width: 0; font-size: 13px; }
-  .odnum b { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 18px; color: var(--od); line-height: 1; flex: none; }
+  .odnum b { font-family: var(--num); font-weight: 400; font-size: 18px; color: var(--od); line-height: 1; flex: none; }
   .odnum .ex { color: var(--od-extra); font-weight: 700; flex: none; }
   .odnum .edit { cursor: text; border-radius: 4px; padding: 0 3px; margin: 0 -3px; border-bottom: 1px dashed transparent; }
   .odnum .edit:hover { background: var(--surface-2); border-bottom-color: currentColor; }
   .odnum input.odin { font: inherit; width: 5.5em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface); color: var(--text); font-variant-numeric: tabular-nums; }
-  .odnum input.odin.big { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 18px; color: var(--od); width: 4em; }
+  .odnum input.odin.big { font-family: var(--num); font-size: 18px; color: var(--od); width: 4em; }
   .odnum input.odin.ex { color: var(--od-extra); font-weight: 700; }
   .bars { display: grid; gap: 3px; }
   .obar { height: 8px; border-radius: 99px; background: var(--od-bg); overflow: hidden; }
@@ -509,6 +513,150 @@
   .app-hw .appbar .st.err { background: var(--danger); }
   .app-hw .appbar .msg { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .appbar { display: none; }
+
+  /* ===== 2026-12-31 전체 개편: 왼쪽 메뉴 · 새 색 구성 · 홈 화면 · 숙제 표 간소화 ===== */
+  body { padding: 0; }
+  button { border-radius: 10px; }
+  .meter b, .odnum b, .odnum input.odin.big, .cur .curnum, .seq .step, td.c-num { font-weight: 700; }
+  .shell { display: flex; align-items: flex-start; min-height: 100vh; }
+  .side { flex: none; box-sizing: border-box; width: 216px; height: 100vh; position: sticky; top: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; padding: 20px 12px; background: var(--side); border-right: 1px solid var(--line); }
+  .side .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+  .logo { width: 34px; height: 34px; flex: none; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--num); font-weight: 700; font-size: 20px; line-height: 1; }
+  .bt { display: grid; min-width: 0; line-height: 1.35; }
+  .bt b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bt small { font-size: 12px; color: var(--muted); }
+  .tabs { display: flex; flex-direction: column; gap: 4px; border: 0; }
+  .tab { display: flex; align-items: center; gap: 11px; min-height: 42px; margin: 0; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--nav); font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
+  .tab svg { width: 18px; height: 18px; flex: none; }
+  .tab:hover { background: var(--surface); color: var(--text); }
+  .tab.on { background: var(--sel-bg); color: var(--sel); font-weight: 700; }
+  #tabBoss, #tabContent, #tabMemo { display: none; }
+  .app-hw #tabBoss, .app-hw #tabContent, .app-hw #tabMemo { display: flex; }
+  .sidefoot { margin-top: auto; display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .sideme { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .sideme .av { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; }
+  .ver { font-size: 11px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+  .ver b { font-weight: 500; }
+  .wrap { flex: 1; min-width: 0; max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: calc(22px + env(safe-area-inset-top, 0px)) 26px calc(48px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 18px; align-content: start; }
+  header { align-items: flex-end; gap: 10px 20px; }
+  h1 { font-family: inherit; font-weight: 700; font-size: 26px; letter-spacing: -.01em; margin: 2px 0 0; }
+  header .sub { margin-top: 2px; }
+  .headchips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hchip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hchip b { color: var(--text); font-family: var(--num); font-size: 17px; font-weight: 700; line-height: 1; }
+  .headchips .summary { padding: 5px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+  .headchips .meter b { font-size: 22px; }
+  .headchips .bar { width: 110px; }
+  .theme-btn { padding: 8px 12px; font-size: 12px; }
+  @media (max-width: 860px) {
+    .shell { display: block; }
+    .side { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 6; width: auto; height: auto; overflow: visible; flex-direction: row; gap: 0; padding: 4px 6px calc(6px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 1px solid var(--line); }
+    .side .brand, .side .sidefoot { display: none; }
+    .tabs { flex: 1; min-width: 0; flex-direction: row; gap: 2px; overflow-x: auto; }
+    .tab { flex: 1 0 auto; min-width: 58px; min-height: 52px; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 8px; font-size: 12px; }
+    .wrap { padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(86px + env(safe-area-inset-bottom, 0px)); gap: 14px; }
+    h1 { font-size: 22px; }
+    .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* 카드 · 파티 탭 */
+  .card { padding: 16px; border-radius: 14px; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: 0; }
+  .top .card + .card { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .seq { gap: 8px 6px; }
+  .seq .step { min-width: 46px; height: 42px; border-radius: 12px; font-size: 20px; background: var(--inset); }
+  .cur .currow { background: var(--inset); border-radius: 10px; padding: 8px 10px; }
+  .group, .acc, .caldetail, .panel { border-radius: 14px; }
+  .ghead { padding: 12px 14px; gap: 10px; }
+  .ghead .stl.sm { width: 36px; height: 36px; border-radius: 10px; }
+  .ghead .gtitle { font-size: 16px; }
+  .ghead .gcount { margin-left: auto; padding: 2px 10px; border-radius: 99px; background: var(--inset); border: 1px solid var(--line); font-family: var(--num); font-size: 16px; font-weight: 700; color: var(--text); }
+  .group td { height: 56px; }
+  td.c-num { font-size: 20px; }
+  tr.done td.c-cell button { text-decoration: none; opacity: .5; }
+  tr.done td.c-cell button .nm, tr.done td.c-cell button .sub { text-decoration: none; }
+  .notice { border-radius: 12px; }
+
+  /* 홈 화면 */
+  .hstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .hstat { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .hstat .lab { font-size: 13px; color: var(--muted); }
+  .hstat .big { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hstat .big b { font-family: var(--num); font-weight: 700; font-size: 36px; line-height: 1; color: var(--text); }
+  .hstat .big b.g { color: var(--done); } .hstat .big b.y { color: var(--accent); } .hstat .big b.b { color: var(--od); } .hstat .big b.c { color: var(--sel); }
+  .hstat .dsc { font-size: 12px; color: var(--nav); }
+  .hbar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .hbar i { display: block; height: 100%; background: var(--done); }
+  .hcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 350px); gap: 20px; align-items: start; }
+  @media (max-width: 1080px) { .hcols { grid-template-columns: minmax(0, 1fr); } }
+  .hmain, .hside { display: grid; gap: 14px; min-width: 0; }
+  .hsec { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .hsec h2, .card .hsec h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0; }
+  .hside .card { display: grid; gap: 12px; }
+  .hchars { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .hchar { display: grid; gap: 12px; min-width: 0; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .hchar .hc-top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .hchar .x { display: grid; gap: 1px; min-width: 0; flex: 1; }
+  .hchar .x b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hchar .x small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hchar .pw { display: grid; text-align: right; flex: none; }
+  .hchar .pw b { font-family: var(--num); font-size: 18px; font-weight: 700; line-height: 1.1; }
+  .hchar .pw small { font-size: 11px; color: var(--muted); }
+  .hchar .hc-od { display: grid; gap: 5px; }
+  .hchar .odl { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hchar .odl b { font-size: 14px; color: var(--od); }
+  .hchar .odl i { font-style: normal; font-weight: 700; color: var(--od-extra); margin-left: 4px; }
+  .hchar .hc-od.full .odl b { color: var(--danger); } .hchar .hc-od.full .obar i { background: var(--danger); }
+  .hchar .obar { height: 6px; }
+  .hchar .hc-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tiles4 { display: inline-flex; gap: 5px; }
+  .hpill { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--nav); white-space: nowrap; }
+  .hpill.ok { background: var(--done-bg); color: var(--done); }
+  .hpill.next { background: var(--next-bg); color: var(--accent); }
+  .hsched { display: grid; gap: 10px; }
+  .hev { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .hev .tm { display: grid; width: 62px; flex: none; text-align: center; padding: 6px 0; border-radius: 10px; background: var(--surface-2); }
+  .hev .tm small { font-size: 11px; color: var(--muted); }
+  .hev .tm b { font-family: var(--num); font-size: 17px; font-weight: 700; line-height: 1.1; }
+  .hev.first .tm { background: var(--next-bg); }
+  .hev.first .tm small, .hev.first .tm b { color: var(--accent); }
+  .hev .ex { display: grid; min-width: 0; }
+  .hev .ex b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hev .ex small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 숙제 표: 자주 보는 8칸 + 줄을 누르면 펼쳐지는 상세 */
+  .hwscroll { container-type: inline-size; }
+  table.hwt { min-width: 932px; }
+  table.hwt th { height: 34px; font-size: 12px; }
+  table.hwt td { height: 58px; }
+  .acchead { padding: 12px 14px; }
+  td.hw-od.full .odnum b { color: var(--danger); }
+  td.hw-od.full .obar:not(.ex) i { background: var(--danger); }
+  .cors { display: inline-flex; gap: 10px; }
+  .corw { display: grid; justify-items: center; gap: 3px; }
+  .corw small { font-size: 10px; color: var(--muted); line-height: 1; }
+  .cors .cor { width: 30px; height: 30px; }
+  .duo { display: inline-flex; gap: 14px; }
+  table.hwt tbody tr.hwdetail td, table.hwt tbody tr.hwdetail:hover td { height: auto; padding: 0; background: var(--inset); white-space: normal; }
+  .hwd { position: sticky; left: 0; box-sizing: border-box; width: 100cqw; max-width: 100%; display: grid; gap: 10px; padding: 12px 14px; text-align: left; }
+  .dchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dchip { display: grid; gap: 3px; align-content: start; min-width: 96px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+  .dchip small { font-size: 11px; color: var(--muted); }
+  .dchip b { font-family: var(--num); font-size: 18px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .dchip b small { font-family: "Noto Sans KR", sans-serif; font-weight: 500; }
+  .dchip.na b { color: var(--muted); }
+  .sg4 { display: inline-grid; grid-auto-flow: column; justify-content: start; gap: 2px; }
+  .sg4 i { width: 14px; height: 4px; border-radius: 2px; background: var(--line); }
+  .sg4 i.on { background: var(--done); }
+  .dnote { font-size: 12px; color: var(--muted); }
+  .hwd .heditor { margin: 0; }
+  @media (max-width: 860px) {
+    .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hstat { padding: 12px 14px; } .hstat .big b { font-size: 28px; }
+    .hchars { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* 프로그램(앱) 모드: 시계 · 테마 버튼은 위쪽 머리줄 것을 쓰고, 숙제 탭 상태 줄의 같은 것은 숨김 */
+  .app-hw #btnTheme { display: inline-block !important; }
+  .app-hw #btnThemeApp, .app-hw #appbar .clock { display: none; }
 </style>
 </head>
 <body>
@@ -516,32 +664,42 @@
   // 테마를 화면 그리기 전에 적용 (깜빡임 방지). 값: system | light | dark
   (function () { try { var t = localStorage.getItem('aion2.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
 </script>
+<div class="shell">
+<nav class="side" aria-label="메뉴">
+  <div class="brand"><span class="logo" aria-hidden="true">A2</span><span class="bt"><b>파티 트래커</b><small>아이온2 · 주간 숙제</small></span></div>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" id="tabHome" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>홈</span></button>
+    <button type="button" class="tab" id="tabParty" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 20v-1a4 4 0 0 0-3-3.9M15.5 4.2a3.5 3.5 0 0 1 0 6.6"></path></svg><span>파티</span></button>
+    <button type="button" class="tab" id="tabHw" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"></path></svg><span>숙제</span></button>
+    <button type="button" class="tab" id="tabCal" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 10h16M8 3v4M16 3v4"></path></svg><span>캘린더</span></button>
+    <button type="button" class="tab" id="tabTime" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg><span>시간표</span></button>
+    <button type="button" class="tab" id="tabBoss" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8zM10 20a2 2 0 0 0 4 0"></path></svg><span>보스 알림</span></button>
+    <button type="button" class="tab" id="tabContent" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"></path></svg><span>컨텐츠 알림</span></button>
+    <button type="button" class="tab" id="tabMemo" role="tab"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5"></path></svg><span>메모장</span></button>
+  </div>
+  <div class="sidefoot">
+    <div class="sideme"><span class="av" id="sideAv" aria-hidden="true">?</span><span class="bt"><b id="sideName">-</b><small id="sideSub"></small></span></div>
+    <div class="ver" title="이 날짜가 바뀌면 새 버전이 적용된 것입니다">버전 <b id="verTag"></b></div>
+  </div>
+</nav>
 <div class="wrap">
   <header>
     <div>
-      <h1>아이온<span>2</span> 주간 파티 트래커</h1>
-      <div class="sub" id="sub">불러오는 중…</div>
-      <div class="sub" style="font-size:11px;opacity:.8">버전 <b id="verTag" style="font-weight:500"></b> · 이 날짜가 바뀌면 새 버전이 적용된 것입니다</div>
+      <div class="sub" id="pageDate"></div>
+      <h1 id="pageTitle">오늘의 현황</h1>
+      <div class="sub" id="sub" hidden>불러오는 중…</div>
     </div>
-    <div class="summary">
-      <div class="meter"><b id="doneCount">0</b><small>/ <span id="totalCount">0</span> 파티 완료</small></div>
-      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="headchips">
+      <div class="summary" id="partyMeter" hidden>
+        <div class="meter"><b id="doneCount">0</b><small>/ <span id="totalCount">0</span> 파티 완료</small></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+      <span class="hchip">서버 시간 <b id="clock">--:--</b></span>
+      <span class="hchip" id="weekReset"></span>
+      <button type="button" class="theme-btn" id="btnDaeva" style="white-space:nowrap;display:none" title="데바니온 최적화(만든 사람: 마몽[바바]) 계산 화면을 띄우거나 숨깁니다 · 계산한 뒤 &quot;게임 위에 겹쳐 보기&quot;를 누르면 찍을 노드가 게임 화면 위에 표시됩니다 (게임이 창 모드/테두리 없는 창 모드일 때)">데바니온 최적화</button>
+      <button type="button" class="theme-btn" id="btnTheme" title="라이트 / 다크 / 시스템 설정 따라가기">테마</button>
     </div>
   </header>
-
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab on" id="tabParty" role="tab">파티</button>
-    <button type="button" class="tab" id="tabHw" role="tab">숙제</button>
-    <button type="button" class="tab" id="tabCal" role="tab">캘린더</button>
-    <button type="button" class="tab" id="tabBoss" role="tab">보스 알림</button>
-    <button type="button" class="tab" id="tabContent" role="tab">컨텐츠 알림</button>
-    <button type="button" class="tab" id="tabMemo" role="tab">메모장</button>
-    <button type="button" class="tab" id="tabTime" role="tab">컨텐츠 시간표</button>
-    <span style="flex:1"></span>
-    <button type="button" class="theme-btn" id="btnDaeva" style="align-self:center;white-space:nowrap;display:none" title="데바니온 최적화(만든 사람: 마몽[바바]) 계산 화면을 띄우거나 숨깁니다 · 계산한 뒤 &quot;게임 위에 겹쳐 보기&quot;를 누르면 찍을 노드가 게임 화면 위에 표시됩니다 (게임이 창 모드/테두리 없는 창 모드일 때)">데바니온 최적화</button>
-    <button type="button" class="theme-btn" id="btnTheme" style="align-self:center" title="라이트 / 다크 / 시스템 설정 따라가기">테마</button>
-    <span class="clock" style="align-self:center">서버 시간 <b id="clock">--:--</b> · <span id="weekReset"></span></span>
-  </div>
 
   <div class="notice" id="notice" hidden></div>
 
@@ -551,6 +709,21 @@
     <input type="text" id="meInput" maxlength="12" placeholder="예: 현덕">
     <div class="actions"><button type="button" id="meYes" class="primary">저장</button></div>
   </div>
+
+  <!-- ===== 홈 탭: 오늘의 현황 ===== -->
+  <section class="pane" id="paneHome" hidden>
+    <div class="hstats" id="homeStats"></div>
+    <div class="hcols">
+      <section class="hmain">
+        <div class="hsec"><h2>내 캐릭터</h2><button type="button" class="ghost" id="homeToHw">숙제 탭에서 전체 보기</button></div>
+        <div class="hchars" id="homeChars"></div>
+      </section>
+      <aside class="hside">
+        <div class="card"><div class="hsec"><h2>다음 파티</h2><span class="hpill next" id="homeNextTag" hidden></span></div><div id="homeNext"></div></div>
+        <div class="card"><div class="hsec"><h2>다가오는 일정</h2><button type="button" class="ghost" id="homeToTime">시간표 보기</button></div><div class="hsched" id="homeSched"></div></div>
+      </aside>
+    </div>
+  </section>
 
   <!-- ===== 숙제 탭 ===== -->
   <section class="pane" id="paneHw" hidden>
@@ -575,7 +748,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 구매·제작·보급 의뢰·키나 등 나머지 칸도 낫미터가 읽은 값입니다.</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 표에는 자주 보는 값만 두었고, 캐릭터 줄을 누르면 구매·제작·초월 입장권·사냥 키나·히든큐브·각인 키나와 캐릭터 수정 칸이 그 아래로 펼쳐집니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -708,6 +881,7 @@
   <div class="groups" id="groups"></div>
   </section>
 </div>
+</div>
 <datalist id="serverList"></datalist>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -730,8 +904,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-30 캘린더 탭 (사용자별 · 날짜별 오드 · 성역 · 회랑 기록) · 숙제 탭 개편 · 파티 탭 초상화';
-const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-30 전체 화면 개편 (왼쪽 메뉴 · 홈 화면 · 새 색 구성 · 숙제 표 간소화) · 캘린더 탭';
+const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -746,6 +920,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   let artScores = {};  // 아티팩트 보유 수 (아툴에서 가져오거나 매칭표에서 직접 입력 · config/artifact)
   let artAtool = null; // 마지막 아툴 등록 정보 {n, date, at, by, count}
   let editing = null;
+  let homeReady = false, homeCal = null, homeCalUnsub = null, homeCalKey = '';   // 홈 탭 (아래 "홈 탭" 참고)
   let toastTimer = null;
   let loaded = { groups: false, parties: false };
   let myName = '';
@@ -871,6 +1046,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     $('legend').innerHTML = config.tagNames.map((m, i) => `<span class="chip"><span class="dot t${i}"></span>${esc(m)}</span>`).join('');
     $('meName').textContent = myName || '미설정';
     $('meNameHw').textContent = myName || '미설정'; $('meNameHw').style.color = myName ? '' : 'var(--accent)';
+    renderSide();
   }
 
   function renderSeq() {
@@ -892,12 +1068,8 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     el.appendChild(h);
   }
 
-  function renderCurrent() {
-    const el = $('cur'); const nxt = nextNum();
-    if (nxt === null) {
-      el.innerHTML = config.sequence.length ? '<div class="curdone">이번 주 순서를 모두 끝냈습니다 🎉</div>' : '<div class="sub">진행 순서를 설정하면 다음 파티 조합이 여기 표시됩니다.</div>';
-      return;
-    }
+  function curHtml(nxt, btnId) {
+    if (nxt === null) return config.sequence.length ? '<div class="curdone">이번 주 순서를 모두 끝냈습니다 🎉</div>' : '<div class="sub">진행 순서를 설정하면 다음 파티 조합이 여기 표시됩니다.</div>';
     const html = [];
     partiesByNum(nxt).forEach(p => {
       const g = groups.find(x => x.id === p.group) || { title: '', labels: ['', '', ''] };
@@ -908,9 +1080,12 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
         return `<div class="currow"><span class="pl">${esc(lab)}</span><span class="ch ${cls}">${(c.text || c.charName) ? cellHtml(c, g, true) : '<span class="empty">없음</span>'}</span></div>`;
       }).join('') + '</div>');
     });
-    html.push(`<button type="button" class="primary" id="curDone" ${db ? '' : 'disabled'}>${esc(nxt)}파티 완료 체크</button>`);
-    el.innerHTML = html.join('');
-    $('curDone').addEventListener('click', () => toggleNum(nxt, true));
+    html.push(`<button type="button" class="primary" id="${btnId}" ${db ? '' : 'disabled'}>${esc(nxt)}파티 완료 체크</button>`);
+    return html.join('');
+  }
+  function renderCurrent() {
+    const nxt = nextNum(); $('cur').innerHTML = curHtml(nxt, 'curDone');
+    if (nxt !== null) $('curDone').addEventListener('click', () => toggleNum(nxt, true));
   }
 
   function renderGroup(g) {
@@ -1045,6 +1220,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const e = document.createElement('div'); e.className = 'notice'; e.textContent = '데이터를 불러오는 중…';
       $('groups').appendChild(e);
     }
+    renderHome();
   }
 
   // ---------- actions ----------
@@ -1417,6 +1593,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const now = Date.now();
     $('clock').textContent = fmtKst(now);
     $('weekReset').textContent = `주간 초기화까지 ${fmtLeft(weekStart(now) + 7 * 86400000 - now)}`;
+    const d = kst(now); $('pageDate').textContent = `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()]}요일`;
   }
   function renderHw() {
     renderClock();
@@ -1439,6 +1616,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       else e.textContent = '계정이 없습니다. "+ 계정 추가"를 눌러 시작하세요.';
       root.appendChild(e);
     }
+    renderSide(); renderHome();
   }
   function renderAccount(a, now, scopeAll) {
     const counts = effCounts(a, now);
@@ -1491,12 +1669,9 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const sc = document.createElement('div'); sc.className = 'hwscroll';
       const table = document.createElement('table'); table.className = 'hwt'; table.innerHTML = HW_HEAD;
       const tb = document.createElement('tbody');
-      rows.forEach(c => tb.appendChild(renderHwChar(a, c, now)));
+      rows.forEach(c => { tb.appendChild(renderHwChar(a, c, now)); if (hwEditing && hwEditing.aid === a.id && hwEditing.cid === c.id) tb.appendChild(renderHwDetail(a, c, now)); });
       table.appendChild(tb); sc.appendChild(table); box.appendChild(sc);
     } else { const e = document.createElement('div'); e.className = 'notice'; e.style.margin = '10px'; e.textContent = '캐릭터가 없습니다. 아래 "+ 캐릭터 추가"를 누르세요.'; box.appendChild(e); }
-    // 캐릭터 수정 칸은 표 아래에 (표가 옆으로 길어 표 안에 넣으면 버튼이 화면 밖으로 나감)
-    const ec = hwEditing && hwEditing.aid === a.id && hwEditing.cid ? rows.find(c => c.id === hwEditing.cid) : null;
-    if (ec) { const ed = buildHwCharEditor(a, ec, currentOd(a, ec, now)); ed.classList.add('hwedit'); box.appendChild(ed); }
 
     const foot = document.createElement('div'); foot.className = 'accfoot';
     foot.innerHTML = `<button type="button" class="ghost" data-act="add">+ 캐릭터 추가</button><button type="button" class="ghost danger" data-act="del">계정 삭제</button>`;
@@ -1509,14 +1684,11 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     box.appendChild(foot);
     return box;
   }
-  // 숙제 탭 표 머리: 낫미터 캐릭터 표와 같은 순서 (캐릭터 · 오드 · 구매/제작 · 악몽/초월 · 회랑 · 성역 · 보급 의뢰 · 사냥 키나 · 히든큐브 · 키나 · 각인 키나 · 어비스 포인트)
-  const HW_COLS = 19;
-  const HW_HEAD = `<colgroup><col class="c-who" style="width:176px"><col style="width:134px"><col style="width:52px"><col style="width:52px"><col style="width:62px"><col style="width:62px"><col style="width:50px"><col style="width:50px">
-      <col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:54px"><col style="width:54px"><col style="width:66px"><col style="width:52px"><col style="width:68px"><col style="width:68px"><col style="width:68px"></colgroup>
-    <thead><tr><th rowspan="2" class="hw-who">캐릭터</th><th rowspan="2" class="gs" title="기본 오드 (+추가 오드) · 숫자를 누르면 직접 입력">오드</th><th colspan="2" class="gs" title="주간 구매 · 제작 횟수 (수요일 05시 초기화)">주간</th><th colspan="2" class="gs" title="입장권: 기본 +추가">입장권</th>
-      <th colspan="2" class="gs" title="어비스 회랑 · 낫미터 입장 기록이 있으면 자동 완료 · 숫자는 열쇠 수 · 수·토 점령전 시각에 초기화">회랑</th><th colspan="4" class="gs" title="성역 주간 입장권 (수요일 05시 초기화)">성역</th><th colspan="2" class="gs" title="보급 의뢰 완료 수">보급 의뢰</th>
-      <th rowspan="2" class="gs" title="오늘 사냥으로 얻은 키나 (매일 05시 초기화)">사냥 키나</th><th rowspan="2" class="gs" title="히든큐브 열쇠">히든큐브</th><th rowspan="2" class="gs">키나</th><th rowspan="2" class="gs">각인 키나</th><th rowspan="2" class="gs" title="어비스 포인트">어비스</th></tr>
-    <tr><th class="gs">구매</th><th>제작</th><th class="gs">악몽</th><th>초월</th><th class="gs">하층</th><th>중층</th><th class="gs">루드라</th><th>침식</th><th>무스펠</th><th>비탄</th><th class="gs">일</th><th>주</th></tr></thead>`;
+  // 숙제 탭 표 머리: 자주 보는 8칸 (캐릭터 · 오드 · 악몽 · 회랑 · 성역 · 보급 의뢰 · 키나 · 어비스 포인트). 나머지는 줄을 누르면 펼쳐지는 상세에
+  const HW_COLS = 8;
+  const HW_HEAD = `<colgroup><col class="c-who" style="width:190px"><col style="width:150px"><col style="width:64px"><col style="width:100px"><col style="width:152px"><col style="width:108px"><col style="width:84px"><col style="width:84px"></colgroup>
+    <thead><tr><th class="hw-who">캐릭터</th><th title="기본 오드 (+추가 오드) · 숫자를 누르면 직접 입력">오드</th><th title="악몽 입장권: 기본 +추가">악몽</th>
+      <th title="어비스 회랑 · 낫미터 입장 기록이 있으면 자동 완료 · 숫자는 열쇠 수 · 수·토 점령전 시각에 초기화">회랑</th><th title="성역 주간 입장권 (루드라 · 침식 · 무스펠 · 비탄 · 수요일 05시 초기화)">성역</th><th title="보급 의뢰 완료 수 (일 · 주)">보급 의뢰</th><th>키나</th><th title="어비스 포인트">어비스</th></tr></thead>`;
   function fmtKina(n) { if (n >= 1e8) return (Math.floor(n / 1e6) / 100).toFixed(2) + '<small>억</small>'; if (n >= 1e4) return fmtN(Math.floor(n / 1e4)) + '<small>만</small>'; return fmtN(n); }
   // 낫미터 추가 정보 한 칸의 값. 초기화 시각이 지났으면 0 으로 보고(stale) 아직 다시 확인하지 않은 값임을 표시
   function nxVal(nx, key, resetKey, now) {
@@ -1541,7 +1713,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     else if (c.powerError) meta = `<span class="meta err" title="${esc(c.powerError)}">전투력 조회 실패</span>`;
     else if (typeof c.power !== 'number') meta = '<span class="meta">전투력 조회 중…</span>';
     else meta = `<span class="meta" title="${c.cls ? esc(c.cls) + ' · ' : ''}${c.powerSource === 'notmeter' ? '낫미터에서 읽음 · ' : ''}${c.powerAt ? fmtDate(c.powerAt) + ' 기준' : ''}">${c.cls && !CLASS_ICON[c.cls] ? esc(c.cls) + ' · ' : ''}${fmtPower(c.power)}${c.itemLevel ? ` · IL ${fmtN(c.itemLevel)}` : ''}</span>`;
-    cells.push(`<td class="hw-who${typeof c.power === 'number' && c.power < LOW_POWER ? ' low' : ''}"><button type="button" class="whoc" data-act="edit" title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''} · 누르면 캐릭터 수정">${faceHtml(c.img, c.cls, c.name)}
+    cells.push(`<td class="hw-who${typeof c.power === 'number' && c.power < LOW_POWER ? ' low' : ''}"><button type="button" class="whoc" data-act="edit" title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''} · 누르면 상세 정보 · 캐릭터 수정">${faceHtml(c.img, c.cls, c.name)}
       <span class="whox"><span class="hnm">${c.name ? esc(c.name) : '<span style="color:var(--muted)">이름 없음</span>'}${c.server ? `<span class="sv">[${esc(sv)}]</span>` : ''}</span>${meta}</span></button></td>`);
 
     // 오드: 기본 (+추가) · 누르면 직접 입력
@@ -1550,27 +1722,18 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const odTip = `${od >= OD_MAX ? '기본 오드 가득 참' : `다음 충전 ${fmtKst(nextTickAt(now))} (+${rate}) · ${fmtLeft(nextTickAt(now) - now)} 후`}${c.odSource === 'notmeter' && c.odAt ? ` · 낫미터 ${fmtDate(new Date(tsOf(c.odAt)).toISOString())} 기준` : ''}`;
     const basicHtml = edOd ? `<input class="odin big" type="number" min="0" max="${OD_MAX}" step="1" value="${od}" aria-label="기본 오드">` : `<b class="edit" title="기본 오드 ${od} / ${OD_MAX} · ${odTip} · 누르면 직접 입력" tabindex="0" role="button">${fmtN(od)}</b>`;
     const extraHtml = edEx ? `<span class="ex">(+<input class="odin ex" type="number" min="0" max="${OD_EXTRA_MAX}" step="1" value="${c.extra || 0}" aria-label="추가 오드">)</span>` : `<span class="ex edit" title="추가 오드 ${c.extra || 0} / ${OD_EXTRA_MAX} · 누르면 직접 입력" tabindex="0" role="button">(+${fmtN(c.extra || 0)})</span>`;
-    cells.push(`<td class="hw-od gs"><div class="odnum">${basicHtml}${extraHtml}</div>
+    cells.push(`<td class="hw-od${od >= OD_MAX ? ' full' : ''}"><div class="odnum">${basicHtml}${extraHtml}</div>
       <div class="bars" title="${odTip}"><div class="obar"><i style="width:${od / OD_MAX * 100}%"></i></div><div class="obar ex"><i style="width:${(c.extra || 0) / OD_EXTRA_MAX * 100}%"></i></div></div></td>`);
 
-    // 주간 구매 · 제작 (4칸 막대)
-    const segCell = (label, key, resetKey, gs) => {
-      const x = nxVal(nx, key, resetKey, now); if (!x) return `<td class="${gs}">${NA}</td>`;
-      const n = x.v, segs = [0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
-      return `<td class="${gs}" title="주간 ${label} ${n}회 · ${x.stale ? '주간 초기화 후 아직 확인 전' : nxWhen}"><div class="nv${n >= 4 ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}"><b>${n}</b><span class="seg">${segs}</span></div></td>`;
-    };
-    cells.push(segCell('구매', 'shopU', 'shopR', 'gs'), segCell('제작', 'craftU', 'craftR', ''));
+    // 악몽 입장권 (기본 +추가)
+    if (c.nmBase == null && c.nmBonus == null) cells.push(`<td>${NA}</td>`);
+    else {
+      const when = c.nmAt ? fmtDate(new Date(tsOf(c.nmAt)).toISOString()) : '';
+      cells.push(`<td title="악몽 입장권 · 기본 ${c.nmBase ?? 0} + 추가 ${c.nmBonus ?? 0} · 낫미터 기준${when ? ' · ' + when + ' 읽음' : ''}"><div class="nv tk${!(c.nmBase || c.nmBonus) ? ' zero' : ''}"><b>${c.nmBase ?? 0}${c.nmBonus ? `<span class="bonus">+${c.nmBonus}</span>` : ''}</b></div></td>`);
+    }
 
-    // 입장권: 악몽 · 초월 (기본 +추가)
-    const tkCell = (label, base, bonus, at, gs) => {
-      if (base == null && bonus == null) return `<td class="${gs}">${NA}</td>`;
-      const when = at ? fmtDate(new Date(tsOf(at)).toISOString()) : '';
-      return `<td class="${gs}" title="${label} 입장권 · 기본 ${base ?? 0} + 추가 ${bonus ?? 0} · 낫미터 기준${when ? ' · ' + when + ' 읽음' : ''}"><div class="nv tk${!(base || bonus) ? ' zero' : ''}"><b>${base ?? 0}${bonus ? `<span class="bonus">+${bonus}</span>` : ''}</b></div></td>`;
-    };
-    cells.push(tkCell('악몽', c.nmBase, c.nmBonus, c.nmAt, 'gs'), tkCell('초월', nx ? nx.eraB : null, nx ? nx.eraX : null, nx ? nx.at : null, ''));
-
-    // 회랑 하층 · 중층: 낫미터 입장 기록(이번 회차) 또는 직접 체크 → 완료. 숫자는 열쇠 수
-    TASKS.forEach((t, i) => {
+    // 회랑 하층 · 중층 (한 칸에 둘): 낫미터 입장 기록(이번 회차) 또는 직접 체크 → 완료. 숫자는 열쇠 수
+    const cors = TASKS.map((t) => {
       const p = t.key === 'cor_low' ? 'low' : 'mid';
       const cur = !!(nx && nx[p + 'S'] && now < corridorNext(nx[p + 'S']));   // 낫미터가 적은 회차가 아직 끝나지 않았는지
       const entered = cur && nx[p + 'E'] > 0;
@@ -1578,26 +1741,24 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       const keys = nx && nx[p + 'K'] != null && nx[p + 'K'] >= 0 ? nx[p + 'K'] : null;
       const done = entered || manual;
       const tip = `${t.label}${keys != null ? ` · 열쇠 ${keys}개` : ''} · ${entered ? `낫미터 입장 기록 (${fmtDate(new Date(nx[p + 'E']).toISOString())})` : manual ? '직접 체크함 · 누르면 해제' : '누르면 완료로 체크'} · 수·토 점령전 시각에 초기화`;
-      cells.push(`<td class="${i ? '' : 'gs'}"><button type="button" class="cor${done ? ' done' : keys == null ? ' empty' : ''}" data-task="${t.key}" data-on="${manual ? 1 : 0}" ${!db || (entered && !manual) ? 'disabled' : ''} title="${tip}"><b>${done ? '✓' : keys != null ? keys : '·'}</b>${done && keys != null ? `<small>${keys}</small>` : ''}</button></td>`);
+      return `<span class="corw"><button type="button" class="cor${done ? ' done' : keys == null ? ' empty' : ''}" data-task="${t.key}" data-on="${manual ? 1 : 0}" ${!db || (entered && !manual) ? 'disabled' : ''} title="${tip}"><b>${done ? '✓' : keys != null ? keys : '·'}</b>${done && keys != null ? `<small>${keys}</small>` : ''}</button><small>${p === 'low' ? '하층' : '중층'}</small></span>`;
     });
+    cells.push(`<td><span class="cors">${cors.join('')}</span></td>`);
 
-    // 성역 입장권 4종
-    sanctTiles(c.name, c.server).forEach((h, i) => cells.push(`<td class="${i ? '' : 'gs'}">${h}</td>`));
+    // 성역 입장권 4종 (한 칸)
+    cells.push(`<td><span class="tiles4">${sanctTiles(c.name, c.server).join('')}</span></td>`);
 
     // 보급 의뢰 (일 · 주)
-    const taskCell = (label, nKey, tKey, rKey, gs) => {
-      const x = nxVal(nx, nKey, rKey, now); if (!x) return `<td class="${gs}">${NA}</td>`;
+    const taskBox = (label, nKey, tKey, rKey) => {
+      const x = nxVal(nx, nKey, rKey, now); if (!x) return `<div class="nv na" title="보급 의뢰(${label}) · 낫미터 기록 없음"><b>-</b><small>${label}</small></div>`;
       const tot = (nx[tKey] || 10), n = x.v;
-      return `<td class="${gs}" title="보급 의뢰(${label}) ${n} / ${tot} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}"><div class="nv${n >= tot ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}"><b>${n}<small>/${tot}</small></b><span class="mbar"><i style="width:${Math.min(100, n / tot * 100)}%"></i></span></div></td>`;
+      return `<div class="nv${n >= tot ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}" title="보급 의뢰(${label}) ${n} / ${tot} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}"><b>${n}<small>/${tot}</small></b><span class="mbar"><i style="width:${Math.min(100, n / tot * 100)}%"></i></span><small>${label}</small></div>`;
     };
-    cells.push(taskCell('일', 'dN', 'dT', 'dR', 'gs'), taskCell('주', 'wN', 'wT', 'wR', ''));
+    cells.push(`<td><span class="duo">${taskBox('일', 'dN', 'dT', 'dR')}${taskBox('주', 'wN', 'wT', 'wR')}</span></td>`);
 
-    // 사냥 획득 키나 · 히든큐브 · 키나 · 각인 키나 · 어비스 포인트
-    const numCell = (label, x) => x ? `<td class="gs num${x.v ? '' : ' na'}" title="${label} ${fmtN(x.v)} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}">${fmtKina(x.v)}</td>` : '<td class="gs num na">-</td>';
-    cells.push(numCell('사냥 획득 키나', nxVal(nx, 'hk', 'hkR', now)));
-    const cube = nxVal(nx, 'cube', null, now);
-    cells.push(cube ? `<td class="gs" title="히든큐브 열쇠 ${cube.v}개 · ${nxWhen}"><div class="nv${cube.v ? '' : ' zero'}"><b>${cube.v}</b></div></td>` : `<td class="gs">${NA}</td>`);
-    cells.push(numCell('키나', nxVal(nx, 'kina', null, now)), numCell('각인 키나', nxVal(nx, 'eng', null, now)), numCell('어비스 포인트', nxVal(nx, 'ap', null, now)));
+    // 키나 · 어비스 포인트 (사냥 키나 · 히든큐브 · 각인 키나 · 구매 · 제작 · 초월 입장권은 상세에)
+    const numCell = (label, x) => x ? `<td class="num${x.v ? '' : ' na'}" title="${label} ${fmtN(x.v)} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}">${fmtKina(x.v)}</td>` : '<td class="num na">-</td>';
+    cells.push(numCell('키나', nxVal(nx, 'kina', null, now)), numCell('어비스 포인트', nxVal(nx, 'ap', null, now)));
 
     tr.innerHTML = cells.join('');
     tr.querySelector('[data-act="edit"]').addEventListener('click', () => { hwEditing = (hwEditing && hwEditing.cid === c.id) ? null : { aid: a.id, cid: c.id }; renderHw(); });
@@ -1618,6 +1779,25 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     });
     tr.querySelectorAll('.cor').forEach(b => b.addEventListener('click', () => hwToggleTask(c, TASKS.find(t => t.key === b.dataset.task), b.dataset.on !== '1')));
     return tr;
+  }
+  // 캐릭터 줄을 누르면 그 아래로 펼쳐지는 상세: 표에서 뺀 값(구매 · 제작 · 초월 입장권 · 사냥 키나 · 히든큐브 · 각인 키나)과 캐릭터 수정 칸
+  function renderHwDetail(a, c, now) {
+    const tr = document.createElement('tr'); tr.className = 'hwdetail';
+    const td = document.createElement('td'); td.colSpan = HW_COLS;
+    const nx = (c.nx && typeof c.nx === 'object') ? c.nx : null;
+    const chip = (label, html, na, tip) => `<span class="dchip${na ? ' na' : ''}"${tip ? ` title="${esc(tip)}"` : ''}><small>${label}</small><b>${html}</b></span>`;
+    const seg = (label, key, rKey) => {
+      const x = nxVal(nx, key, rKey, now); if (!x) return chip(label, '-', true, '낫미터 기록 없음');
+      return `<span class="dchip${x.stale ? ' na' : ''}" title="${x.stale ? '주간 초기화 후 아직 확인 전' : '수요일 05시 초기화'}"><small>${label}</small><b>${x.v}<small> / 4</small></b><span class="sg4">${[0, 1, 2, 3].map(i => `<i class="${i < x.v ? 'on' : ''}"></i>`).join('')}</span></span>`;
+    };
+    const num = (label, x, tip) => x ? chip(label, fmtKina(x.v), !x.v || x.stale, x.stale ? '초기화 후 아직 확인 전' : tip) : chip(label, '-', true, '낫미터 기록 없음');
+    const era = nx && (nx.eraB != null || nx.eraX != null) ? chip('초월 입장권', `${nx.eraB ?? 0}${nx.eraX ? `<small> +${nx.eraX}</small>` : ''}`, !(nx.eraB || nx.eraX), '기본 +추가') : chip('초월 입장권', '-', true, '낫미터 기록 없음');
+    const cube = nxVal(nx, 'cube', null, now);
+    const box = document.createElement('div'); box.className = 'hwd';
+    box.innerHTML = `<div class="dchips">${seg('주간 구매', 'shopU', 'shopR')}${seg('주간 제작', 'craftU', 'craftR')}${era}${num('사냥 키나 (오늘)', nxVal(nx, 'hk', 'hkR', now), '매일 05시 초기화')}${cube ? chip('히든큐브 열쇠', String(cube.v), !cube.v) : chip('히든큐브 열쇠', '-', true, '낫미터 기록 없음')}${num('각인 키나', nxVal(nx, 'eng', null, now))}${c.itemLevel ? chip('아이템 레벨', fmtN(c.itemLevel)) : ''}</div>
+      <div class="dnote">${nx && nx.at ? `낫미터 ${fmtDate(new Date(nx.at).toISOString())} 기준` : '낫미터 추가 정보가 아직 없습니다 (프로그램이 켜져 있으면 자동으로 채워집니다)'}</div>`;
+    box.appendChild(buildHwCharEditor(a, c, currentOd(a, c, now)));
+    td.appendChild(box); tr.appendChild(td); return tr;
   }
   function buildHwCharEditor(a, c, od) {
     const ed = document.createElement('div'); ed.className = 'heditor';
@@ -1774,21 +1954,140 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('calNext').addEventListener('click', () => calShiftMonth(1));
   $('calNow').addEventListener('click', () => { const t = calToday(); calYM = t.ym; calSel = t.day; calMemoEdit = false; renderCal(); });
 
+  // ===== 홈 탭: 오늘의 현황 (파티 진행 · 내 캐릭터 · 다음 파티 · 다가오는 일정을 한 화면에) =====
+  const TAB_TITLES = { home: '오늘의 현황', party: '파티', hw: '숙제', cal: '캘린더', boss: '보스 알림', content: '컨텐츠 알림', memo: '메모장', time: '컨텐츠 시간표' };
+  function homeStopCal() { if (homeCalUnsub) { homeCalUnsub(); homeCalUnsub = null; } homeCalKey = ''; }
+  // 오늘 쓴 오드: 캘린더 기록(내 이름 · 이번 달 문서 하나)을 홈 화면을 보는 동안만 읽음
+  function homeSubCal(me) {
+    const key = (me || '') + '|' + calToday().ym; if (key === homeCalKey) return;
+    homeStopCal(); homeCal = null; homeCalKey = key;
+    if (!db || !me) return;
+    homeCalUnsub = db.collection('config').doc(calDocId(me, calToday().ym)).onSnapshot(
+      (snap) => { if (homeCalKey !== key) return; homeCal = snap.exists ? (snap.data() || {}) : {}; renderHome(); },
+      (e) => { console.error(e); if (homeCalKey === key) { homeCal = {}; renderHome(); } });
+  }
+  function homeMyChars() {
+    const me = ownerKey(); if (!me) return [];
+    return hwAccounts.filter(a => (a.owner || '') === me).sort((a, b) => a.order - b.order).flatMap(a => charsOf(a.id).map(c => ({ a, c })));
+  }
+  // 회랑 하층 · 중층을 이번 회차에 했는지 (낫미터 입장 기록 또는 직접 체크)
+  function corDone(c, now) {
+    const nx = (c.nx && typeof c.nx === 'object') ? c.nx : null;
+    return TASKS.map(t => { const p = t.key === 'cor_low' ? 'low' : 'mid'; const cur = !!(nx && nx[p + 'S'] && now < corridorNext(nx[p + 'S'])); return (cur && nx[p + 'E'] > 0) || taskDone(c, t, now); });
+  }
+  // 컨텐츠마다 다음 한 번씩, 가까운 순서로
+  function homeUpcoming(now) {
+    const sched = ttSchedule(ttCurrentGroup()).filter(s => !s.until || now < s.until);
+    const d = kst(now); const todayDow = d.getUTCDay(); const nowMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+    const out = [];
+    sched.forEach(s => {
+      for (let off = 0; off <= 7; off++) {
+        const dow = (todayDow + off) % 7; if (!s.days.includes(dow)) continue;
+        const ts = s.times.map(ttMin).filter(m => off > 0 || m > nowMin).sort((x, y) => x - y);
+        if (ts.length) { out.push({ kind: s.kind, min: ts[0], dow, off, diff: off * 1440 + ts[0] - nowMin, dayTxt: s.dayTxt }); break; }
+      }
+    });
+    return out.sort((x, y) => x.diff - y.diff);
+  }
+  function renderSide() {
+    try {
+      const me = checkerName();
+      $('sideName').textContent = me || '이름 미설정'; $('sideAv').textContent = me ? me.slice(0, 1) : '?';
+      const n = me ? hwChars.filter(c => hwAccounts.some(a => a.id === c.account && (a.owner || '') === me)).length : 0;
+      $('sideSub').textContent = me ? `캐릭터 ${n}개` : '이름을 정해 주세요';
+    } catch (e) { /* 아직 준비 전 */ }
+  }
+  function renderHome() {
+    if (!homeReady || $('paneHome').hidden) return;
+    const now = Date.now(); const me = ownerKey(); const mine = homeMyChars();
+    homeSubCal(me);
+    const noMe = `<div class="dsc">${APP_HW ? '프로그램과 연결하는 중…' : '이름을 정하면 내 캐릭터 기준으로 보입니다'}</div>`;
+
+    // --- 요약 카드 ---
+    const total = parties.length, done = parties.filter(p => p.done).length;
+    let tkLeft = 0, tkAll = 0; const per = SANCT_TICKETS.map(() => 0);
+    mine.forEach(({ c }) => {
+      const s = sanctOf(c.name, c.server); const stale = !!s && s.week !== weekKeyStr(now);
+      SANCT_TICKETS.forEach(([, tid], i) => {
+        if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return;
+        tkAll++; if ((stale ? 1 : (+s.tickets[tid] || 0)) > 0) { tkLeft++; per[i]++; }
+      });
+    });
+    const t = calToday(); const day = (homeCal && homeCal.days && homeCal.days['d' + t.day]) || null; const ds = calDaySum(day);
+    const odChars = Object.values((day && day.chars) || {}).filter(c => +c.od > 0).length;
+    const cor = mine.map(({ c }) => corDone(c, now)); const corFull = cor.filter(x => x[0] && x[1]).length;
+    const nextRound = corridorNext(corridorStart(now)); const nr = kst(nextRound);
+    const stats = [];
+    stats.push(`<div class="hstat"><div class="lab">이번 주 파티</div><div class="big"><b class="g">${done}</b><span>/ ${total} 완료</span></div><div class="hbar" aria-hidden="true"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div></div>`);
+    stats.push(`<div class="hstat"><div class="lab">성역 입장권</div>` + (me
+      ? `<div class="big"><b class="y">${tkLeft}</b><span>/ ${tkAll} 남음</span></div><div class="dsc">${tkAll ? SANCT_TICKETS.map(([lab], i) => `${lab} ${per[i]}`).join(' · ') : '낫미터 기록이 아직 없습니다'}</div>`
+      : `<div class="big"><b>-</b></div>${noMe}`) + `</div>`);
+    const odDsc = [ds.add ? `추가 오드 충전 +${fmtN(ds.add)}` : '', ds.nm ? `악몽 ${ds.nm}회` : '', ds.sanctN ? `성역 ${ds.sanctN}회` : ''].filter(Boolean).join(' · ');
+    stats.push(`<div class="hstat"><div class="lab">오늘 쓴 오드</div>` + (me
+      ? `<div class="big"><b class="b">${homeCal === null ? '…' : fmtN(ds.od)}</b><span>${odChars ? odChars + '캐릭터' : ''}</span></div><div class="dsc">${homeCal === null ? '불러오는 중…' : (odDsc || (ds.od ? '05시부터 지금까지' : '오늘 기록이 아직 없습니다 (프로그램이 켜져 있어야 쌓입니다)'))}</div>`
+      : `<div class="big"><b>-</b></div>${noMe}`) + `</div>`);
+    stats.push(`<div class="hstat"><div class="lab">회랑 (이번 회차)</div>` + (me
+      ? `<div class="big"><b class="c">${corFull}</b><span>/ ${mine.length} 캐릭터 완료</span></div><div class="dsc">다음 회차 ${TT_DAYS[nr.getUTCDay()]}요일 점령전 시각 · ${fmtLeft(nextRound - now)} 뒤</div>`
+      : `<div class="big"><b>-</b></div>${noMe}`) + `</div>`);
+    $('homeStats').innerHTML = stats.join('');
+
+    // --- 내 캐릭터 ---
+    const box = $('homeChars');
+    if (!mine.length) {
+      let msg;
+      if (!hwLoaded.acc || !hwLoaded.chars) msg = '불러오는 중…';
+      else if (!me) msg = APP_HW ? '프로그램과 연결하는 중입니다…' : '이름을 정하면 그 이름으로 등록된 계정의 캐릭터가 여기에 보입니다. <button type="button" id="homeSetMe">이름 정하기</button>';
+      else msg = `"${esc(me)}" 이름으로 등록된 캐릭터가 없습니다. 숙제 탭에서 계정과 캐릭터를 추가하면 여기에 보입니다.`;
+      box.innerHTML = `<div class="notice" style="grid-column:1/-1">${msg}</div>`;
+      const b = $('homeSetMe'); if (b) b.addEventListener('click', () => { $('meInput').value = myName; $('mePanel').hidden = false; $('meInput').focus(); });
+    } else {
+      box.innerHTML = mine.map(({ a, c }, i) => {
+        const od = currentOd(a, c, now); const sv = c.serverShort || serverShorts[c.server] || (c.server || '').slice(0, 2);
+        const sub = [c.cls, sv].filter(Boolean).join(' · ');
+        const pw = typeof c.power === 'number' ? `<span class="pw"><b>${fmtN(c.power)}</b><small>전투력</small></span>` : '';
+        const cd = cor[i]; const corTxt = cd[0] && cd[1] ? '회랑 완료' : cd[0] ? '중층 남음' : cd[1] ? '하층 남음' : '회랑 남음';
+        return `<div class="hchar"><div class="hc-top">${faceHtml(c.img, c.cls, c.name, 'big')}<span class="x"><b title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''}">${esc(c.name || '이름 없음')}</b><small>${esc(sub)}</small></span>${pw}</div>
+          <div class="hc-od${od >= OD_MAX ? ' full' : ''}" title="${od >= OD_MAX ? '기본 오드 가득 참' : `다음 충전 ${fmtKst(nextTickAt(now))}`}"><div class="odl"><span>오드${od >= OD_MAX ? ' · 가득 참' : ''}</span><span><b>${fmtN(od)}</b> / ${OD_MAX}${c.extra ? `<i>+${fmtN(c.extra)}</i>` : ''}</span></div><div class="obar"><i style="width:${od / OD_MAX * 100}%"></i></div></div>
+          <div class="hc-bot"><span class="tiles4">${sanctTiles(c.name, c.server).join('')}</span><span class="hpill${cd[0] && cd[1] ? ' ok' : ''}">${corTxt}</span></div></div>`;
+      }).join('');
+    }
+
+    // --- 다음 파티 ---
+    const nxt = nextNum();
+    $('homeNextTag').hidden = nxt === null; $('homeNextTag').textContent = nxt === null ? '' : `${nxt}파티 차례`;
+    $('homeNext').innerHTML = `<div class="cur">${curHtml(nxt, 'homeDone')}</div>`;
+    const hb = $('homeDone'); if (hb) hb.addEventListener('click', () => toggleNum(nxt, true));
+
+    // --- 다가오는 일정 ---
+    const gl = TT_GL[ttCurrentGroup() - 1] || 'A';
+    $('homeSched').innerHTML = homeUpcoming(now).map((x, i) => {
+      const k = TT_KINDS[x.kind] || { name: x.kind };
+      const dayLab = x.off === 0 ? '오늘' : x.off === 1 ? '내일' : TT_DAYS[x.dow] + '요일';
+      const hm = `${String(Math.floor(x.min / 60)).padStart(2, '0')}:${String(x.min % 60).padStart(2, '0')}`;
+      return `<div class="hev${i ? '' : ' first'}"><span class="tm"><small>${dayLab}</small><b>${hm}</b></span><span class="ex"><b>${esc(k.name)}</b><small>${ttFmtDiff(x.diff)} 뒤${x.kind === 'arti' || x.kind === 'nahma' ? ` · ${gl}그룹` : ''}</small></span></div>`;
+    }).join('') || '<div class="sub">일정이 없습니다.</div>';
+  }
+
   // --- 탭 ---
   const APP_HW = /[?&]app=hw(&|$)/.test(location.search); // exe 앱 모드: 숙제 탭만 표시
   if (APP_HW) document.documentElement.classList.add('app-hw');
   let appOwner = null, appOwnerCustom = false; // 앱 모드: 계정 주인 이름 (exe가 알려줌: 사용자가 정한 이름 또는 PC 이름)
   function showTab(name) {
-    if (!APP_HW && (name === 'boss' || name === 'content' || name === 'memo')) name = 'hw';
-    $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content'; $('paneMemo').hidden = name !== 'memo'; $('paneTime').hidden = name !== 'time'; $('paneCal').hidden = name !== 'cal';
-    $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content'); $('tabMemo').classList.toggle('on', name === 'memo'); $('tabTime').classList.toggle('on', name === 'time'); $('tabCal').classList.toggle('on', name === 'cal');
+    if (!APP_HW && (name === 'boss' || name === 'content' || name === 'memo')) name = 'home';
+    $('paneHome').hidden = name !== 'home'; $('paneHw').hidden = name !== 'hw'; $('paneParty').hidden = name !== 'party'; $('paneBoss').hidden = name !== 'boss'; $('paneContent').hidden = name !== 'content'; $('paneMemo').hidden = name !== 'memo'; $('paneTime').hidden = name !== 'time'; $('paneCal').hidden = name !== 'cal';
+    $('tabHome').classList.toggle('on', name === 'home'); $('tabHw').classList.toggle('on', name === 'hw'); $('tabParty').classList.toggle('on', name === 'party'); $('tabBoss').classList.toggle('on', name === 'boss'); $('tabContent').classList.toggle('on', name === 'content'); $('tabMemo').classList.toggle('on', name === 'memo'); $('tabTime').classList.toggle('on', name === 'time'); $('tabCal').classList.toggle('on', name === 'cal');
     // 시간표 탭: 그룹을 아직 고르지 않았으면 exe 의 아티팩트 쟁탈전 그룹을 기본값으로 쓰기 위해 알림 설정도 읽어 둠
     if (name === 'boss' || name === 'content' || (name === 'time' && APP_HW && !ttGroup)) loadAlarms();
     if (name === 'memo') loadMemos();
+    $('pageTitle').textContent = TAB_TITLES[name] || ''; $('sub').hidden = name !== 'party'; $('partyMeter').hidden = name !== 'party';
+    if (name === 'home') setTimeout(renderHome, 0); else homeStopCal();   // 홈은 보고 있을 때만 오늘 기록 문서를 읽음
     if (name === 'cal') renderCal(); else calStop();   // 캘린더는 보고 있을 때만 그 달 문서 하나를 읽음
     if (name === 'time') setTimeout(renderTimetable, 0);
     try { localStorage.setItem('aion2.tab', name); } catch (e) { /* ignore */ }
   }
+  $('tabHome').addEventListener('click', () => showTab('home'));
+  $('homeToHw').addEventListener('click', () => showTab('hw'));
+  $('homeToTime').addEventListener('click', () => showTab('time'));
   $('tabHw').addEventListener('click', () => showTab('hw'));
   $('tabParty').addEventListener('click', () => showTab('party'));
   $('tabBoss').addEventListener('click', () => showTab('boss'));
@@ -1798,7 +2097,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('tabCal').addEventListener('click', () => showTab('cal'));
   $('btnAddAcc').addEventListener('click', hwAddAccount);
   $('btnHwScope').addEventListener('click', () => { hwScopeAll = !hwScopeAll; try { localStorage.setItem('aion2.hwScope', hwScopeAll ? 'all' : 'mine'); } catch (e) { /* ignore */ } renderHw(); });
-  try { const t = localStorage.getItem('aion2.tab'); showTab(['hw', 'boss', 'content', 'party', 'memo', 'time', 'cal'].includes(t) ? t : (APP_HW ? 'hw' : 'party')); } catch (e) { showTab(APP_HW ? 'hw' : 'party'); }
+  try { const t = localStorage.getItem('aion2.tab'); showTab(['home', 'hw', 'boss', 'content', 'party', 'memo', 'time', 'cal'].includes(t) ? t : 'home'); } catch (e) { showTab('home'); }
   renderClock();
   setInterval(() => { renderClock(); if (!odEditing && !hwEditing) renderHw(); }, 30000);
   // 앱 모드: exe 내장 낫미터 동기화 상태 · 자동 실행 설정 · 이 PC 식별
@@ -2779,6 +3078,7 @@ const APP_BUILD = 20261230130602; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('atoolSave').addEventListener('click', () => importAtool(atoolPreview(), $('atoolText').value));
   $('atoolText').addEventListener('input', atoolPreview);
   $('atoolText').addEventListener('paste', () => setTimeout(() => { const list = atoolPreview(); if (atoolArm && list.length && !list.mismatch && !atoolOlder(list)) importAtool(list, $('atoolText').value); }, 0));
+  homeReady = true; renderHome();
 })();
 </script>
 </body>
