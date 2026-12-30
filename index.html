@@ -96,13 +96,14 @@
   .seq .step[disabled] { cursor: default; }
   .seq .arrow { color: var(--muted); font-size: 12px; }
   .seq .hint { width: 100%; color: var(--muted); font-size: 12px; }
-  .cur { display: grid; gap: 8px; }
+  .cur { display: grid; gap: 8px; min-width: 0; }
+  .card { min-width: 0; } .cur .currows { min-width: 0; }
   .cur .curhead { display: flex; align-items: baseline; gap: 8px; }
   .cur .curnum { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 34px; line-height: 1; color: var(--accent); }
   .cur .curnum small { font-family: "Noto Sans KR", sans-serif; font-size: 13px; color: var(--muted); margin-left: 2px; }
   .cur .curboss { font-weight: 700; font-size: 16px; }
   .cur .currows { display: grid; gap: 4px; }
-  .cur .currow { display: grid; grid-template-columns: 7em 1fr; align-items: center; padding: 6px 8px; border-radius: 6px; background: var(--surface-2); }
+  .cur .currow { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: center; padding: 6px 8px; border-radius: 6px; background: var(--surface-2); }
   .cur .currow .pl { color: var(--muted); font-size: 12px; }
   .cur .currow .ch { font-weight: 700; font-size: 15px; }
   .cur .currow .ch.t0 { color: var(--t0); } .cur .currow .ch.t1 { color: var(--t1); } .cur .currow .ch.t2 { color: var(--t2); }
@@ -111,8 +112,10 @@
   .cur button.primary { width: 100%; padding: 10px; font-size: 15px; }
 
   /* 표 하나에 최소 440px 확보: 좁으면 3열 대신 2열·1열로 내려가서 글자가 세로로 깨지지 않게 */
-  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 12px; align-items: start; }
-  @media (max-width: 520px) { .groups { grid-template-columns: 1fr; } }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 12px; align-items: start; }
+  @media (max-width: 600px) { .groups { grid-template-columns: 1fr; } }
+  /* 넓은 화면에서는 세 사람 칸 폭을 똑같이 (긴 이름은 … 처리). 좁은 화면은 내용에 맞춰 옆으로 밀어 봄 */
+  @media (min-width: 601px) { .group table { table-layout: fixed; } .group th.c-who, .group td.c-who { width: 42px; } }
   .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .ghead { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
   .ghead .gtitle { font-weight: 700; background: transparent; border: 0; padding: 2px 4px; border-radius: 4px; text-align: left; }
@@ -201,27 +204,9 @@
   .mem.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
   .mem .d { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .mem.on .d { background: var(--accent); }
-  .chars { display: grid; }
-  .char { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(230px, 2fr) auto; gap: 6px 14px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--line); }
-  .char:last-child { border-bottom: 0; }
-  @media (max-width: 900px) { .char { grid-template-columns: minmax(150px, 1fr) minmax(230px, 2fr); } .char .tasks { grid-column: 1 / -1; } }
-  @media (max-width: 560px) { .char { grid-template-columns: 1fr; } }
-  .who { display: grid; gap: 1px; min-width: 0; }
-  .who .top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-  .who .hnm { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .who .hnm .sv { font-size: 11px; font-weight: 500; opacity: .7; margin-left: 3px; }
-  .who .meta { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .who.low .hnm, .who.low .meta { color: var(--t2); }
-  .who .meta.err { color: var(--danger); }
-  .who .edit-btn { font-size: 11px; padding: 0 4px; flex: none; }
-  .od { display: grid; gap: 3px; min-width: 0; }
   .odnum { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; flex-wrap: nowrap; min-width: 0; font-size: 13px; }
   .odnum b { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 18px; color: var(--od); line-height: 1; flex: none; }
   .odnum .ex { color: var(--od-extra); font-weight: 700; flex: none; }
-  .odnum .max { color: var(--muted); font-size: 12px; flex: none; }
-  .odnum .next { color: var(--muted); font-size: 11px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; display: inline-flex; align-items: baseline; gap: 5px; }
-  .odnum .next.full { color: var(--done); }
-  .odnum .src { display: inline-block; font-size: 10px; font-weight: 700; color: var(--od); border: 1px solid var(--od); border-radius: 99px; padding: 0 5px; flex: none; line-height: 14px; }
   .odnum .edit { cursor: text; border-radius: 4px; padding: 0 3px; margin: 0 -3px; border-bottom: 1px dashed transparent; }
   .odnum .edit:hover { background: var(--surface-2); border-bottom-color: currentColor; }
   .odnum input.odin { font: inherit; width: 5.5em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface); color: var(--text); font-variant-numeric: tabular-nums; }
@@ -238,30 +223,94 @@
   .quota .qb { width: 26px; height: 26px; padding: 0; font-size: 16px; line-height: 1; border-radius: 6px; }
   .quota .qb.plus { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
   .quota.aw .qn { min-width: 0; } .quota.aw .qn b { font-size: 14px; color: var(--od); } .quota.aw .qn small { font-size: 10px; color: var(--muted); margin: 0 6px 0 2px; } .quota.aw .qn b.bonus { color: var(--done); }
-  /* 입장권 + 회랑 체크: 한 줄 가로 배치 */
-  /* 2줄: 윗줄 악몽 입장권 · 회랑 하층 · 회랑 중층, 아랫줄 성역 입장권 4종. 같은 열끼리 칩 폭을 맞춤 */
-  .tasks { display: grid; grid-template-columns: repeat(3, max-content); align-items: center; gap: 5px 6px; }
+  /* 체크 칩 (알림 켜기 · 시작 시 자동 실행 등) */
   .task { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; user-select: none; padding: 3px 8px 3px 5px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); white-space: nowrap; }
   .task input { width: 16px; height: 16px; accent-color: var(--done); margin: 0; cursor: pointer; }
   .task .r { display: none; }
   .task.done { border-color: var(--done); background: var(--done-bg); }
   .task.done span.t { color: var(--done); }
-  .tickets { display: contents; }
-  .ticket { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 5px; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); white-space: nowrap; }
-  .ticket .t { color: var(--muted); }
-  .ticket .tv { display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; }
-  .ticket .tv b { font-size: 14px; color: var(--od); }
-  .ticket .tv b.bonus { color: var(--od-extra); margin-left: 4px; }
-  .ticket .tv small { font-size: 10px; color: var(--muted); }
-  /* 성역 주간 입장권 (루드라·침식·무스펠·비탄 남은 횟수): 입장권·회랑 아래 한 줄. 남아 있으면 숫자 강조, 다 썼으면 흐리게 */
-  .sancts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .sch { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sch .t { color: var(--muted); }
-  .sch b { font-size: 12px; color: var(--od); }
-  .sch.used { background: transparent; opacity: .55; }
-  .sch.used .t { text-decoration: line-through; }
-  .sch.used b, .sch.none b { color: var(--muted); font-weight: 500; }
-  .sch.stale { border-style: dashed; }
+  /* ===== 초상화 · 직업 아이콘 (공식 캐릭터 정보실 그림) ===== */
+  .face { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: #0c0d10; box-shadow: 0 0 0 1px var(--line); }
+  .face .ini { font-size: 13px; font-weight: 700; color: #8f94a0; line-height: 1; text-decoration: none; }
+  .face .pf { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .face .cic { position: absolute; right: -7px; bottom: -5px; width: 19px; height: 19px; border-radius: 50%; background: #15161a; box-shadow: 0 0 0 1px #3a3f4c; }
+  .face.big { width: 42px; height: 42px; } .face.big .cic { width: 22px; height: 22px; }
+  /* 파티 탭 칸: 초상화 + (이름 / 전투력) */
+  .pc { display: flex; align-items: center; gap: 11px; min-width: 0; text-align: left; }
+  .pc .pcx { min-width: 0; flex: 1; }
+  td.c-cell button:has(.pc) { padding: 6px 8px 7px 8px; }
+  @media (max-width: 560px) { .pc { flex-direction: column; gap: 4px; text-align: center; } .pc .pcx { width: 100%; flex: none; } }
+  .cur .currow .ch .pc { gap: 12px; }
+
+  /* ===== 숙제 탭 표 (낫미터 캐릭터 표와 같은 구성) ===== */
+  .hwscroll { overflow-x: auto; }
+  table.hwt { min-width: 1228px; table-layout: fixed; }
+  table.hwt th { height: 24px; font-size: 11px; padding: 0 3px; background: var(--surface); }
+  table.hwt thead tr:first-child th[colspan] { border-bottom-color: transparent; color: var(--text); opacity: .8; }
+  table.hwt td { height: 50px; padding: 4px 4px; font-size: 13px; white-space: nowrap; }
+  table.hwt .gs { border-left: 1px solid var(--line); }
+  table.hwt th.hw-who, table.hwt td.hw-who { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; box-shadow: 1px 0 0 var(--line); padding: 0; }
+  table.hwt th.hw-who { padding-left: 12px; }
+  table.hwt tbody tr:last-child td { border-bottom: 0; }
+  table.hwt tbody tr:hover td { background: var(--surface-2); }
+  table.hwt tbody tr.editing td { background: var(--next-bg); }
+  .whoc { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 50px; padding: 4px 8px 4px 10px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .whoc:hover .hnm { text-decoration: underline; text-underline-offset: 3px; }
+  .whoc .whox { min-width: 0; flex: 1; display: grid; gap: 2px; }
+  .whoc .hnm { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .whoc .hnm .sv { font-size: 11px; font-weight: 500; opacity: .7; margin-left: 3px; }
+  .whoc .meta { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .whoc .meta.err { color: var(--danger); }
+  .hw-who.low .hnm, .hw-who.low .meta { color: var(--t2); }
+  td.hw-od { padding: 4px 9px; }
+  td.hw-od .odnum { justify-content: center; }
+  td.hw-od .odnum b { font-size: 17px; }
+  td.hw-od .bars { margin-top: 4px; }
+  td.hw-od .obar { height: 6px; } td.hw-od .obar.ex { height: 4px; }
+  .nv { display: grid; justify-items: center; gap: 4px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .nv b { font-size: 14px; font-weight: 700; }
+  .nv small { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .nv.zero b, .nv.na b { color: var(--muted); font-weight: 500; }
+  .nv.full b { color: var(--done); }
+  .nv.tk b { color: var(--od); }
+  .nv.tk .bonus { color: var(--od-extra); font-size: 12px; font-weight: 700; margin-left: 3px; }
+  .nv.tk.zero b { color: var(--muted); }
+  .nv.stale { opacity: .6; }
+  .seg { display: inline-grid; grid-auto-flow: column; gap: 2px; }
+  .seg i { width: 7px; height: 5px; border-radius: 1px; background: var(--line); }
+  .seg i.on { background: var(--done); }
+  .mbar { width: 34px; height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .mbar i { display: block; height: 100%; background: var(--done); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 9px; }
+  td.num.na, td.na { color: var(--muted); }
+  td.num small { font-size: 10px; color: var(--muted); margin-left: 1px; }
+  /* 회랑 하층·중층: 낫미터 입장 기록이 있거나 직접 누르면 완료. 숫자는 열쇠 수 */
+  .cor { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); font: inherit; line-height: 1; cursor: pointer; position: relative; }
+  .cor b { font-size: 14px; font-weight: 700; }
+  .cor.empty b { color: var(--muted); font-weight: 400; }
+  .cor small { position: absolute; right: -5px; top: -5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 13px; }
+  .cor.done { border-color: var(--done); background: var(--done-bg); color: var(--done); }
+  .cor:disabled { cursor: default; opacity: 1; }
+  /* 성역 입장권: 보스 타일. 남아 있으면 색 타일, 썼으면 흐리게 + 체크, 기록이 없으면 ? */
+  .stl { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; font-weight: 500; font-size: 13px; line-height: 1; color: var(--muted); background: #0c0d10; box-shadow: 0 0 0 1px var(--line); }
+  .stl .im { position: absolute; inset: 0; border-radius: inherit; background-position: center; background-size: cover; background-repeat: no-repeat; }
+  .stl.used { background: var(--surface-2); }
+  .stl.used .im { filter: grayscale(1); opacity: .3; }
+  .stl .ck { position: absolute; right: -5px; bottom: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--done); color: #fff; font-size: 10px; font-style: normal; font-weight: 700; line-height: 15px; text-align: center; }
+  .stl.none { background: transparent; box-shadow: none; border: 1px dashed var(--line); }
+  .stl.stale { outline: 1px dashed var(--muted); outline-offset: 2px; }
+  .stl.sm { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+  /* 성역 보스 그림 (96px 로 잘라 페이지에 넣어 둠): 루드라 · 침식 · 무스펠 · 비탄 */
+  .sti-90000002 { background-image: url(data:image/jpeg;base64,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); }
+  .sti-90000004 { background-image: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5m8T+Jb/X7mMLvjsowVhQ8nrkljySxPqTgYHbmgtqgt/tieQkZ4KFh5gwe2ec+4p9naytFHa+U0/mnCpEQW3ZGcDnORx+Na99Hp2kwJFFNPcanneUcALafUgndIfyXP8Ae+7xuV9Ee3TpKjHma/4cYLe1sLiDUtQWfT90SvH5w3zP1xsTI+VlKkM+1eDjdjBW516fxBeXKK/9mwSR7d6HbzkD52AGQRnsB+A4w7uOa9DXLTmSZ2ZnaRvvHkk5PX39zViG0vIYjbSgJHhNzAgrl/u5PQHBYj6H0oaWj6jh7Rt8/wAL19TUsLbUtCjk8+GOaFJE2ed0DMueELc8YzkHHtWdritfSI8awlY9yqIFZg5zyAwBB7cnHX0xXRWuhajqcEktoqfZITtjMhwhPTCE5PU56469zXSWfhq9W0C/YH+0RriPzVzvVRjaB34UcjrgegrJ4ilGWr1OmOAxNSny8vu9zyc6ZMqJm3lQtnryMjk/pg1pr9s0W3gv9PvZonl3fPBIVYBSB8wU8cnv7V6HLpZ0WOeae0824lhJmgm3LJDw24kDOepwxzzjgkCsTUYtIn1KGSzuLqyt/mjb5RJJFuBBVsEd+PofbAn6zd+RsstjyWuuYTTdW0nxnIuna8kNjqUnyxX6Ksau2Okh4AJ9T3z61Fq3g64s757MgB4QSAflYkZyvPfjPv2rOuPD10LW2FjZSOJnk2OE/wBdjG4DGc4/zmuz0PVpL/SINA8VHd5KBLK9cAtEM48qU9TGD90nJTpjaw26KpCeiZyVMJXwz5mrrqeeStLYX7XiFEfaFCc/Lxg5z6/1rXsNb1qDULnVbedNPjEbJKhQ7JiOQjADr0H4Z6810yaLax3syvYGSSEbikh3DzBxg85J+uRUGo6bLo1jcz3iSxm/DGSBxtG7cSOPwU/X8a5aldU58nU9bD4J4qk6n2HrbzEvoINPsZ73UYfL1Nmw0DKuC55RsY+7jB4PTjnNck+liW8lhkvoY9wdxcOcJIQM8Htn3xXSeLJfMa2t4pJPJSUGOGUbTFkYKc84BB5PHPGOlZ9vpt1Z3FwmoWDTKyE+R5yIQezAnPT0xzyKqEmqab3ZnWpqrinSjG8Y/wBPYo6XD5EU3yF7SDZLL8+4nHysuRwAxJ4Pbv3Nq38nVXOnw2ccBuVWLdH8gHIJJxxgH5j7KMYxV200/VLy2t7SKyWKS4KiMMFTzS2efmx6jpxV/VdIg0DVYdOWTzLgxf6+JPlUnqAD7YweD82eOlZe2XO1fU9F4VqkrLQ6qDV0trCxjtbPCW0QDMJdu+QZwcdud/cc9z30b/W9eZoEt5kheR1SRpkWTrnG4n5WboAMcE89DWXaQIkqQQnhSPJYKXDAbVC8fX8QfenJqDz6v9ntxHNtKDzgp2yMTyW7vySCffoeBXLRpU3Jtx1N8XVqxikpW6aF6bSNR1SxjvlvYHEuCoRBGMD2CqPujH3e5PHNcKbA+H9fRZQ00DFgQ7YDAgghgDxkHsTk9+ePVlghTwO13p8khb7T5LReb5rB85VdoOFJO4DnqR0ya5jWLKW/SRriIOhRXhxwOg5Hyg8+hx6YFd9lKLSPlY4ypTxPvO9mCxywXVjNpsAEoCuY3kxHKrjaVUL9wkEk4wck+lKuhW93oF7q13YyrbmPMC7yRZuSowScblYMOOeMjBI46nwpb+bp0U9mZbrUc+SkS4XzEADYYEAKCQOc9xnqc3vEsuo2VjrWj3Onosl5vud53bANm4gYyu4BSM55PY18vLEThU5Lap7n6LaFVJJaNbHmto87qHh+aWwxHIXIYsn3QwJz8wI2kjvgjrSXmsQ3VuH1faduGjt0Jk8lT8u6QDoQCSM9DtxheDBBq2nfbNOEWfnQWsq4HzgAKf8Ax3b15yvvxqaDAZdRXSZtL/tEOxAEcahoTnGScg98Zzx9OK9+slUpKrJao+Vwk3hcVLDRl7r17o4PxoLiTVBHcoRMhWJkPY7QOT3PHJ+taXhporSylk1C5fyio8pBLsIOPmYDPTPHGSfSuf1uee/ubuaclXeZXcPgcyFjngAD1/GqdjAlteNMt2SUb/V8Elcc8njkduetdUqXNQUGzkoYh08dOol17noVjrdpp2p2d/NH+5ilYtj75Yq4QnPTPPQ8eh4JXXhcapq+lyTLF/aN6VDwbgCqOq7eM8DD4BPTBzXLWM0N5qGn5gYILhEeV5SoJySQcDpjOT2xV7xR4iW+1r+1bZphLEgiZ1bYGRCAOMcEncepxxzkV5yw9qiaWtj6OpjFKm23podJeatfW2gWN7bsvm2hMIlRf9WwRQQR+ZGe5A9cXND1HTZrBtFlY6jvG5GSTcJ0JVmCqgyrjjgkEdcDJFeYx65fprzyXE9zLp8k2+eBZ1QzgnJ+8rKGPurYIHHFM0PXbex1FheIWjBJUou0segJIIzwWGT03ZFdiwzUH3PHnmMJVYaWS01Ppsadp+q+HodD0yJLS7s4/P1O9uJAEMZCgoyk7mBVmfZjdmEdTxXC6ld3QuTK8PlxTKPKUc4GAOvcE5NeU297qUeozSJqV0lpLI8ZUThGPGELA54y2SD1GQCPvDtbSbxbJ4fiv/EcTLAZHgt5nkUspT7yEdRj36810U6bildny2Ks60nBaNm9pGpWWgalb37orSyylNndmZ1ZWBHfOcnH3QB0rqdTvl8Q6Vc3H25bVvNWSNUJJRwxJJIAKrngnjBI5GefGpLwyfa5JJoUFuECRMC248H5PccZP9K3Li9nudMN3fpJOsTsyoJzvjDEjIClcBSAOTz0yOq+HjMIp1lNOx97lWI/2ZKau0v1MPxDpX/CPXMsv7qdHbdDJHuBRjgnAz0x35HpXY+HRJqOu2Ecc5jE6JlixG/AG7GATncM8A44PSualn057MM15dXtuwJuNkwbJ6DKEAqc8ZJyeefWfwhrWp2EsKW23z5ICInzgouQ27IIwePp274r0YqboyhLex5eKVP63SqUtm9jkdRhnvtPOoG3EJkDtJGq8KiqCDj/AIC2P96s5VvIo5G1Dy7TzUUIrnDnCjadi5bkYwSADnOe9dH4kvrnTraytLPfa3MkX2iYqQSpydoDY4xtJ4789hXK2tsXV7gkHHbqxJPYfrmvQhHlp2Z4dap7TE3pdevfuzodOW1htjLIZVVWIDSYG4lckhBnBxtGdx6j3rOubiF2hiZ3WCNd/kn7pfHJAHHBJx3PfGSantVc2F3cOWTAQIOeVyBxWXFK/wBtWQxiWOEghCRzgg4B5yc46evpxWMNZNnp4iTp0oxQkeL/AFOGCK0k2JgSJEd27HUjFaEumxI6lgjJuG4ggOvU4K9Rxjpkema6Xwvp2pxeAdWvNIgifUZGUTvIyoUibcpwSRg8k9uOc8Csv/hG7p9TgunubRLSWZrhLcyAs0WQ+1Rjg4IGMjnj1ojNTk0nZLQ56rWHhHnjeUlftoTwWgaNkaWIW8yuA/nBhuGCFz2O4Fc9OfpnQigv57a2sYIVUspYb8gAbQQc+uD71Fo3hofbbSCN0nDyvZyHcwzNtdgAGAGcMnUjlfTmvSYtHsLAyLdAR3UyFA7Mu1CwA3DuuWXGQB97BORXFiq3sGurZ6mWwjjoSurJbnkc2+31CQq4kUKgYsSN+Qx6Dr+GRx71tWGuy2lxEBDGkMsbI6g4EiENgsMY64GewXGMdZdW0ZbR5HjIDK0rxqg+XBzuUj+ErtAI56j6tiWs08OlNqFpL5bxWxV+AwwHwQSe+7DDuMg8YBqnarG5vTTws+UMWdp4xhmTBt7i3l3LGpChzExA91Dbfy9s1qWNje6XBPf2Lo7QKqtNsK7C2Rt59hn8jXOXt+jaZa6jyZYdhRQRt3hhnPoSB+P4V3nhzXtKh8NXCXDgpc3DQqj5LYMYHB/vcD2q6qnGirb7HHSqUZY53aSd3ftoZmtX+jSaK+qzSSm9CtHDbrz+8IKnzM9lVnKkHqehzxj+FNJtr3S7mYyOs8MnzxqhJaNl4OB2yG/SsXUL4Xdvc+VGWPmFsqjbZGYr6+w68Z9B32PDfiO0gdA1w9gY3UtN5fmIMA4LIQc+gwueetdk4udLl6nhUaiw2J57XivyLF5Fp08MVh84mhnNrKCcIRhgGBH+129APWs/TdGbUPKtYpfJed9zsY9xjUN1yBnuDjvgAZyBXQXPh7VrgR61BAZTdsHS6hjxFN1PGz5dwKk8HjByMgisjTdP1i/1O/0u3tMXd9CBCiMWDMGBO1Ry3AcDg7RnOACy4Km4Qsmer9eo4iquZXLN3qs2g28nh2wvv7Q067KclSrFAxZRgnjsc4zzzxiuo1m/8Hag8q3GoTWl5aWUEFqkKNK0ksdtbpIGz90bozjt8vBx18zn0zUodSmtdSQ2zhwsjtg+Xg46D0x27VPqKvDcPM5kLyMJY2fqc44PPPfnvwe9XTSS0d2zkxdJ4iXM/dS09D1Cf4geEoNa1KLT9IvJZpb6W5ikmnBQbrNonKk87g3KHAI3AnJUA5Wq+ILu70WG3nvpJZTMBJCJjgIyqRkKMk89cYy2OcYrzvU9VbUL64nS1WDzeAAfuDIOPzpFkuFhMcFxHcSMwwsTNuYjhSc4IC8EdufbAc6XPa61Jwk44WUrO6+42ptZnhXV4pRia9XESFQ3lsWXJUn7oK7hx1rEt7q5GofYUZvs10jF7c58tm28nHAzwORjpXRadbWehQtN4kuVS8l3RtHGBJNAoOGG0H5WOf49p44wDmuRleJ9YubjT3naFT+7eXAfb6nDHHTsTWlOlyt3M8ZjVVSUf6/4c6nxw+l2WnJpGmM223bIG/ce+CzfxMFIHQKOdoGTnE0d2vEjJjdljXjaTky/wnjr6Y9x7VXSJLljJf3AjQAkDqztk47jg4IJroba5toL9lsFjublF3GCBG2dOcNggBQRzk8jPYZ2bS0POVOTs+r6dTV1xrPTNK07Q5kgi8hTJMxXMrFufmz69gCOOvY1jXWoaPeEwWdq7LcgJNPKPnYLyAAMhQOOnoo6DnWXwlb6jNdah4k8QQ20v+ukYyJJvbBLKPmyTxjvkmmz6TpujWyXGpTXNr5gza28KJ5gVsHcc+3BPrkDODjyIVIRXLduX6n206NebvKKjH9P+CQ6T4i1PwzrL3vhC6KWKqrT2M/7yGcKBnzFbhs8nJHy5G05Ar1uwl8PeMdMu/G/giOKy8R6dBPc32i3MpDRqYijyxvkF03OpB+8ScHsa8xsdEH2ibU5tMuodMMgVlvVBZ8A5cgAAkHoORn71bUeq2PhnxHZeM9I1O3uNShw1xpjZ23Vsy7XgblgSU3BhnHTvgHeGIi37Pc8zEZbKMfrMNGtbd/Q67T9D1TXNR0+z8TeILaW9RTJaQbQ8ZBBLMVxtcnkkkk8c1qeIm8KWHhkjW9C01dQQYSO0tVRZD3KkjqRtyACRg+9eYeNNbvNM8WSzWl1qM0CyC70y6d5IiLWVQ8agghslDhjnkg9etSSeK9SuLyBYrdHdbUSkOpDhfmyepOAOhOSASRjgVwzws1q3f8AA9SljaM9Erbef3lDUIPC1zatdLaC1sLR3JieVvNmZsAfKuRHGpI9WPQbucY229trSSDw9ptxCIgJZp5IP9IcDkOo58oAZxj5sbiWIO2ula+GtwQWl6RBaxXQfVNkf71yoyFwmNkSk/dU5Zw7tyqBKzyT+I/teo2Ev9j6ZaxMGeGTDSRjoCu7Iznp0/r3xk6aUV8/I8qdGGIfPLb7KSV35vsZth4XtNyx+JJpdOhSRnf91vnEeBgtH/CCSBk8ZOMHNdFdeH9GaL7VpejWFrZrGySPfXJllYn+NkhztI6be2R8o4IpaTpiXiQXSafK7Ptmurq9nBeRc5KrnHJI6YJx3xmu60u4jtZUuI0toJLz96xu02sE3bRgk+pXHX7wJ4rjr15Rd02etg8FTlf3Ul/Xc4Nbe0s5lur/AOz6vZaipMk0dn5bW7gA5UcEjGAPXnjNb1hot3odwdNmvTLo90quGtJQY7gFuM+nT0yQCK1Na0Zde0O6ayDLN522SNo9hUjBw207c8g4+h7ADI03QNXGjJe30MwW23eXGzGQEFuWAz0+bOPUn1qVVjKF5PXsaewlTqpQjdd/P8z/2Q==); }
+  .sti-90000006 { background-image: url(data:image/jpeg;base64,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); }
+  .sti-90000008 { background-image: url(data:image/jpeg;base64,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); }
+  .hwedit { margin: 10px; }
+  @media (max-width: 700px) {
+    table.hwt col.c-who { width: 132px; }
+    .whoc { gap: 9px; padding-left: 6px; } .whoc .face { width: 28px; height: 28px; } .whoc .face .cic { width: 16px; height: 16px; right: -6px; }
+    .whoc .hnm { font-size: 13px; }
+  }
   .accfoot { display: flex; justify-content: flex-end; gap: 4px; padding: 4px 6px; border-top: 1px solid var(--line); }
   .heditor { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 8px; }
   .heditor .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -475,7 +524,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 체크는 화·목·토 21시에 자동 초기화됩니다.</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 구매·제작·보급 의뢰·키나 등 나머지 칸도 낫미터가 읽은 값입니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -618,8 +667,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-27 데바니온 최적화 · 찍을 노드를 게임 위에 겹쳐 보기 (프로그램)';
-const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-30 숙제 탭 개편 (낫미터 정보 표 · 성역 보스 그림 · 회랑 자동 완료) · 파티 탭 초상화 · 직업 아이콘';
+const APP_BUILD = 20261230123822; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -685,17 +734,30 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     return list.find(s => sv && (s.server === sv || s.serverShort === sv || (s.server || '').startsWith(sv))) || null;
   }
   function sanctFor(c) { return sanctOf(c.charName, c.charServer); }
-  // 숙제 탭: 캐릭터 한 명의 성역 입장권 4종을 한 줄로 (파티 탭 표를 하나씩 찾아보지 않아도 되게)
-  function sanctChipsHtml(name, server) {
-    const s = sanctOf(name, server); if (!s || !s.tickets) return '';
-    const stale = s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
-    const when = s.at ? fmtDate(new Date(s.at).toISOString()) : '';
+  // 숙제 탭: 캐릭터 한 명의 성역 입장권 4종을 보스 그림 타일 4칸으로 (낫미터 표처럼). 남아 있으면 그림, 썼으면 흐리게 + 체크, 기록이 없으면 ?
+  function sanctTiles(name, server) {
+    const s = sanctOf(name, server);
+    const stale = !!s && s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
+    const when = s && s.at ? fmtDate(new Date(s.at).toISOString()) : '';
     return SANCT_TICKETS.map(([lab, tid]) => {
-      if (!stale && s.tickets[tid] == null) return `<span class="sch none" title="${lab} 성역 입장권 · 낫미터 기록 없음"><span class="t">${lab}</span><b>-</b></span>`;
+      if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return `<span class="stl none" title="${lab} 성역 입장권 · 낫미터 기록 없음">?</span>`;
       const rem = stale ? 1 : (+s.tickets[tid] || 0);
-      return `<span class="sch ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}"><span class="t">${lab}</span><b>${rem}/1</b></span>`;
-    }).join('');
+      const tip = `${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}`;
+      return `<span class="stl ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${tip}"><span class="im sti-${tid}"></span>${rem > 0 ? '' : '<i class="ck">✓</i>'}</span>`;
+    });
   }
+  // 직업 아이콘 · 초상화: 공식 캐릭터 정보실이 쓰는 그림을 그대로 불러옵니다
+  const CLASS_ICON = { '검성': 'gladiator', '수호성': 'templar', '궁성': 'ranger', '살성': 'assassin', '마도성': 'sorcerer', '정령성': 'elementalist', '치유성': 'cleric', '호법성': 'chanter', '권성': 'fighter' };
+  const CLASS_ICON_BASE = 'https://assets.playnccdn.com/static-aion2/characters/img/class/class_icon_';
+  const okFace = (u) => typeof u === 'string' && /^https:\/\/profileimg\.plaync\.com\/[\w\-./?=&%]+$/.test(u);
+  // 초상화(없으면 이름 첫 글자) 위에 직업 아이콘을 오른쪽 아래에 겹쳐 그림
+  function faceHtml(img, cls, name, extra) {
+    const k = CLASS_ICON[cls];
+    return `<span class="face${extra ? ' ' + extra : ''}"><span class="ini">${esc(String(name || '?').replace(/^ID/i, '').slice(0, 1) || '?')}</span>`
+      + (okFace(img) ? `<img class="pf" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : '')
+      + (k ? `<img class="cic" src="${CLASS_ICON_BASE}${k}.png" alt="${esc(cls)}" title="${esc(cls)}" loading="lazy" onerror="this.style.display='none'">` : '') + `</span>`;
+  }
+  const imgTried = new Set(); // 이번에 초상화 조회를 이미 해 본 캐릭터 (없는 캐릭터를 계속 다시 묻지 않게)
   function weekKeyStr(now) { const d = kst(weekStart(now)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
   function sanctHtml(c, g) {
     const tid = sanctTicketOf(g); if (!tid) return '';
@@ -706,18 +768,16 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const when = s.at ? fmtDate(new Date(s.at).toISOString()) : '';
     return ` · <span class="sanct ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${esc(g.title)} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}">${rem}/1</span>`;
   }
-  // 윗줄: 캐릭터명 [서버]  /  아랫줄: 직업 · 전투력 · 성역 입장권(n/1)
-  function cellHtml(c, g) {
+  // 초상화(+직업 아이콘) 옆에 윗줄: 캐릭터명 [서버]  /  아랫줄: 전투력 · 성역 입장권(n/1)
+  function cellHtml(c, g, big) {
     if (!c.charName && !c.text) return '<span class="empty">-</span>';
-    const top = c.charName
-      ? `<span class="nm">${esc(c.charName)}${c.charServer ? `<span class="sv">[${esc(shortServer(c))}]</span>` : ''}</span>`
-      : `<span class="nm">${esc(c.text)}</span>`;
+    if (!c.charName) return `<span class="nm">${esc(c.text)}</span><span class="sub none">전투력 미등록</span>`;
+    const top = `<span class="nm" title="${esc(c.charName)}${c.charServer ? ' · ' + esc(c.charServer) : ''}">${esc(c.charName)}${c.charServer ? `<span class="sv">[${esc(shortServer(c))}]</span>` : ''}</span>`;
     let sub;
-    if (!c.charName) sub = '<span class="sub none">전투력 미등록</span>';
-    else if (c.powerError) sub = `<span class="sub err" title="${esc(c.powerError)}">조회 실패</span>`;
+    if (c.powerError) sub = `<span class="sub err" title="${esc(c.powerError)}">조회 실패</span>`;
     else if (typeof c.power !== 'number') sub = '<span class="sub none">조회 중…</span>';
-    else sub = `<span class="sub" title="${esc(c.charServer || '')}${c.powerAt ? ' · ' + fmtDate(c.powerAt) + ' 조회' : ''}">${c.className ? esc(c.className) + ' · ' : ''}${fmtPower(c.power)}${g ? sanctHtml(c, g) : ''}</span>`;
-    return top + sub;
+    else sub = `<span class="sub" title="${c.className ? esc(c.className) + ' · ' : ''}${esc(c.charServer || '')}${c.powerAt ? ' · ' + fmtDate(c.powerAt) + ' 조회' : ''}">${c.className && !CLASS_ICON[c.className] ? esc(c.className) + ' · ' : ''}${fmtPower(c.power)}${g ? sanctHtml(c, g) : ''}</span>`;
+    return `<span class="pc">${faceHtml(c.img, c.className, c.charName, big ? 'big' : '')}<span class="pcx">${top}${sub}</span></span>`;
   }
   function nextNum() { for (const n of config.sequence) if (doneByNum(n) === false) return n; return null; }
   // 체크한 사람 이름: 앱(exe) 모드에서는 exe에서 정한 이름, 웹에서는 입력한 이름
@@ -782,7 +842,7 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       html.push('<div class="currows">' + g.labels.map((lab, i) => {
         const c = p.cells[i] || { text: '', tag: null };
         const t = cellTag(c); const cls = t === null ? '' : `t${t}`;
-        return `<div class="currow"><span class="pl">${esc(lab)}</span><span class="ch ${cls}">${(c.text || c.charName) ? cellHtml(c, g) : '<span class="empty">없음</span>'}</span></div>`;
+        return `<div class="currow"><span class="pl">${esc(lab)}</span><span class="ch ${cls}">${(c.text || c.charName) ? cellHtml(c, g, true) : '<span class="empty">없음</span>'}</span></div>`;
       }).join('') + '</div>');
     });
     html.push(`<button type="button" class="primary" id="curDone" ${db ? '' : 'disabled'}>${esc(nxt)}파티 완료 체크</button>`);
@@ -798,6 +858,8 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const title = document.createElement('button'); title.type = 'button'; title.className = 'gtitle'; title.textContent = g.title || '(제목 없음)'; title.title = '표 이름 수정';
     title.addEventListener('click', () => openEditor({ kind: 'title', gid: g.id }));
     const cnt = document.createElement('span'); cnt.className = 'gcount'; cnt.textContent = `${rows.filter(p => p.done).length}/${rows.length}`;
+    const stid = sanctTicketOf(g);
+    if (stid) { const ic = document.createElement('span'); ic.className = 'stl sm'; ic.innerHTML = `<span class="im sti-${stid}"></span>`; head.appendChild(ic); }
     head.appendChild(title); head.appendChild(cnt);
     if (editing && editing.kind === 'title' && editing.gid === g.id) {
       const ed = document.createElement('div'); ed.className = 'editor'; ed.style.width = '100%';
@@ -932,6 +994,7 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     if (c.charName) {
       out.charName = c.charName; out.charServer = c.charServer || '';
       if (typeof c.power === 'number') { out.power = c.power; out.powerAt = c.powerAt || null; out.className = c.className || null; out.charUrl = c.charUrl || null; out.serverShort = c.serverShort || null; }
+      if (typeof c.img === 'string') out.img = c.img;   // 초상화 주소 ('' = 조회했지만 없음)
       if (c.powerError) out.powerError = c.powerError;
     }
     return out;
@@ -942,16 +1005,20 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const next = { ...prev, ...patch };
     if (next.text === '-') next.text = '';
     // 캐릭터명/서버가 바뀌면 이전 전투력은 버리고 다시 조회
-    if (next.charName !== prev.charName || next.charServer !== prev.charServer) { delete next.power; delete next.powerAt; delete next.className; delete next.charUrl; delete next.serverShort; delete next.powerError; }
+    if (next.charName !== prev.charName || next.charServer !== prev.charServer) { delete next.power; delete next.powerAt; delete next.className; delete next.charUrl; delete next.serverShort; delete next.powerError; delete next.img; }
     cells[idx] = cleanCell(next);
     const ok = await safeWrite(() => db.collection('parties').doc(p.id).update({ cells }));
     if (ok) { editing = null; p.cells = cells; render(); if (cells[idx].charName && typeof cells[idx].power !== 'number') refreshPowers(false); }
   }
 
   // ---------- 전투력 조회 ----------
-  let powerBusy = false;
+  let powerBusy = false, exeChar = true;
   async function fetchPower(c) {
-    const r = await fetch(`${POWER_API}?name=${encodeURIComponent(c.charName)}&server=${encodeURIComponent(c.charServer || '')}`);
+    const q = `?name=${encodeURIComponent(c.charName)}&server=${encodeURIComponent(c.charServer || '')}`;
+    let r = null;
+    // 프로그램(exe)이 켜져 있으면 프로그램이 공식 정보실을 읽어 줌 (초상화 주소 포함). 옛 프로그램(404)이거나 실패하면 중계 서버로
+    if (APP_HW && exeChar && c.charServer) { try { r = await fetch('/api/char' + q); if (r.status === 404) { exeChar = false; r = null; } } catch (e) { r = null; } }
+    if (!r) r = await fetch(POWER_API + q);
     const j = await r.json().catch(() => ({ ok: false, error: `응답 오류 ${r.status}` }));
     if (!j.ok) throw new Error(j.error || `응답 오류 ${r.status}`);
     return j;
@@ -963,18 +1030,19 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     parties.forEach(p => p.cells.forEach((c, i) => {
       if (!c.charName) return;
       const stale = !c.powerAt || (now - new Date(c.powerAt).getTime()) > POWER_STALE_MS;
-      if (force || typeof c.power !== 'number' || stale) targets.push({ p, i });
+      const noFace = APP_HW && c.img == null && !imgTried.has(p.id + ':' + i);   // 초상화를 아직 안 가져온 칸 (프로그램에서만 조회 가능)
+      if (force || typeof c.power !== 'number' || stale || noFace) targets.push({ p, i });
     }));
     if (!targets.length) { if (force) toast('조회할 캐릭터가 없습니다. 칸을 눌러 캐릭터명과 서버를 넣어주세요.'); return; }
     powerBusy = true; $('btnPower').disabled = true;
     let okCount = 0, failCount = 0;
     try {
       for (const { p, i } of targets) {
-        const c = p.cells[i];
+        const c = p.cells[i]; imgTried.add(p.id + ':' + i);
         const cells = [0, 1, 2].map(k => cleanCell(p.cells[k]));
         try {
           const j = await fetchPower(c);
-          cells[i] = cleanCell({ ...cells[i], power: j.combatPower, powerAt: new Date().toISOString(), className: j.className, charUrl: j.url, serverShort: j.serverShort || null, powerError: null });
+          cells[i] = cleanCell({ ...cells[i], power: j.combatPower, powerAt: new Date().toISOString(), className: j.className, charUrl: j.url, serverShort: j.serverShort || null, powerError: null, ...('profileImage' in j ? { img: j.profileImage || '' } : {}) });
           okCount++;
         } catch (e) {
           cells[i] = cleanCell({ ...cells[i], powerError: String(e.message || e) });
@@ -1155,11 +1223,14 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   function regenTicks(from, to) { return to <= from ? 0 : tickSlot(to) - tickSlot(from); }
   function nextTickAt(now) { return ((tickSlot(now) + 1) * 3 + OD_TICK_OFFSET_H) * H - KST; }
   function weekStart(now) { const d = kst(now); let diff = (d.getUTCDay() - 3 + 7) % 7; if (diff === 0 && d.getUTCHours() < 5) diff = 7; return fromKst(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - diff, 5, 0); }
+  // 회랑 회차는 수·토 아티팩트 점령전 시각(서버 그룹에 따라 21:20~22:00)에 바뀜 — 낫미터 회차 기록(RoundStart)으로 확인.
+  // 직접 체크한 것은 가장 이른 21:20 기준으로 초기화하고, 낫미터 입장 기록은 낫미터가 적은 회차 시작 시각으로 판단합니다.
+  function corridorNext(s) { for (let d = 1; d <= 7; d++) { const dow = kst(s + d * 86400000).getUTCDay(); if (dow === 3 || dow === 6) return s + d * 86400000; } return s + 7 * 86400000; }
   function corridorStart(now) {
     const d = kst(now);
     for (let back = 0; back < 7; back++) {
       const dd = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - back)); const dow = dd.getUTCDay();
-      if (dow === 2 || dow === 4 || dow === 6) { const t = fromKst(dd.getUTCFullYear(), dd.getUTCMonth(), dd.getUTCDate(), 21, 0); if (t <= now) return t; }
+      if (dow === 3 || dow === 6) { const t = fromKst(dd.getUTCFullYear(), dd.getUTCMonth(), dd.getUTCDate(), 21, 20); if (t <= now) return t; }
     }
     return now;
   }
@@ -1236,7 +1307,7 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   }
   async function hwSaveChar(a, c, patch) {
     const changed = patch.name !== c.name || patch.server !== c.server;
-    if (changed) Object.assign(patch, { cls: null, power: null, powerAt: null, serverShort: null, charUrl: null, powerError: null });
+    if (changed) Object.assign(patch, { cls: null, power: null, powerAt: null, serverShort: null, charUrl: null, powerError: null, img: null, nx: null });
     hwEditing = null;
     const ok = await safeWrite(() => db.collection('hwChars').doc(c.id).update(patch));
     if (ok) {
@@ -1257,16 +1328,17 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   async function refreshHwPowers(force) {
     if (!db || hwPowerBusy) return;
     const now = Date.now();
-    const targets = hwChars.filter(c => c.name && (force || c.power == null || !c.powerAt || now - tsOf(c.powerAt) > POWER_STALE_MS));
+    const targets = hwChars.filter(c => c.name && (force || c.power == null || !c.powerAt || now - tsOf(c.powerAt) > POWER_STALE_MS || (APP_HW && c.img == null && !imgTried.has(c.id))));
     if (!targets.length) return;
     hwPowerBusy = true; $('btnPowerHw').disabled = true;
     let okCount = 0, failCount = 0;
     try {
       for (const c of targets) {
-        let patch;
+        let patch; imgTried.add(c.id);
         try {
           const j = await fetchPower({ charName: c.name, charServer: c.server });
           patch = { cls: j.className || null, power: j.combatPower ?? null, itemLevel: j.itemLevel ?? null, powerAt: new Date().toISOString(), powerSource: 'api', serverShort: j.serverShort || null, charUrl: j.url || null, powerError: null };
+          if ('profileImage' in j) patch.img = j.profileImage || '';
           okCount++;
         } catch (e) { patch = { powerError: String(e.message || e) }; failCount++; }
         try { await db.collection('hwChars').doc(c.id).update(patch); Object.assign(c, patch); } catch (e) { console.error(e); }
@@ -1351,11 +1423,17 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     }
     box.appendChild(head);
 
-    const chars = document.createElement('div'); chars.className = 'chars';
     const rows = charsOf(a.id);
-    rows.forEach(c => chars.appendChild(renderHwChar(a, c, now)));
-    if (!rows.length) { const e = document.createElement('div'); e.className = 'notice'; e.style.margin = '10px'; e.textContent = '캐릭터가 없습니다. 아래 "+ 캐릭터 추가"를 누르세요.'; chars.appendChild(e); }
-    box.appendChild(chars);
+    if (rows.length) {
+      const sc = document.createElement('div'); sc.className = 'hwscroll';
+      const table = document.createElement('table'); table.className = 'hwt'; table.innerHTML = HW_HEAD;
+      const tb = document.createElement('tbody');
+      rows.forEach(c => tb.appendChild(renderHwChar(a, c, now)));
+      table.appendChild(tb); sc.appendChild(table); box.appendChild(sc);
+    } else { const e = document.createElement('div'); e.className = 'notice'; e.style.margin = '10px'; e.textContent = '캐릭터가 없습니다. 아래 "+ 캐릭터 추가"를 누르세요.'; box.appendChild(e); }
+    // 캐릭터 수정 칸은 표 아래에 (표가 옆으로 길어 표 안에 넣으면 버튼이 화면 밖으로 나감)
+    const ec = hwEditing && hwEditing.aid === a.id && hwEditing.cid ? rows.find(c => c.id === hwEditing.cid) : null;
+    if (ec) { const ed = buildHwCharEditor(a, ec, currentOd(a, ec, now)); ed.classList.add('hwedit'); box.appendChild(ed); }
 
     const foot = document.createElement('div'); foot.className = 'accfoot';
     foot.innerHTML = `<button type="button" class="ghost" data-act="add">+ 캐릭터 추가</button><button type="button" class="ghost danger" data-act="del">계정 삭제</button>`;
@@ -1368,32 +1446,98 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     box.appendChild(foot);
     return box;
   }
+  // 숙제 탭 표 머리: 낫미터 캐릭터 표와 같은 순서 (캐릭터 · 오드 · 구매/제작 · 악몽/초월 · 회랑 · 성역 · 보급 의뢰 · 사냥 키나 · 히든큐브 · 키나 · 각인 키나 · 어비스 포인트)
+  const HW_COLS = 19;
+  const HW_HEAD = `<colgroup><col class="c-who" style="width:176px"><col style="width:134px"><col style="width:52px"><col style="width:52px"><col style="width:62px"><col style="width:62px"><col style="width:50px"><col style="width:50px">
+      <col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:40px"><col style="width:54px"><col style="width:54px"><col style="width:66px"><col style="width:52px"><col style="width:68px"><col style="width:68px"><col style="width:68px"></colgroup>
+    <thead><tr><th rowspan="2" class="hw-who">캐릭터</th><th rowspan="2" class="gs" title="기본 오드 (+추가 오드) · 숫자를 누르면 직접 입력">오드</th><th colspan="2" class="gs" title="주간 구매 · 제작 횟수 (수요일 05시 초기화)">주간</th><th colspan="2" class="gs" title="입장권: 기본 +추가">입장권</th>
+      <th colspan="2" class="gs" title="어비스 회랑 · 낫미터 입장 기록이 있으면 자동 완료 · 숫자는 열쇠 수 · 수·토 점령전 시각에 초기화">회랑</th><th colspan="4" class="gs" title="성역 주간 입장권 (수요일 05시 초기화)">성역</th><th colspan="2" class="gs" title="보급 의뢰 완료 수">보급 의뢰</th>
+      <th rowspan="2" class="gs" title="오늘 사냥으로 얻은 키나 (매일 05시 초기화)">사냥 키나</th><th rowspan="2" class="gs" title="히든큐브 열쇠">히든큐브</th><th rowspan="2" class="gs">키나</th><th rowspan="2" class="gs">각인 키나</th><th rowspan="2" class="gs" title="어비스 포인트">어비스</th></tr>
+    <tr><th class="gs">구매</th><th>제작</th><th class="gs">악몽</th><th>초월</th><th class="gs">하층</th><th>중층</th><th class="gs">루드라</th><th>침식</th><th>무스펠</th><th>비탄</th><th class="gs">일</th><th>주</th></tr></thead>`;
+  function fmtKina(n) { if (n >= 1e8) return (Math.floor(n / 1e6) / 100).toFixed(2) + '<small>억</small>'; if (n >= 1e4) return fmtN(Math.floor(n / 1e4)) + '<small>만</small>'; return fmtN(n); }
+  // 낫미터 추가 정보 한 칸의 값. 초기화 시각이 지났으면 0 으로 보고(stale) 아직 다시 확인하지 않은 값임을 표시
+  function nxVal(nx, key, resetKey, now) {
+    if (!nx || nx[key] == null) return null;
+    const stale = !!(resetKey && nx[resetKey] && now >= nx[resetKey]);
+    return { v: stale ? 0 : +nx[key], stale };
+  }
   function renderHwChar(a, c, now) {
-    const row = document.createElement('div'); row.className = 'char';
+    const tr = document.createElement('tr');
+    if (hwEditing && hwEditing.aid === a.id && hwEditing.cid === c.id) tr.className = 'editing';
     const od = currentOd(a, c, now);
     const rate = a.member ? OD_REGEN.member : OD_REGEN.normal;
     const sv = c.serverShort || serverShorts[c.server] || (c.server || '').slice(0, 2);
+    const nx = (c.nx && typeof c.nx === 'object') ? c.nx : null;
+    const nxWhen = nx && nx.at ? `낫미터 ${fmtDate(new Date(nx.at).toISOString())} 기준` : '낫미터 기준';
+    const NA = '<div class="nv na"><b>-</b></div>';
+    const cells = [];
 
-    const who = document.createElement('div'); who.className = 'who' + (typeof c.power === 'number' && c.power < LOW_POWER ? ' low' : '');
+    // 캐릭터: 초상화 + 직업 아이콘 · 이름 [서버] · 전투력 · 아이템 레벨 (누르면 수정)
     let meta;
-    if (!c.name) meta = '<div class="meta">캐릭터명을 입력하세요</div>';
-    else if (c.powerError) meta = `<div class="meta err" title="${esc(c.powerError)}">전투력 조회 실패</div>`;
-    else if (typeof c.power !== 'number') meta = '<div class="meta">전투력 조회 중…</div>';
-    else meta = `<div class="meta" title="${c.powerSource === 'notmeter' ? '낫미터에서 읽음 · ' : ''}${c.powerAt ? fmtDate(c.powerAt) + ' 기준' : ''}">${c.cls ? esc(c.cls) + ' · ' : ''}${fmtPower(c.power)}${c.itemLevel ? ` · IL ${fmtN(c.itemLevel)}` : ''}</div>`;
-    who.innerHTML = `<div class="top"><div class="hnm" title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''}">${c.name ? esc(c.name) : '<span style="color:var(--muted)">이름 없음</span>'}${c.server ? `<span class="sv">[${esc(sv)}]</span>` : ''}</div>
-      <button type="button" class="ghost edit-btn" data-act="edit" title="캐릭터 수정">수정</button></div>${meta}`;
-    who.querySelector('[data-act="edit"]').addEventListener('click', () => { hwEditing = { aid: a.id, cid: c.id }; renderHw(); });
-    row.appendChild(who);
+    if (!c.name) meta = '<span class="meta">캐릭터명을 입력하세요</span>';
+    else if (c.powerError) meta = `<span class="meta err" title="${esc(c.powerError)}">전투력 조회 실패</span>`;
+    else if (typeof c.power !== 'number') meta = '<span class="meta">전투력 조회 중…</span>';
+    else meta = `<span class="meta" title="${c.cls ? esc(c.cls) + ' · ' : ''}${c.powerSource === 'notmeter' ? '낫미터에서 읽음 · ' : ''}${c.powerAt ? fmtDate(c.powerAt) + ' 기준' : ''}">${c.cls && !CLASS_ICON[c.cls] ? esc(c.cls) + ' · ' : ''}${fmtPower(c.power)}${c.itemLevel ? ` · IL ${fmtN(c.itemLevel)}` : ''}</span>`;
+    cells.push(`<td class="hw-who${typeof c.power === 'number' && c.power < LOW_POWER ? ' low' : ''}"><button type="button" class="whoc" data-act="edit" title="${esc(c.name || '')}${c.server ? ' · ' + esc(c.server) : ''} · 누르면 캐릭터 수정">${faceHtml(c.img, c.cls, c.name)}
+      <span class="whox"><span class="hnm">${c.name ? esc(c.name) : '<span style="color:var(--muted)">이름 없음</span>'}${c.server ? `<span class="sv">[${esc(sv)}]</span>` : ''}</span>${meta}</span></button></td>`);
 
-    const odBox = document.createElement('div'); odBox.className = 'od';
-    const srcTxt = c.odSource === 'notmeter' && c.odAt ? `<span class="src" title="낫미터에서 ${fmtDate(new Date(tsOf(c.odAt)).toISOString())} 에 읽은 값 기준">낫미터</span>` : '';
-    const nextTxt = od >= OD_MAX ? `<span class="next full">${srcTxt}<span>가득 참</span></span>` : `<span class="next" title="다음 충전 ${fmtKst(nextTickAt(now))} (+${rate})">${srcTxt}<span>+${rate} · ${fmtLeft(nextTickAt(now) - now)} 후 (${fmtKst(nextTickAt(now))})</span></span>`;
+    // 오드: 기본 (+추가) · 누르면 직접 입력
     const edOd = odEditing && odEditing.cid === c.id && odEditing.field === 'od';
     const edEx = odEditing && odEditing.cid === c.id && odEditing.field === 'extra';
-    const basicHtml = edOd ? `<input class="odin big" type="number" min="0" max="${OD_MAX}" step="1" value="${od}" aria-label="기본 오드">` : `<b class="edit" title="누르면 기본 오드를 직접 입력" tabindex="0" role="button">${fmtN(od)}</b>`;
-    const extraHtml = edEx ? `<span class="ex">(+<input class="odin ex" type="number" min="0" max="${OD_EXTRA_MAX}" step="1" value="${c.extra || 0}" aria-label="추가 오드">)</span>` : `<span class="ex edit" title="누르면 추가 오드를 직접 입력" tabindex="0" role="button">(+${fmtN(c.extra || 0)})</span>`;
-    odBox.innerHTML = `<div class="odnum">${basicHtml}${extraHtml}<span class="max">/ ${fmtN(OD_MAX)}</span>${nextTxt}</div>
-      <div class="bars"><div class="obar" title="기본 오드 ${od} / ${OD_MAX}"><i style="width:${od / OD_MAX * 100}%"></i></div><div class="obar ex" title="추가 오드 ${c.extra || 0} / ${OD_EXTRA_MAX}"><i style="width:${(c.extra || 0) / OD_EXTRA_MAX * 100}%"></i></div></div>`;
+    const odTip = `${od >= OD_MAX ? '기본 오드 가득 참' : `다음 충전 ${fmtKst(nextTickAt(now))} (+${rate}) · ${fmtLeft(nextTickAt(now) - now)} 후`}${c.odSource === 'notmeter' && c.odAt ? ` · 낫미터 ${fmtDate(new Date(tsOf(c.odAt)).toISOString())} 기준` : ''}`;
+    const basicHtml = edOd ? `<input class="odin big" type="number" min="0" max="${OD_MAX}" step="1" value="${od}" aria-label="기본 오드">` : `<b class="edit" title="기본 오드 ${od} / ${OD_MAX} · ${odTip} · 누르면 직접 입력" tabindex="0" role="button">${fmtN(od)}</b>`;
+    const extraHtml = edEx ? `<span class="ex">(+<input class="odin ex" type="number" min="0" max="${OD_EXTRA_MAX}" step="1" value="${c.extra || 0}" aria-label="추가 오드">)</span>` : `<span class="ex edit" title="추가 오드 ${c.extra || 0} / ${OD_EXTRA_MAX} · 누르면 직접 입력" tabindex="0" role="button">(+${fmtN(c.extra || 0)})</span>`;
+    cells.push(`<td class="hw-od gs"><div class="odnum">${basicHtml}${extraHtml}</div>
+      <div class="bars" title="${odTip}"><div class="obar"><i style="width:${od / OD_MAX * 100}%"></i></div><div class="obar ex"><i style="width:${(c.extra || 0) / OD_EXTRA_MAX * 100}%"></i></div></div></td>`);
+
+    // 주간 구매 · 제작 (4칸 막대)
+    const segCell = (label, key, resetKey, gs) => {
+      const x = nxVal(nx, key, resetKey, now); if (!x) return `<td class="${gs}">${NA}</td>`;
+      const n = x.v, segs = [0, 1, 2, 3].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+      return `<td class="${gs}" title="주간 ${label} ${n}회 · ${x.stale ? '주간 초기화 후 아직 확인 전' : nxWhen}"><div class="nv${n >= 4 ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}"><b>${n}</b><span class="seg">${segs}</span></div></td>`;
+    };
+    cells.push(segCell('구매', 'shopU', 'shopR', 'gs'), segCell('제작', 'craftU', 'craftR', ''));
+
+    // 입장권: 악몽 · 초월 (기본 +추가)
+    const tkCell = (label, base, bonus, at, gs) => {
+      if (base == null && bonus == null) return `<td class="${gs}">${NA}</td>`;
+      const when = at ? fmtDate(new Date(tsOf(at)).toISOString()) : '';
+      return `<td class="${gs}" title="${label} 입장권 · 기본 ${base ?? 0} + 추가 ${bonus ?? 0} · 낫미터 기준${when ? ' · ' + when + ' 읽음' : ''}"><div class="nv tk${!(base || bonus) ? ' zero' : ''}"><b>${base ?? 0}${bonus ? `<span class="bonus">+${bonus}</span>` : ''}</b></div></td>`;
+    };
+    cells.push(tkCell('악몽', c.nmBase, c.nmBonus, c.nmAt, 'gs'), tkCell('초월', nx ? nx.eraB : null, nx ? nx.eraX : null, nx ? nx.at : null, ''));
+
+    // 회랑 하층 · 중층: 낫미터 입장 기록(이번 회차) 또는 직접 체크 → 완료. 숫자는 열쇠 수
+    TASKS.forEach((t, i) => {
+      const p = t.key === 'cor_low' ? 'low' : 'mid';
+      const cur = !!(nx && nx[p + 'S'] && now < corridorNext(nx[p + 'S']));   // 낫미터가 적은 회차가 아직 끝나지 않았는지
+      const entered = cur && nx[p + 'E'] > 0;
+      const manual = taskDone(c, t, now);
+      const keys = nx && nx[p + 'K'] != null && nx[p + 'K'] >= 0 ? nx[p + 'K'] : null;
+      const done = entered || manual;
+      const tip = `${t.label}${keys != null ? ` · 열쇠 ${keys}개` : ''} · ${entered ? `낫미터 입장 기록 (${fmtDate(new Date(nx[p + 'E']).toISOString())})` : manual ? '직접 체크함 · 누르면 해제' : '누르면 완료로 체크'} · 수·토 점령전 시각에 초기화`;
+      cells.push(`<td class="${i ? '' : 'gs'}"><button type="button" class="cor${done ? ' done' : keys == null ? ' empty' : ''}" data-task="${t.key}" data-on="${manual ? 1 : 0}" ${!db || (entered && !manual) ? 'disabled' : ''} title="${tip}"><b>${done ? '✓' : keys != null ? keys : '·'}</b>${done && keys != null ? `<small>${keys}</small>` : ''}</button></td>`);
+    });
+
+    // 성역 입장권 4종
+    sanctTiles(c.name, c.server).forEach((h, i) => cells.push(`<td class="${i ? '' : 'gs'}">${h}</td>`));
+
+    // 보급 의뢰 (일 · 주)
+    const taskCell = (label, nKey, tKey, rKey, gs) => {
+      const x = nxVal(nx, nKey, rKey, now); if (!x) return `<td class="${gs}">${NA}</td>`;
+      const tot = (nx[tKey] || 10), n = x.v;
+      return `<td class="${gs}" title="보급 의뢰(${label}) ${n} / ${tot} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}"><div class="nv${n >= tot ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}"><b>${n}<small>/${tot}</small></b><span class="mbar"><i style="width:${Math.min(100, n / tot * 100)}%"></i></span></div></td>`;
+    };
+    cells.push(taskCell('일', 'dN', 'dT', 'dR', 'gs'), taskCell('주', 'wN', 'wT', 'wR', ''));
+
+    // 사냥 획득 키나 · 히든큐브 · 키나 · 각인 키나 · 어비스 포인트
+    const numCell = (label, x) => x ? `<td class="gs num${x.v ? '' : ' na'}" title="${label} ${fmtN(x.v)} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}">${fmtKina(x.v)}</td>` : '<td class="gs num na">-</td>';
+    cells.push(numCell('사냥 획득 키나', nxVal(nx, 'hk', 'hkR', now)));
+    const cube = nxVal(nx, 'cube', null, now);
+    cells.push(cube ? `<td class="gs" title="히든큐브 열쇠 ${cube.v}개 · ${nxWhen}"><div class="nv${cube.v ? '' : ' zero'}"><b>${cube.v}</b></div></td>` : `<td class="gs">${NA}</td>`);
+    cells.push(numCell('키나', nxVal(nx, 'kina', null, now)), numCell('각인 키나', nxVal(nx, 'eng', null, now)), numCell('어비스 포인트', nxVal(nx, 'ap', null, now)));
+
+    tr.innerHTML = cells.join('');
+    tr.querySelector('[data-act="edit"]').addEventListener('click', () => { hwEditing = (hwEditing && hwEditing.cid === c.id) ? null : { aid: a.id, cid: c.id }; renderHw(); });
     const wireIn = (inp, field) => {
       let done = false;
       const commit = () => { if (done) return; done = true; hwSetOd(a, c, field, inp.value); };
@@ -1401,39 +1545,16 @@ const APP_BUILD = 20261226163748; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       inp.addEventListener('blur', commit);
       setTimeout(() => { inp.focus(); inp.select(); }, 0);
     };
-    const bIn = odBox.querySelector('input.odin.big'); if (bIn) wireIn(bIn, 'od');
-    const eIn = odBox.querySelector('input.odin.ex'); if (eIn) wireIn(eIn, 'extra');
-    odBox.querySelectorAll('.edit').forEach(el => {
+    const bIn = tr.querySelector('input.odin.big'); if (bIn) wireIn(bIn, 'od');
+    const eIn = tr.querySelector('input.odin.ex'); if (eIn) wireIn(eIn, 'extra');
+    tr.querySelectorAll('.odnum .edit').forEach(el => {
       const field = el.classList.contains('ex') ? 'extra' : 'od';
       const open = () => { if (!db) return; odEditing = { cid: c.id, field }; renderHw(); };
       el.addEventListener('click', open);
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
-    row.appendChild(odBox);
-
-    const tasks = document.createElement('div'); tasks.className = 'tasks';
-    // 낫미터에서 읽은 악몽·각성전 입장권 (기본 / 추가)
-    const ticketRow = (label, base, bonus, at) => {
-      if (base == null && bonus == null) return '';
-      const when = at ? fmtDate(new Date(tsOf(at)).toISOString()) : '';
-      return `<span class="ticket" title="${label} 입장권 · 낫미터 기준${when ? ' · ' + when + ' 읽음' : ''}"><span class="t">${label}</span><span class="tv"><b>${base ?? 0}</b><small>기본</small><b class="bonus">+${bonus ?? 0}</b><small>추가</small></span></span>`;
-    };
-    const ticketsHtml = ticketRow('악몽', c.nmBase, c.nmBonus, c.nmAt);   // 각성전은 계정 공용(11.25 패치)이라 계정 줄에 표시
-    if (ticketsHtml) { const tb = document.createElement('div'); tb.className = 'tickets'; tb.innerHTML = ticketsHtml; tasks.appendChild(tb); }
-    TASKS.forEach(t => {
-      const done = taskDone(c, t, now);
-      const l = document.createElement('label'); l.className = 'task' + (done ? ' done' : '');
-      l.title = `${t.label} · ${t.reset === 'week' ? '수요일 05시' : '화·목·토 21시'}에 자동 해제`;
-      l.innerHTML = `<input type="checkbox" ${done ? 'checked' : ''} ${db ? '' : 'disabled'}><span class="t">${esc(t.label)}</span>`;
-      l.querySelector('input').addEventListener('change', (e) => hwToggleTask(c, t, e.target.checked));
-      tasks.appendChild(l);
-    });
-    const sanctChips = sanctChipsHtml(c.name, c.server);
-    if (sanctChips) { const sb = document.createElement('div'); sb.className = 'sancts'; sb.innerHTML = sanctChips; tasks.appendChild(sb); }
-    row.appendChild(tasks);
-
-    if (hwEditing && hwEditing.aid === a.id && hwEditing.cid === c.id) row.appendChild(buildHwCharEditor(a, c, od));
-    return row;
+    tr.querySelectorAll('.cor').forEach(b => b.addEventListener('click', () => hwToggleTask(c, TASKS.find(t => t.key === b.dataset.task), b.dataset.on !== '1')));
+    return tr;
   }
   function buildHwCharEditor(a, c, od) {
     const ed = document.createElement('div'); ed.className = 'heditor';
