@@ -672,9 +672,10 @@
   .rw.stale { opacity: .6; }
   .rw .mbar { width: 30px; }
   .rw .sg4 i { width: 8px; height: 6px; }
-  /* 성역 난이도: 보스 타일을 눌러 쉬움 · 보통 · 어려움 · 없음 선택 → 테두리가 그 색 실선으로 (없음은 점선) */
+  /* 성역 난이도: 보스 타일을 눌러 쉬움 · 보통 · 어려움 · 없음 선택 → 테두리가 그 색 실선으로 (없음 = 못 가는 성역, 반투명) */
   .d-e { --dc: #3fbf78; } .d-n { --dc: #e8a92c; } .d-h { --dc: #ef5b4a; } .d-x { --dc: var(--muted); }
-  .stl.d-x { outline: 1px dashed var(--muted); outline-offset: 2px; }
+  .stl.d-x { opacity: .3; outline: none; }
+  button.stl.d-x:hover { opacity: .6; filter: none; }
   button.stl { padding: 0; border: 0; min-height: 0; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
   button.stl.none { border: 1px dashed var(--line); }
   button.stl:hover { filter: brightness(1.2); }
@@ -686,7 +687,8 @@
   .diffmenu .dm-b { display: flex; gap: 6px; }
   .diffmenu .dm { padding: 6px 12px; border: 2px solid var(--dc); background: transparent; color: var(--text); font-weight: 700; white-space: nowrap; }
   .diffmenu .dm.on { background: var(--dc); color: #10151f; }
-  .diffmenu .dm.d-x { border-style: dashed; }
+  .diffmenu .dm.d-x { color: var(--muted); }
+  .diffmenu .dm.d-x.on { color: #10151f; }
   @media (max-width: 860px) {
     .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hstat { padding: 12px 14px; } .hstat .big b { font-size: 28px; }
     .hchars { grid-template-columns: minmax(0, 1fr); }
@@ -785,7 +787,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 표에는 자주 보는 값만 두었고, 캐릭터 이름(초상화)을 누르면 초월 입장권·사냥 키나·히든큐브와 캐릭터 수정 칸이 그 줄 아래로 펼쳐집니다(다시 누르면 닫힘). 성역 보스 그림을 누르면 난이도(쉬움·보통·어려움·없음)를 정할 수 있고, 정한 난이도는 테두리 색으로 보입니다(없음은 점선).</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 표에는 자주 보는 값만 두었고, 캐릭터 이름(초상화)을 누르면 초월 입장권·사냥 키나·히든큐브와 캐릭터 수정 칸이 그 줄 아래로 펼쳐집니다(다시 누르면 닫힘). 성역 보스 그림을 누르면 난이도(쉬움·보통·어려움·없음)를 정할 수 있고, 정한 난이도는 테두리 색으로 보입니다. 아직 못 가는 성역은 없음으로 두면 반투명하게 나옵니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -942,7 +944,7 @@ const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지�
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
 const APP_VERSION = '2026-12-30 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택 · 오드 충전(물질변환·구매) · 키나 아이콘';
-const APP_BUILD = 20261230143405; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_BUILD = 20261230145308; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -1010,7 +1012,7 @@ const APP_BUILD = 20261230143405; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   }
   function sanctFor(c) { return sanctOf(c.charName, c.charServer); }
   // 숙제 탭: 캐릭터 한 명의 성역 입장권 4종을 보스 그림 타일 4칸으로 (낫미터 표처럼). 남아 있으면 그림, 썼으면 흐리게 + 체크, 기록이 없으면 ?
-  const SANCT_DIFF = { e: '쉬움', n: '보통', h: '어려움', x: '없음' };   // 없음: 난이도가 없는 성역이거나 아직 못 가는 성역 → 점선 테두리
+  const SANCT_DIFF = { e: '쉬움', n: '보통', h: '어려움', x: '없음' };   // 없음: 아직 못 가는 성역 → 타일을 반투명하게
   // 난이도는 숙제 탭 캐릭터(hwChars)의 sd 에 저장: { t90000002: 'e' | 'n' | 'h' | 'x', ... }
   function sanctDiffs(name, server, c) {
     if (c) return c.sd || {};
