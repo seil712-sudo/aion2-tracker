@@ -624,9 +624,9 @@
   .hev .ex b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hev .ex small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  /* 숙제 표: 자주 보는 8칸 + 줄을 누르면 펼쳐지는 상세 */
+  /* 숙제 표: 자주 보는 10칸 + 줄을 누르면 펼쳐지는 상세 */
   .hwscroll { container-type: inline-size; }
-  table.hwt { min-width: 932px; }
+  table.hwt { min-width: 1100px; }
   table.hwt th { height: 34px; font-size: 12px; }
   table.hwt td { height: 58px; }
   .acchead { padding: 12px 14px; }
@@ -650,6 +650,37 @@
   .sg4 i.on { background: var(--done); }
   .dnote { font-size: 12px; color: var(--muted); }
   .hwd .heditor { margin: 0; }
+  /* 키나 · 각인 키나 · 어비스 포인트 아이콘 (게임 화면에서 잘라 넣음, 16px) */
+  .cic { display: inline-block; width: 16px; height: 16px; margin-right: 4px; border-radius: 50%; vertical-align: -3px; background: center / cover no-repeat; }
+  .cic-kina { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAANESURBVDhPbZPbTxMGGMX7bww6WKm9uoskAmOSmGELMtdBoNCB04lWLEMosIGj3GG2jMJGcSLQcZGKrOXWgpauyipZ0CFN51zI2EgI6MZuBp3MmGVLfgv6Im4P5+FLTk7OyXeO4JkICU9CKJIhkb9EoiqZ3CNHOKzXk5T8GhL5iwifk23hbkLw5CFTRnNQp6WqMJdPLMUMnq7Ebj1BXXkBhfoc9udksWv3nv8XiBDLaW6sZLzdRGC4gxuzEyzM+bjuH2LYXkuDMZ2K45k47CXEx8dsFRBJ5Hz0YRmBDhO3v7vGxr073P99mSV/N77WfK6NmRhq15On2017bRplRRqeFT2OIwiPlJKjTeScKZXF4EUePrzDP39tsL4yz9Kck1m3hS5jMu62A9TlqTAX78NpLyEhIZawSAkCsVSJtUjDWMcJflkL8efdH/j7wc9s/Bri9qKfGVcNHx9T4bG+iTlPhb1ey6A1l+KCTMIipQheeTkGR2M2X15oI/RFN2tLE9y7dZU/fvqalYVppnpLsB5X46jJoF6voqcxC0dDBhUGNcIoGQJDbhr9NVquuC14zuQzN1ZG0PMBv90KsfztJbx9pTgsOkZb9lNvUNNvzqavLp1j6TFEiBUIjPo3aCrch2+oks8s2VzuNdBTnc71i2YW50a56u0k5K/lUu9RThbuxdl2iE/rdaQmxSLfsRNB6t54agzJXB6pwNWQwYUzh6nJSyIwUMq8x0bQ72BteYypc0Zay1JxtR3ilElLyuuJyKNjECiVCsrffpXPzxtxNecw3JJNU4kGV1s+gcEmVheusL4yjW+gEneXEVe7Hkv1AdTZOoRRCgRCkQSteiejpwxM9r9La3kao90ljPSaufmVkwf3F1gNjhP02bk508WUs4ripgqi1SmPv7BZBrFESnXuHrw9pTQYNdS+k8K07S1uDBawvjrN3R99zLsthAI23j9ZTtp75Qi3bd9a5SixDHORhomOo3g685mdtDI73sw3k618P+NgbqoF60g3GlMlIuWO/27hkROpgoOZifTZjHhdLXjP2/AMtHJ2rJOq/tPEabMIe2qRWwQ2ERaxjXCRFNH2F1DExZKQkcHzcbsIF8keZX6a/y+u1U9rtC/S2QAAAABJRU5ErkJggg==); }
+  .cic-eng { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAANRSURBVDhPbZP/U9MFGMf3N4g5YQ76mJvSQAE1RQwFQsCbIIbJrhC9jS9jE5JtgI5BY4xtSgxCvgkEKGAGMo1RWWFTOhvpBXQa11mn0Q/mFZeJd3X98uqYdsnVD++757l77v3c8+UlWiYO41kFrXye54IFJGFyBJkCYY0iEC8PFghaubR2UaJnk5BQGTExm0lOSsJYqqO3s5mu1kaKtflsi91GxPpopEL4/xuEhMlQ7c/CVa7HWWumzmHGWWukrrKYakspJmMxFlM+ugIVYatlSw3EqwQOvp7JaaeZWpedpmEvvkk/132XGB3s4ENvB+UuKznGYs40H+bV9O0sfzqOKEgcRmriFprMB7G4TzJ6e5b7jxe4e2eaa1e9nB4Y4EpPBTMTbuJKG8g16HFUvoZ87bonBiGhL+A4okRzVEvj1G1+ejTPwm/3mb4xQf/YFbJdA9j0e3k4WYPafILYt89Tby8kM2NnYKkihUJB3REl6vb36L/1Pb8/vMvMV59jrHSSlGdFqtRizE9nfrwMQ4meyJaPMdjeRJe7kxUhAqKCHCVlRXtx3/iOq9Of8ssPI7R1ONhRZGNDnh2Zs4fOxkIejJvRFaqJHJxEbT9OQfp6VgQLiJxl2ahzsjG8O8xgl4kf/U5K9So2aKqJdXtIcF9k5usO5m/WceDQYRSdE6iqLOSkRCBdLUdUlr+LTTviEavr6XZpuOU7yRs2KwpLK9tbPRSP+vj5wWd8O24jKs9MVJOX3AoD6SmxyKNiEG2NDicjKw1pRR8m7X6mhivIPmYluqqHA0PXuDR7h4VHc7Q317Cm5TK7ez/BeUzDLmUy4lAZIolUQJWymcgiO/uOV+I/b6LlXBumnhGu3/ySP//4lXtTHnLespPmn6Pm8geYLVo2pux+coXFh3g5ei0abQGJ/T4MbisXz9XjG+vi3rSHvx7PMTvppaqjF9eYl9Z2CypjCZJ1kf9+4qJTRuIm8hxO9jT3oql20NRzCs/7J/jGP8YXEx9xoc9K99A7qIylKOJfCUC3lIVVAqkJL1FSrsXS4MLWfZa2riZGzjQweKGP9qFTZJbokG2ND5D5H5gCTEgEFC+GExe3heQ9qSiz0jl0VEda1j6i4xOQyCNY9rTzP/obACM12743e5QAAAAASUVORK5CYII=); }
+  .cic-ap { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAANfSURBVDhPbZNbTNsFFIf7bJRBoYWWy5yjVFZaLlthXKSxsA5loJ0Iq+vk4sa4j8KYIJeVS4G1jMroHx0ZMq4CAxZwSLYhLNJNWTY11Wgyl21vJsMYHzTRaPwM2wNOffg9nOR3vpyH74jE/lv5dwKCQtmu1BCuUhOhiWSHOpptigj8ZM/+pyv65yCRb0MTE4vR+Aon62sYfr+d2ZHTCKfrqbEUYdxvRKnS4BvwP4ANuk6fSu3xMgaEU3Q0WijJz+HCiIC97gDOplyGhGbOOFvQaiPxkYY8CUhKTuFEZQEuxzuUHMnm1cw0XM5m5hbGuTJjI3d/Ik3VbzAkNDI20Iqfr3gTIA9R0C/Y6ba+xT59NDK5H50ny6k9M0B0h5uWoXHqClNJjH0ehzWftZVpik2ReIlliDZOaW3roKpgL+UFe2mqr8Tl6mJ6yom64zox4w9IGvXQ324mLiaUygoTSzNtrF6yEhSmQCSRbWVQsLE828XS4jBnFxdJdXyM+b0Fkifu8sLldSyrnzH/oQ1TTiZxMSrWFh1cGT1O1E4FIp3ewFn7MYSWfCanutFdvE/c/EOSL/1AyvI6iTd+ZufVh2RfvcfE4hA56Vp6Gg5gLU8nLT0WkcmUg6s5j6NZcRQdSsHuXuZ19wNedP9E/K1fUHt+I8zzJ2E3f6d97XNGekppr3qNukIDGdl6RElJCfS25FFu2o3yuQCOFRtpGBtB7/6RHZ4/yP7mHvmer7Hcucvk0nkG7Yc531VMde5u9FkZiKSyYGbPvY2jOhO51JuMPbFYJmbYdeNXgr//i5qLYxRlxSM4y3C2HWRSKGX83WIarGYClCpE3pIgTpQYWZ21cnCflghFEL19jRi+W6fszres9JdwKCMCsY83liPp3FzopKVMR1F7LU89I37sQWBgELdXerg2a6PisJFy8x4+/cjOF3OtFJoT0KfpaKrJ49ZlJwOdZoYnHHhJZWzxlT8GbLiwKyqcucE6li7Y6G07ylSfhYHeKk7ZGri+PM39L6cYdRXTJ1SjTYznaW8JYmnIpso+0mDCldupKHgJp/VN5oebuf3JB3x17RxL8910d5Vizn0ZVaSaLWL/R/0nfuERRBKMxD+QKE0Y+uRoDKlaDIZ4YhM0hEap8ZWH4OWzubyRvwFapiRPSf69tQAAAABJRU5ErkJggg==); }
+  /* 보급 의뢰(일 · 주) · 오드 충전(물질변환 · 구매): 한 칸에 두 줄 */
+  .rw2 { display: inline-grid; gap: 6px; text-align: left; }
+  .rw { display: grid; grid-template-columns: 12px 36px 30px; align-items: center; gap: 5px; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rw.c { grid-template-columns: 44px auto; }
+  .rw > small { font-size: 11px; color: var(--muted); }
+  .rw b { font-weight: 700; text-align: right; }
+  .rw b small { font-size: 10px; color: var(--muted); font-weight: 500; }
+  .rw.zero b, .rw.na b { color: var(--muted); font-weight: 500; }
+  .rw.full b { color: var(--done); }
+  .rw.stale { opacity: .6; }
+  .rw .mbar { width: 30px; }
+  .rw .sg4 i { width: 8px; height: 6px; }
+  /* 성역 난이도: 보스 타일을 눌러 쉬움 · 보통 · 어려움 선택 → 테두리가 그 색 실선으로 */
+  .d-e { --dc: #3fbf78; } .d-n { --dc: #e8a92c; } .d-h { --dc: #ef5b4a; }
+  button.stl { padding: 0; border: 0; min-height: 0; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+  button.stl.none { border: 1px dashed var(--line); }
+  button.stl:hover { filter: brightness(1.2); }
+  button.stl:disabled { cursor: default; opacity: 1; filter: none; }
+  .stl.d-e, .stl.d-n, .stl.d-h { outline: 2px solid var(--dc); outline-offset: 0; }
+  .stl.none.d-e, .stl.none.d-n, .stl.none.d-h { border-color: transparent; color: var(--dc); }
+  .diffmenu { position: fixed; z-index: 60; display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .diffmenu .dm-t { font-size: 12px; color: var(--muted); }
+  .diffmenu .dm-b { display: flex; gap: 6px; }
+  .diffmenu .dm { padding: 6px 12px; border: 2px solid var(--dc); background: transparent; color: var(--text); font-weight: 700; white-space: nowrap; }
+  .diffmenu .dm.on { background: var(--dc); color: #10151f; }
+  .diffmenu .dm-x { justify-self: start; font-size: 12px; padding: 0 2px; }
   @media (max-width: 860px) {
     .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hstat { padding: 12px 14px; } .hstat .big b { font-size: 28px; }
     .hchars { grid-template-columns: minmax(0, 1fr); }
@@ -748,7 +779,7 @@
         <span class="chip"><span class="dot" style="background:var(--od-extra)"></span>추가 오드 (최대 2,000 · 소모품으로만 충전)</span>
       </span>
     </div>
-    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 표에는 자주 보는 값만 두었고, 캐릭터 줄을 누르면 구매·제작·초월 입장권·사냥 키나·히든큐브·각인 키나와 캐릭터 수정 칸이 그 아래로 펼쳐집니다.</div>
+    <div class="notice" id="hwNotice">오드와 악몽 입장권은 낫미터 동기화가 자동으로 채우고, 각성전 입장권은 계정 공용(11.25 패치)이라 계정 줄에 한 번만 보입니다. 성역 입장권(루드라·침식·무스펠·비탄)도 낫미터 기준으로 캐릭터마다 남은 횟수가 보입니다. 낫미터를 안 쓰면 오드 숫자를 눌러 직접 입력하면 됩니다. 원정·초월 횟수는 계정 머리의 + / − 버튼으로 셉니다. 멤버십은 계정 단위이며 켜진 계정은 3시간마다 +15 충전됩니다. 원정·초월 횟수는 수요일 05시에, 회랑 하층·중층은 낫미터에 입장 기록이 남으면 자동으로 완료 표시되고(직접 눌러 체크할 수도 있음), 수·토 아티팩트 점령전 시각에 초기화됩니다. 표에는 자주 보는 값만 두었고, 캐릭터 이름(초상화)을 누르면 초월 입장권·사냥 키나·히든큐브와 캐릭터 수정 칸이 그 줄 아래로 펼쳐집니다(다시 누르면 닫힘). 성역 보스 그림을 누르면 난이도(쉬움·보통·어려움)를 정할 수 있고, 정한 난이도는 테두리 색으로 보입니다.</div>
     <div class="accounts" id="accounts"></div>
   </section>
 
@@ -904,8 +935,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-30 전체 화면 개편 (왼쪽 메뉴 · 홈 화면 · 새 색 구성 · 숙제 표 간소화) · 캘린더 탭';
-const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-30 전체 화면 개편 · 성역 난이도 선택 · 오드 충전(물질변환·구매) · 키나 아이콘';
+const APP_BUILD = 20261230141253; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -973,15 +1004,32 @@ const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   }
   function sanctFor(c) { return sanctOf(c.charName, c.charServer); }
   // 숙제 탭: 캐릭터 한 명의 성역 입장권 4종을 보스 그림 타일 4칸으로 (낫미터 표처럼). 남아 있으면 그림, 썼으면 흐리게 + 체크, 기록이 없으면 ?
-  function sanctTiles(name, server) {
+  const SANCT_DIFF = { e: '쉬움', n: '보통', h: '어려움' };
+  // 난이도는 숙제 탭 캐릭터(hwChars)의 sd 에 저장: { t90000002: 'e' | 'n' | 'h', ... }
+  function sanctDiffs(name, server, c) {
+    if (c) return c.sd || {};
+    try {
+      const list = hwChars.filter(x => x.name === name); const sv = (server || '').trim();
+      const hit = list.length === 1 ? list[0] : list.find(x => sv && (x.server === sv || x.serverShort === sv || (x.server || '').startsWith(sv)));
+      return (hit && hit.sd) || {};
+    } catch (e) { return {}; }
+  }
+  // c(숙제 탭 캐릭터)를 주면 타일이 버튼이 되어 누르면 난이도를 고를 수 있음
+  function sanctTiles(name, server, c) {
     const s = sanctOf(name, server);
     const stale = !!s && s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
     const when = s && s.at ? fmtDate(new Date(s.at).toISOString()) : '';
+    const sd = sanctDiffs(name, server, c);
     return SANCT_TICKETS.map(([lab, tid]) => {
-      if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return `<span class="stl none" title="${lab} 성역 입장권 · 낫미터 기록 없음">?</span>`;
+      const d = SANCT_DIFF[sd['t' + tid]] ? sd['t' + tid] : '';
+      const dcls = d ? ' d-' + d : '';
+      const head = lab + (d ? ` · 난이도 ${SANCT_DIFF[d]}` : '');
+      const tail = c ? (d ? ' · 누르면 난이도 변경' : ' · 누르면 난이도 선택') : '';
+      const open = c ? `button type="button" data-sd="${tid}"${db ? '' : ' disabled'}` : 'span', close = c ? 'button' : 'span';
+      if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return `<${open} class="stl none${dcls}" title="${head} · 성역 입장권 낫미터 기록 없음${tail}">?</${close}>`;
       const rem = stale ? 1 : (+s.tickets[tid] || 0);
-      const tip = `${lab} 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}`;
-      return `<span class="stl ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}" title="${tip}"><span class="im sti-${tid}"></span>${rem > 0 ? '' : '<i class="ck">✓</i>'}</span>`;
+      const tip = `${head} · 성역 입장권 ${rem}/1 · ${stale ? `주간 초기화 후 아직 확인 전 (지난 기록 ${when})` : `낫미터 ${when} 기준`}${tail}`;
+      return `<${open} class="stl ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}${dcls}" title="${tip}"><span class="im sti-${tid}"></span>${rem > 0 ? '' : '<i class="ck">✓</i>'}</${close}>`;
     });
   }
   // 직업 아이콘 · 초상화: 공식 캐릭터 정보실이 쓰는 그림을 그대로 불러옵니다
@@ -1684,12 +1732,21 @@ const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     box.appendChild(foot);
     return box;
   }
-  // 숙제 탭 표 머리: 자주 보는 8칸 (캐릭터 · 오드 · 악몽 · 회랑 · 성역 · 보급 의뢰 · 키나 · 어비스 포인트). 나머지는 줄을 누르면 펼쳐지는 상세에
-  const HW_COLS = 8;
-  const HW_HEAD = `<colgroup><col class="c-who" style="width:190px"><col style="width:150px"><col style="width:64px"><col style="width:100px"><col style="width:152px"><col style="width:108px"><col style="width:84px"><col style="width:84px"></colgroup>
-    <thead><tr><th class="hw-who">캐릭터</th><th title="기본 오드 (+추가 오드) · 숫자를 누르면 직접 입력">오드</th><th title="악몽 입장권: 기본 +추가">악몽</th>
-      <th title="어비스 회랑 · 낫미터 입장 기록이 있으면 자동 완료 · 숫자는 열쇠 수 · 수·토 점령전 시각에 초기화">회랑</th><th title="성역 주간 입장권 (루드라 · 침식 · 무스펠 · 비탄 · 수요일 05시 초기화)">성역</th><th title="보급 의뢰 완료 수 (일 · 주)">보급 의뢰</th><th>키나</th><th title="어비스 포인트">어비스</th></tr></thead>`;
-  function fmtKina(n) { if (n >= 1e8) return (Math.floor(n / 1e6) / 100).toFixed(2) + '<small>억</small>'; if (n >= 1e4) return fmtN(Math.floor(n / 1e4)) + '<small>만</small>'; return fmtN(n); }
+  // 숙제 탭 표 머리: 자주 보는 10칸 (캐릭터 · 오드 · 악몽 · 회랑 · 성역 · 보급 의뢰 · 오드 충전 · 키나 · 각인 키나 · 어비스 포인트). 나머지는 캐릭터 이름을 누르면 펼쳐지는 상세에
+  const HW_COLS = 10;
+  const HW_HEAD = `<colgroup><col class="c-who" style="width:190px"><col style="width:140px"><col style="width:64px"><col style="width:100px"><col style="width:148px"><col style="width:96px"><col style="width:104px"><col style="width:84px"><col style="width:90px"><col style="width:84px"></colgroup>
+    <thead><tr><th class="hw-who" title="이름을 누르면 상세 정보와 수정 칸이 펼쳐집니다">캐릭터</th><th title="기본 오드 (+추가 오드) · 숫자를 누르면 직접 입력">오드</th><th title="악몽 입장권: 기본 +추가">악몽</th>
+      <th title="어비스 회랑 · 낫미터 입장 기록이 있으면 자동 완료 · 숫자는 열쇠 수 · 수·토 점령전 시각에 초기화">회랑</th><th title="성역 주간 입장권 (루드라 · 침식 · 무스펠 · 비탄 · 수요일 05시 초기화) · 보스 그림을 누르면 난이도 선택">성역</th><th title="보급 의뢰 완료 수 (일 · 주)">보급 의뢰</th><th title="이번 주 오드 물질변환 · 구매 횟수 (각 4회 · 수요일 05시 초기화)">오드 충전</th>
+      <th title="키나"><span class="cic cic-kina"></span>키나</th><th title="각인에 쓰는 키나 (보유 키나와 따로 집계)"><span class="cic cic-eng"></span>각인</th><th title="어비스 포인트"><span class="cic cic-ap"></span>어비스</th></tr></thead>`;
+  // 키나 · 각인 키나 · 어비스 포인트 표기: 1,000 이상은 k, 100만 이상은 M (버림). 정확한 값은 칸에 마우스를 올리면 보임
+  function fmtKina(n) {
+    n = +n || 0;
+    const cut = (v, d) => { const p = Math.pow(10, d); return String(Math.floor(v * p + 1e-6) / p); };
+    if (n >= 1e9) return fmtN(Math.floor(n / 1e6)) + '<small>M</small>';
+    if (n >= 1e6) return cut(n / 1e6, n >= 1e8 ? 1 : 2) + '<small>M</small>';
+    if (n >= 1e3) return cut(n / 1e3, n >= 1e5 ? 0 : 1) + '<small>k</small>';
+    return fmtN(n);
+  }
   // 낫미터 추가 정보 한 칸의 값. 초기화 시각이 지났으면 0 으로 보고(stale) 아직 다시 확인하지 않은 값임을 표시
   function nxVal(nx, key, resetKey, now) {
     if (!nx || nx[key] == null) return null;
@@ -1746,21 +1803,29 @@ const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     cells.push(`<td><span class="cors">${cors.join('')}</span></td>`);
 
     // 성역 입장권 4종 (한 칸)
-    cells.push(`<td><span class="tiles4">${sanctTiles(c.name, c.server).join('')}</span></td>`);
+    cells.push(`<td><span class="tiles4">${sanctTiles(c.name, c.server, c).join('')}</span></td>`);
 
-    // 보급 의뢰 (일 · 주)
-    const taskBox = (label, nKey, tKey, rKey) => {
-      const x = nxVal(nx, nKey, rKey, now); if (!x) return `<div class="nv na" title="보급 의뢰(${label}) · 낫미터 기록 없음"><b>-</b><small>${label}</small></div>`;
+    // 보급 의뢰: 일 · 주를 위아래로
+    const taskRow = (label, nKey, tKey, rKey) => {
+      const x = nxVal(nx, nKey, rKey, now); if (!x) return `<div class="rw na" title="보급 의뢰(${label}) · 낫미터 기록 없음"><small>${label}</small><b>-</b><span class="mbar"><i style="width:0"></i></span></div>`;
       const tot = (nx[tKey] || 10), n = x.v;
-      return `<div class="nv${n >= tot ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}" title="보급 의뢰(${label}) ${n} / ${tot} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}"><b>${n}<small>/${tot}</small></b><span class="mbar"><i style="width:${Math.min(100, n / tot * 100)}%"></i></span><small>${label}</small></div>`;
+      return `<div class="rw${n >= tot ? ' full' : n === 0 ? ' zero' : ''}${x.stale ? ' stale' : ''}" title="보급 의뢰(${label}) ${n} / ${tot} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}"><small>${label}</small><b>${n}<small>/${tot}</small></b><span class="mbar"><i style="width:${Math.min(100, n / tot * 100)}%"></i></span></div>`;
     };
-    cells.push(`<td><span class="duo">${taskBox('일', 'dN', 'dT', 'dR')}${taskBox('주', 'wN', 'wT', 'wR')}</span></td>`);
+    cells.push(`<td><span class="rw2">${taskRow('일', 'dN', 'dT', 'dR')}${taskRow('주', 'wN', 'wT', 'wR')}</span></td>`);
 
-    // 키나 · 어비스 포인트 (사냥 키나 · 히든큐브 · 각인 키나 · 구매 · 제작 · 초월 입장권은 상세에)
+    // 오드 충전: 이번 주 물질변환 · 구매 횟수 (4칸 막대)를 위아래로
+    const odRow = (label, key, rKey) => {
+      const x = nxVal(nx, key, rKey, now); if (!x) return `<div class="rw c na" title="오드 ${label} · 낫미터 기록 없음"><small>${label}</small><span class="sg4">${'<i></i>'.repeat(4)}</span></div>`;
+      return `<div class="rw c${x.stale ? ' stale' : ''}" title="이번 주 오드 ${label} ${x.v} / 4 · ${x.stale ? '주간 초기화 후 아직 확인 전' : nxWhen} · 수요일 05시 초기화"><small>${label}</small><span class="sg4">${[0, 1, 2, 3].map(i => `<i class="${i < x.v ? 'on' : ''}"></i>`).join('')}</span></div>`;
+    };
+    cells.push(`<td><span class="rw2">${odRow('물질변환', 'craftU', 'craftR')}${odRow('구매', 'shopU', 'shopR')}</span></td>`);
+
+    // 키나 · 각인 키나 · 어비스 포인트 (사냥 키나 · 히든큐브 · 초월 입장권은 상세에)
     const numCell = (label, x) => x ? `<td class="num${x.v ? '' : ' na'}" title="${label} ${fmtN(x.v)} · ${x.stale ? '초기화 후 아직 확인 전' : nxWhen}">${fmtKina(x.v)}</td>` : '<td class="num na">-</td>';
-    cells.push(numCell('키나', nxVal(nx, 'kina', null, now)), numCell('어비스 포인트', nxVal(nx, 'ap', null, now)));
+    cells.push(numCell('키나', nxVal(nx, 'kina', null, now)), numCell('각인 키나', nxVal(nx, 'eng', null, now)), numCell('어비스 포인트', nxVal(nx, 'ap', null, now)));
 
     tr.innerHTML = cells.join('');
+    tr.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); openDiffMenu(b, c, b.dataset.sd); }));
     tr.querySelector('[data-act="edit"]').addEventListener('click', () => { hwEditing = (hwEditing && hwEditing.cid === c.id) ? null : { aid: a.id, cid: c.id }; renderHw(); });
     const wireIn = (inp, field) => {
       let done = false;
@@ -1780,24 +1845,43 @@ const APP_BUILD = 20261230133937; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     tr.querySelectorAll('.cor').forEach(b => b.addEventListener('click', () => hwToggleTask(c, TASKS.find(t => t.key === b.dataset.task), b.dataset.on !== '1')));
     return tr;
   }
-  // 캐릭터 줄을 누르면 그 아래로 펼쳐지는 상세: 표에서 뺀 값(구매 · 제작 · 초월 입장권 · 사냥 키나 · 히든큐브 · 각인 키나)과 캐릭터 수정 칸
+  // 캐릭터 줄을 누르면 그 아래로 펼쳐지는 상세: 표에서 뺀 값(초월 입장권 · 사냥 키나 · 히든큐브)과 캐릭터 수정 칸
   function renderHwDetail(a, c, now) {
     const tr = document.createElement('tr'); tr.className = 'hwdetail';
     const td = document.createElement('td'); td.colSpan = HW_COLS;
     const nx = (c.nx && typeof c.nx === 'object') ? c.nx : null;
     const chip = (label, html, na, tip) => `<span class="dchip${na ? ' na' : ''}"${tip ? ` title="${esc(tip)}"` : ''}><small>${label}</small><b>${html}</b></span>`;
-    const seg = (label, key, rKey) => {
-      const x = nxVal(nx, key, rKey, now); if (!x) return chip(label, '-', true, '낫미터 기록 없음');
-      return `<span class="dchip${x.stale ? ' na' : ''}" title="${x.stale ? '주간 초기화 후 아직 확인 전' : '수요일 05시 초기화'}"><small>${label}</small><b>${x.v}<small> / 4</small></b><span class="sg4">${[0, 1, 2, 3].map(i => `<i class="${i < x.v ? 'on' : ''}"></i>`).join('')}</span></span>`;
-    };
     const num = (label, x, tip) => x ? chip(label, fmtKina(x.v), !x.v || x.stale, x.stale ? '초기화 후 아직 확인 전' : tip) : chip(label, '-', true, '낫미터 기록 없음');
     const era = nx && (nx.eraB != null || nx.eraX != null) ? chip('초월 입장권', `${nx.eraB ?? 0}${nx.eraX ? `<small> +${nx.eraX}</small>` : ''}`, !(nx.eraB || nx.eraX), '기본 +추가') : chip('초월 입장권', '-', true, '낫미터 기록 없음');
     const cube = nxVal(nx, 'cube', null, now);
     const box = document.createElement('div'); box.className = 'hwd';
-    box.innerHTML = `<div class="dchips">${seg('주간 구매', 'shopU', 'shopR')}${seg('주간 제작', 'craftU', 'craftR')}${era}${num('사냥 키나 (오늘)', nxVal(nx, 'hk', 'hkR', now), '매일 05시 초기화')}${cube ? chip('히든큐브 열쇠', String(cube.v), !cube.v) : chip('히든큐브 열쇠', '-', true, '낫미터 기록 없음')}${num('각인 키나', nxVal(nx, 'eng', null, now))}${c.itemLevel ? chip('아이템 레벨', fmtN(c.itemLevel)) : ''}</div>
+    box.innerHTML = `<div class="dchips">${era}${num('<span class="cic cic-kina"></span>사냥 키나 (오늘)', nxVal(nx, 'hk', 'hkR', now), '매일 05시 초기화')}${cube ? chip('히든큐브 열쇠', String(cube.v), !cube.v) : chip('히든큐브 열쇠', '-', true, '낫미터 기록 없음')}${c.itemLevel ? chip('아이템 레벨', fmtN(c.itemLevel)) : ''}</div>
       <div class="dnote">${nx && nx.at ? `낫미터 ${fmtDate(new Date(nx.at).toISOString())} 기준` : '낫미터 추가 정보가 아직 없습니다 (프로그램이 켜져 있으면 자동으로 채워집니다)'}</div>`;
     box.appendChild(buildHwCharEditor(a, c, currentOd(a, c, now)));
     td.appendChild(box); tr.appendChild(td); return tr;
+  }
+  let diffMenu = null;
+  function closeDiffMenu() { if (diffMenu) { diffMenu.remove(); diffMenu = null; } }
+  function openDiffMenu(anchor, c, tid) {
+    closeDiffMenu();
+    const lab = (SANCT_TICKETS.find(x => x[1] === tid) || [''])[0];
+    const cur = (c.sd || {})['t' + tid] || '';
+    const m = document.createElement('div'); m.className = 'diffmenu'; m.setAttribute('role', 'menu');
+    m.innerHTML = `<div class="dm-t">${esc(c.name || '')} · ${lab} 난이도</div><div class="dm-b">` + Object.entries(SANCT_DIFF).map(([k, v]) => `<button type="button" class="dm d-${k}${cur === k ? ' on' : ''}" data-v="${k}">${v}</button>`).join('') + '</div>' + (cur ? '<button type="button" class="ghost dm-x" data-v="">난이도 지우기</button>' : '');
+    document.body.appendChild(m);
+    const r = anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+    m.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left + r.width / 2 - mw / 2)) + 'px';
+    m.style.top = (r.bottom + 8 + mh > window.innerHeight ? Math.max(8, r.top - mh - 8) : r.bottom + 8) + 'px';
+    m.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; closeDiffMenu(); hwSetDiff(c, tid, b.dataset.v); });
+    diffMenu = m;
+  }
+  document.addEventListener('click', (e) => { if (diffMenu && !diffMenu.contains(e.target) && !(e.target.closest && e.target.closest('[data-sd]'))) closeDiffMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDiffMenu(); });
+  window.addEventListener('scroll', closeDiffMenu, true); window.addEventListener('resize', closeDiffMenu);
+  async function hwSetDiff(c, tid, v) {
+    const sd = { ...(c.sd || {}) }; if (v) sd['t' + tid] = v; else delete sd['t' + tid];
+    const ok = await safeWrite(() => db.collection('hwChars').doc(c.id).update({ sd }));
+    if (ok) { c.sd = sd; renderHw(); const lab = (SANCT_TICKETS.find(x => x[1] === tid) || [''])[0]; toast(v ? `${c.name} · ${lab} 난이도 ${SANCT_DIFF[v]}` : `${c.name} · ${lab} 난이도를 지웠습니다`); }
   }
   function buildHwCharEditor(a, c, od) {
     const ed = document.createElement('div'); ed.className = 'heditor';
