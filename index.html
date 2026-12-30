@@ -613,6 +613,11 @@
   .hpill { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--nav); white-space: nowrap; }
   .hpill.ok { background: var(--done-bg); color: var(--done); }
   .hpill.next { background: var(--next-bg); color: var(--accent); }
+  .hstat .lab small { font-size: 12px; }
+  .tchips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .tchip { font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 99px; background: var(--surface-2); color: var(--nav); white-space: nowrap; }
+  .tchip.ok { background: var(--done-bg); color: var(--done); font-weight: 700; }
+  .tchip.none { background: transparent; border: 1px dashed var(--line); color: var(--muted); padding: 4px 8px; }
   .hsched { display: grid; gap: 10px; }
   .hev { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .hev .tm { display: grid; width: 62px; flex: none; text-align: center; padding: 6px 0; border-radius: 10px; background: var(--surface-2); }
@@ -935,8 +940,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-30 전체 화면 개편 · 성역 난이도 선택 · 오드 충전(물질변환·구매) · 키나 아이콘';
-const APP_BUILD = 20261230141253; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2026-12-30 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택 · 오드 충전(물질변환·구매) · 키나 아이콘';
+const APP_BUILD = 20261230141959; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -2073,6 +2078,16 @@ const APP_BUILD = 20261230141253; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     });
     return out.sort((x, y) => x.diff - y.diff);
   }
+  // 초월 현황: 전투력 800K 이상 캐릭터와 그 캐릭터가 들어 있는 초월 파티 (내 이름으로 숙제 탭에 등록해 둔 캐릭터만 셈)
+  const HOME_TR_MIN = 800000;
+  function homeTrans(mine, me) {
+    const gids = groups.filter(g => (g.title || '').includes('초월')).map(g => g.id);
+    const tp = parties.filter(p => gids.includes(p.group));
+    const same = (a, b) => !a || !b || a === b || a.startsWith(b) || b.startsWith(a);
+    const rows = mine.filter(({ c }) => c.name && typeof c.power === 'number' && c.power >= HOME_TR_MIN)
+      .map(({ c }) => ({ name: c.name, power: c.power, p: tp.find(p => (p.cells || []).some(x => x && x.charName === c.name && same((x.charServer || '').trim(), (c.server || '').trim()))) || null }));
+    return rows.sort((a, b) => b.power - a.power);
+  }
   function renderSide() {
     try {
       const me = checkerName();
@@ -2088,7 +2103,6 @@ const APP_BUILD = 20261230141253; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const noMe = `<div class="dsc">${APP_HW ? '프로그램과 연결하는 중…' : '이름을 정하면 내 캐릭터 기준으로 보입니다'}</div>`;
 
     // --- 요약 카드 ---
-    const total = parties.length, done = parties.filter(p => p.done).length;
     let tkLeft = 0, tkAll = 0; const per = SANCT_TICKETS.map(() => 0);
     mine.forEach(({ c }) => {
       const s = sanctOf(c.name, c.server); const stale = !!s && s.week !== weekKeyStr(now);
@@ -2102,12 +2116,19 @@ const APP_BUILD = 20261230141253; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const cor = mine.map(({ c }) => corDone(c, now)); const corFull = cor.filter(x => x[0] && x[1]).length;
     const nextRound = corridorNext(corridorStart(now)); const nr = kst(nextRound);
     const stats = [];
-    stats.push(`<div class="hstat"><div class="lab">이번 주 파티</div><div class="big"><b class="g">${done}</b><span>/ ${total} 완료</span></div><div class="hbar" aria-hidden="true"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div></div>`);
+    // 초월: 전투력 800K 이상 캐릭터가 이번 주 초월 파티(파티 탭 "초월" 표)를 끝냈는지
+    const tr = homeTrans(mine, me); const trDone = tr.filter(x => x.p && x.p.done).length;
+    stats.push(`<div class="hstat"><div class="lab">초월 <small>· 전투력 ${fmtPower(HOME_TR_MIN)} 이상</small></div>` + (!me ? `<div class="big"><b>-</b></div>${noMe}</div>` : `<div class="big"><b class="g">${trDone}</b><span>/ ${tr.length} 완료</span></div><div class="hbar" aria-hidden="true"><i style="width:${tr.length ? Math.round(trDone / tr.length * 100) : 0}%"></i></div>` +
+      (tr.length ? `<div class="tchips">${tr.map(x => {
+        const st = !x.p ? 'none' : x.p.done ? 'ok' : 'todo';
+        const tip = `${x.name} · ${fmtPower(x.power)} · ` + (!x.p ? '초월 파티에 들어 있지 않음' : `${x.p.num}파티 ` + (x.p.done ? `완료${x.p.doneBy ? ' (' + x.p.doneBy + ' 체크)' : ''}` : '아직 안 함'));
+        return `<span class="tchip ${st}" title="${esc(tip)}">${st === 'ok' ? '✓ ' : ''}${esc(x.name)}</span>`;
+      }).join('')}</div>` : `<div class="dsc">전투력 ${fmtPower(HOME_TR_MIN)} 이상인 캐릭터가 숙제 탭에 없습니다</div>`) + '</div>'));
     stats.push(`<div class="hstat"><div class="lab">성역 입장권</div>` + (me
       ? `<div class="big"><b class="y">${tkLeft}</b><span>/ ${tkAll} 남음</span></div><div class="dsc">${tkAll ? SANCT_TICKETS.map(([lab], i) => `${lab} ${per[i]}`).join(' · ') : '낫미터 기록이 아직 없습니다'}</div>`
       : `<div class="big"><b>-</b></div>${noMe}`) + `</div>`);
     const odDsc = [ds.add ? `추가 오드 충전 +${fmtN(ds.add)}` : '', ds.nm ? `악몽 ${ds.nm}회` : '', ds.sanctN ? `성역 ${ds.sanctN}회` : ''].filter(Boolean).join(' · ');
-    stats.push(`<div class="hstat"><div class="lab">오늘 쓴 오드</div>` + (me
+    stats.push(`<div class="hstat"><div class="lab" title="하루는 05시에 바뀝니다 (05시 전에는 전날로 셉니다)">오늘 쓴 오드 <small>· ${+t.ym.slice(5)}월 ${t.day}일</small></div>` + (me
       ? `<div class="big"><b class="b">${homeCal === null ? '…' : fmtN(ds.od)}</b><span>${odChars ? odChars + '캐릭터' : ''}</span></div><div class="dsc">${homeCal === null ? '불러오는 중…' : (odDsc || (ds.od ? '05시부터 지금까지' : '오늘 기록이 아직 없습니다 (프로그램이 켜져 있어야 쌓입니다)'))}</div>`
       : `<div class="big"><b>-</b></div>${noMe}`) + `</div>`);
     stats.push(`<div class="hstat"><div class="lab">회랑 (이번 회차)</div>` + (me
