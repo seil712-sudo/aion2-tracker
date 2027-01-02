@@ -694,6 +694,8 @@
   .diffmenu .dm.on { background: var(--dc); color: #10151f; }
   .diffmenu .dm.d-x { color: var(--muted); }
   .diffmenu .dm.d-x.on { color: #10151f; }
+  .diffmenu .dmd { padding: 6px 12px; border: 1px solid var(--line); background: transparent; color: var(--text); font-weight: 700; white-space: nowrap; }
+  .diffmenu .dmd.on { background: var(--done-bg); border-color: var(--done); color: var(--done); }
   @media (max-width: 860px) {
     .hstats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hstat { padding: 12px 14px; } .hstat .big b { font-size: 28px; }
     .hchars { grid-template-columns: minmax(0, 1fr); }
@@ -948,8 +950,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2027-01-02 캘린더 새로고침 버튼 · 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택 · 오드 충전(물질변환·구매)';
-const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2027-01-02 성역 돌았음 직접 체크 · 캘린더 새로고침 버튼 · 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택';
+const APP_BUILD = 20270102100338; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -1027,19 +1029,34 @@ const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
       return (hit && hit.sd) || {};
     } catch (e) { return {}; }
   }
-  // c(숙제 탭 캐릭터)를 주면 타일이 버튼이 되어 누르면 난이도를 고를 수 있음
+  // 직접 체크: 낫미터가 못 읽은 입장권(다른 PC 에서 돌았거나, 접속해도 낫미터가 안 적는 경우)을 사용자가 "돌았음"으로 표시.
+  // 숙제 탭 캐릭터(hwChars)의 sm 에 저장: { w: '이번 주', t90000002: 1, ... } · 주가 바뀌면 자동으로 무시됩니다.
+  function hwCharByName(name, server) {
+    try {
+      const list = hwChars.filter(x => x.name === name); const sv = (server || '').trim();
+      return (list.length === 1 ? list[0] : list.find(x => sv && (x.server === sv || x.serverShort === sv || (x.server || '').startsWith(sv)))) || null;
+    } catch (e) { return null; }
+  }
+  function sanctManual(name, server, c) { const h = c || hwCharByName(name, server); const m = h && h.sm; return m && m.w === weekKeyStr(Date.now()) ? m : null; }
+  // 입장권 한 칸의 상태: 낫미터 기록 + 직접 체크를 합친 값. known=false 면 기록 없음(?)
+  function sanctState(s, man, tid, now) {
+    if (man && man['t' + tid]) return { known: true, rem: 0, stale: false, manual: true };
+    const stale = !!s && s.week !== weekKeyStr(now);   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
+    if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return { known: false, rem: 0, stale: false, manual: false };
+    return { known: true, rem: stale ? 1 : (+s.tickets[tid] || 0), stale, manual: false };
+  }
+  // c(숙제 탭 캐릭터)를 주면 타일이 버튼이 되어 누르면 난이도 · 돌았음 체크를 고를 수 있음
   function sanctTiles(name, server, c) {
-    const s = sanctOf(name, server);
-    const stale = !!s && s.week !== weekKeyStr(Date.now());   // 지난 주 기록 → 주간 초기화로 다시 1/1, 아직 이번 주에 확인한 값은 아님
+    const s = sanctOf(name, server), man = sanctManual(name, server, c), now = Date.now();
     const sd = sanctDiffs(name, server, c);
     return SANCT_TICKETS.map(([lab, tid]) => {
       const d = SANCT_DIFF[sd['t' + tid]] ? sd['t' + tid] : '';
       const dcls = d ? ' d-' + d : '';
       const tip = lab + (d ? '·' + SANCT_DIFF[d] : '');   // 마우스를 올리면 "비탄·어려움" 처럼 성역 이름과 난이도만
       const open = c ? `button type="button" data-sd="${tid}"${db ? '' : ' disabled'}` : 'span', close = c ? 'button' : 'span';
-      if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return `<${open} class="stl none${dcls}" title="${tip}">?</${close}>`;
-      const rem = stale ? 1 : (+s.tickets[tid] || 0);
-      return `<${open} class="stl ${rem > 0 ? 'ok' : 'used'}${stale ? ' stale' : ''}${dcls}" title="${tip}"><span class="im sti-${tid}"></span>${rem > 0 ? '' : '<i class="ck">✓</i>'}</${close}>`;
+      const st = sanctState(s, man, tid, now);
+      if (!st.known) return `<${open} class="stl none${dcls}" title="${tip}">?</${close}>`;
+      return `<${open} class="stl ${st.rem > 0 ? 'ok' : 'used'}${st.stale ? ' stale' : ''}${st.manual ? ' man' : ''}${dcls}" title="${tip}"><span class="im sti-${tid}"></span>${st.rem > 0 ? '' : '<i class="ck">✓</i>'}</${close}>`;
     });
   }
   // 직업 아이콘 · 초상화: 공식 캐릭터 정보실이 쓰는 그림을 그대로 불러옵니다
@@ -1057,6 +1074,7 @@ const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   function weekKeyStr(now) { const d = kst(weekStart(now)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
   function sanctHtml(c, g) {
     const tid = sanctTicketOf(g); if (!tid) return '';
+    if ((sanctManual(c.charName, c.charServer) || {})['t' + tid]) return ` · <span class="sanct used" title="${esc(g.title)} 성역 입장권 0/1 · 직접 체크">0/1</span>`;
     const s = sanctFor(c); if (!s || !s.tickets || s.tickets[tid] == null) return '';
     // 지난 주 기록이면 주간 초기화로 입장권이 다시 생겼으므로 1/1 로 보되, 아직 이번 주에 확인한 값이 아님을 표시
     const stale = s.week !== weekKeyStr(Date.now());
@@ -1877,12 +1895,23 @@ const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const lab = (SANCT_TICKETS.find(x => x[1] === tid) || [''])[0];
     const cur = (c.sd || {})['t' + tid] || '';
     const m = document.createElement('div'); m.className = 'diffmenu'; m.setAttribute('role', 'menu');
-    m.innerHTML = `<div class="dm-t">${esc(c.name || '')} · ${lab} 난이도</div><div class="dm-b">` + Object.entries(SANCT_DIFF).map(([k, v]) => `<button type="button" class="dm d-${k}${cur === k ? ' on' : ''}" data-v="${k}">${v}</button>`).join('') + '</div>';
+    const man = sanctManual(c.name, c.server, c) || {}, isMan = !!man['t' + tid];
+    const s0 = sanctOf(c.name, c.server), nmUsedOf = (t) => { const q = sanctState(s0, null, t, Date.now()); return q.known && !q.stale && q.rem === 0; };
+    const nmUsed = nmUsedOf(tid);   // 낫미터가 이번 주에 이미 사용으로 읽음 → 직접 체크할 필요 없음
+    const nmAll = SANCT_TICKETS.every(x => nmUsedOf(x[1]));
+    const allMan = SANCT_TICKETS.every(x => man['t' + x[1]]);
+    m.innerHTML = `<div class="dm-t">${esc(c.name || '')} · ${lab} 난이도</div><div class="dm-b">` + Object.entries(SANCT_DIFF).map(([k, v]) => `<button type="button" class="dm d-${k}${cur === k ? ' on' : ''}" data-v="${k}">${v}</button>`).join('') + '</div>'
+      + `<div class="dm-t">이번 주 입장권 · ${nmUsed ? '낫미터가 사용으로 읽음' : '낫미터가 못 읽었으면 직접 체크'}</div><div class="dm-b">`
+      + (nmUsed ? '' : `<button type="button" class="dmd${isMan ? ' on' : ''}" data-done="${isMan ? 'off' : 'on'}">${isMan ? '✓ 돌았음 · 누르면 취소' : '✓ 돌았음'}</button>`)
+      + (nmAll ? '' : `<button type="button" class="dmd${allMan ? ' on' : ''}" data-done="${allMan ? 'alloff' : 'all'}">${allMan ? '네 곳 모두 취소' : '네 곳 모두 돌았음'}</button>`) + '</div>';
     document.body.appendChild(m);
     const r = anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
     m.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left + r.width / 2 - mw / 2)) + 'px';
     m.style.top = (r.bottom + 8 + mh > window.innerHeight ? Math.max(8, r.top - mh - 8) : r.bottom + 8) + 'px';
-    m.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; closeDiffMenu(); hwSetDiff(c, tid, b.dataset.v); });
+    m.addEventListener('click', (e) => {
+      const d = e.target.closest('[data-done]'); if (d) { closeDiffMenu(); hwSetDone(c, tid, d.dataset.done); return; }
+      const b = e.target.closest('[data-v]'); if (!b) return; closeDiffMenu(); hwSetDiff(c, tid, b.dataset.v);
+    });
     diffMenu = m;
   }
   document.addEventListener('click', (e) => { if (diffMenu && !diffMenu.contains(e.target) && !(e.target.closest && e.target.closest('[data-sd]'))) closeDiffMenu(); });
@@ -1892,6 +1921,20 @@ const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     const sd = { ...(c.sd || {}) }; if (v) sd['t' + tid] = v; else delete sd['t' + tid];
     const ok = await safeWrite(() => db.collection('hwChars').doc(c.id).update({ sd }));
     if (ok) { c.sd = sd; renderHw(); const lab = (SANCT_TICKETS.find(x => x[1] === tid) || [''])[0]; toast(v ? `${c.name} · ${lab} 난이도 ${SANCT_DIFF[v]}` : `${c.name} · ${lab} 난이도를 지웠습니다`); }
+  }
+  // 성역 "돌았음" 직접 체크 · how: on / off (이 성역만) · all / alloff (네 곳 모두)
+  async function hwSetDone(c, tid, how) {
+    const wk = weekKeyStr(Date.now());
+    const sm = c.sm && c.sm.w === wk ? { ...c.sm } : { w: wk };
+    if (how === 'all') SANCT_TICKETS.forEach(x => { sm['t' + x[1]] = 1; });
+    else if (how === 'alloff') SANCT_TICKETS.forEach(x => { delete sm['t' + x[1]]; });
+    else if (how === 'on') sm['t' + tid] = 1; else delete sm['t' + tid];
+    const ok = await safeWrite(() => db.collection('hwChars').doc(c.id).update({ sm }));
+    if (ok) {
+      c.sm = sm; renderHw(); render(); if (homeReady) renderHome();
+      const lab = (SANCT_TICKETS.find(x => x[1] === tid) || [''])[0];
+      toast(how === 'all' ? `${c.name} · 성역 네 곳 모두 돌았음으로 체크` : how === 'alloff' ? `${c.name} · 성역 직접 체크를 모두 지웠습니다` : how === 'on' ? `${c.name} · ${lab} 돌았음으로 체크` : `${c.name} · ${lab} 체크를 지웠습니다`);
+    }
   }
   function buildHwCharEditor(a, c, od) {
     const ed = document.createElement('div'); ed.className = 'heditor';
@@ -2132,10 +2175,10 @@ const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     // --- 요약 카드 ---
     let tkLeft = 0, tkAll = 0; const per = SANCT_TICKETS.map(() => 0);
     mine.forEach(({ c }) => {
-      const s = sanctOf(c.name, c.server); const stale = !!s && s.week !== weekKeyStr(now);
+      const s = sanctOf(c.name, c.server), man = sanctManual(c.name, c.server, c);
       SANCT_TICKETS.forEach(([, tid], i) => {
-        if (!s || !s.tickets || (!stale && s.tickets[tid] == null)) return;
-        tkAll++; if ((stale ? 1 : (+s.tickets[tid] || 0)) > 0) { tkLeft++; per[i]++; }
+        const st = sanctState(s, man, tid, now); if (!st.known) return;
+        tkAll++; if (st.rem > 0) { tkLeft++; per[i]++; }
       });
     });
     const t = calToday(); const day = (homeCal && homeCal.days && homeCal.days['d' + t.day]) || null; const ds = calDaySum(day);
