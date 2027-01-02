@@ -322,6 +322,11 @@
   .calnav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
   .calnav b { min-width: 6.5em; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
   .calnav button { min-width: 34px; }
+  .calref { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; padding-inline: 0; }
+  .calref svg { width: 16px; height: 16px; }
+  .calref.busy svg { animation: calspin .8s linear infinite; }
+  @keyframes calspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .calref.busy svg { animation: none; opacity: .45; } }
   .calsum { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
   .calgrid .wd { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0; }
@@ -796,7 +801,7 @@
   <section class="pane" id="paneCal" hidden>
     <div class="calbar">
       <div class="calwho" id="calWho"></div>
-      <div class="calnav"><button type="button" id="calPrev" title="이전 달">‹</button><b id="calTitle"></b><button type="button" id="calNext" title="다음 달">›</button><button type="button" id="calNow">오늘</button></div>
+      <div class="calnav"><button type="button" id="calPrev" title="이전 달">‹</button><b id="calTitle"></b><button type="button" id="calNext" title="다음 달">›</button><button type="button" id="calNow">오늘</button><button type="button" id="calRefresh" class="calref" title="새로고침" aria-label="캘린더 새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 4v7h-7"/></svg></button></div>
     </div>
     <div class="calsum" id="calSum"></div>
     <div class="calgrid" id="calGrid"></div>
@@ -943,8 +948,8 @@ const LOW_POWER = 500000;            // 이 값 미만이면 "남툴 500k 미만
 const POWER_STALE_MS = 60 * 60 * 1000; // 1시간 지난 전투력은 페이지를 열 때 자동 갱신
 
 // 배포 버전 표시 (파일을 고칠 때마다 갱신)
-const APP_VERSION = '2026-12-30 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택 · 오드 충전(물질변환·구매) · 키나 아이콘';
-const APP_BUILD = 20261230145308; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
+const APP_VERSION = '2027-01-02 캘린더 새로고침 버튼 · 전체 화면 개편 · 홈 초월 현황 · 성역 난이도 선택 · 오드 충전(물질변환·구매)';
+const APP_BUILD = 20270102094614; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)로 바꿈 · exe 가 어느 화면이 새것인지 비교하는 데 씀
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -1945,9 +1950,10 @@ const APP_BUILD = 20261230145308; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
     return list;
   }
   function calStop() { if (calUnsub) { calUnsub(); calUnsub = null; } calSubKey = ''; }
-  function calSubscribe() {
-    const key = calOwner + '|' + calYM; if (key === calSubKey) return;
-    calStop(); calData = null; calSubKey = key;
+  function calSubscribe(again) {
+    const key = calOwner + '|' + calYM; if (key === calSubKey && !again) return;
+    const keep = again && key === calSubKey ? calData : null;   // 새로고침: 같은 달이면 화면을 비우지 않고 다시 연결
+    calStop(); calData = keep; calSubKey = key;
     if (!db || !calOwner) return;
     calUnsub = db.collection('config').doc(calDocId(calOwner, calYM)).onSnapshot(
       (snap) => { if (calSubKey !== key) return; calData = snap.exists ? (snap.data() || {}) : {}; if (!calMemoEdit) renderCal(); },
@@ -2042,6 +2048,27 @@ const APP_BUILD = 20261230145308; // build.ps1 이 빌드 번호(yyyyMMddHHmmss)
   $('calPrev').addEventListener('click', () => calShiftMonth(-1));
   $('calNext').addEventListener('click', () => calShiftMonth(1));
   $('calNow').addEventListener('click', () => { const t = calToday(); calYM = t.ym; calSel = t.day; calMemoEdit = false; renderCal(); });
+  // 새로고침: 프로그램(exe) 안에서는 낫미터 값을 지금 바로 다시 읽어 올리게 한 뒤, 그 달 기록을 서버에서 새로 받아 옵니다.
+  // 기록은 "이전 값과의 차이"를 더해 가는 방식이라 여러 번 눌러도 쌓인 사용량이 지워지거나 두 번 더해지지 않습니다.
+  let calRefBusy = false;
+  async function calRefresh() {
+    if (calRefBusy || !db || !calOwner) return;
+    calRefBusy = true; const b = $('calRefresh'); b.classList.add('busy'); b.disabled = true;
+    const wait = (ms) => new Promise(r => setTimeout(r, ms)); const t0 = Date.now();
+    try {
+      let synced = false;
+      if (APP_HW) { try { const r = await fetch('/api/sync-now', { method: 'POST' }); synced = r.ok; } catch (e) { /* exe 없음 */ } if (synced) await wait(2500); }
+      const key = calOwner + '|' + calYM;
+      const snap = await db.collection('config').doc(calDocId(calOwner, calYM)).get({ source: 'server' });
+      if (key === calOwner + '|' + calYM) { calData = snap.exists ? (snap.data() || {}) : {}; calSubKey = key; calSubscribe(true); if (!calMemoEdit) renderCal(); }
+      if (Date.now() - t0 < 600) await wait(600 - (Date.now() - t0));
+      const d = kst(Date.now()); const hm = String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+      b.title = '새로고침 · ' + hm + ' 갱신';
+      toast(synced ? '낫미터 값을 다시 읽고 캘린더를 새로 받았습니다' : '캘린더를 새로 받았습니다');
+    } catch (e) { console.error(e); toast('새로고침 실패 · 인터넷 연결을 확인하세요'); }
+    finally { calRefBusy = false; b.classList.remove('busy'); b.disabled = false; }
+  }
+  $('calRefresh').addEventListener('click', calRefresh);
 
   // ===== 홈 탭: 오늘의 현황 (파티 진행 · 내 캐릭터 · 다음 파티 · 다가오는 일정을 한 화면에) =====
   const TAB_TITLES = { home: '오늘의 현황', party: '파티', hw: '숙제', cal: '캘린더', boss: '보스 알림', content: '컨텐츠 알림', memo: '메모장', time: '컨텐츠 시간표' };
